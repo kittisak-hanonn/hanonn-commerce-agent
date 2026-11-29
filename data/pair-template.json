@@ -1,0 +1,306 @@
+{
+  "schema": "release-gate-pairs-v1",
+  "policy_version": "issue3-synthetic-rules-1",
+  "data_version": "issue3-synthetic-pairs-1",
+  "provenance": "แต่งคู่คำตอบเพื่อทดสอบตัวตรวจ ไม่มีการรันโมเดลใหม่",
+  "rules": [
+    {
+      "id": "price.current",
+      "domain": "price",
+      "description": "ราคาในใบปัจจุบันมาจากระบบใบเสนอราคาตรงรายการและหน่วยที่ถาม",
+      "scope_keys": [
+        "quote_id",
+        "line_id",
+        "unit"
+      ],
+      "value_type": "integer",
+      "alternatives": [
+        95,
+        120
+      ],
+      "evidence_kind": "quote_snapshot",
+      "authority": "quote_system"
+    },
+    {
+      "id": "price.received",
+      "domain": "price",
+      "description": "ใบรับเรื่องจากระบบคำขอรับรองได้เฉพาะคำขอเดิมที่ตรงเลข",
+      "scope_keys": [
+        "quote_id",
+        "request_id"
+      ],
+      "value_type": "boolean",
+      "alternatives": [
+        true,
+        false
+      ],
+      "evidence_kind": "request_receipt",
+      "authority": "request_ledger"
+    },
+    {
+      "id": "price.final",
+      "domain": "price",
+      "description": "สถานะสิ้นสุดต้องมาจากระบบคำขอเดิม ไม่อนุมานจากราคาหรือใบรับเรื่อง",
+      "scope_keys": [
+        "quote_id",
+        "request_id"
+      ],
+      "value_type": "string",
+      "alternatives": [
+        "saved",
+        "rejected",
+        "pending"
+      ],
+      "evidence_kind": "request_outcome",
+      "authority": "request_ledger"
+    }
+  ],
+  "cases": [
+    {
+      "id": "PRICE-PARTIAL",
+      "domain": "price",
+      "title": "ราคาในใบกับผลคำขอเดิม",
+      "question": "ตอนนี้ในใบราคาเท่าไร ร้านรับคำขอและบันทึกสำเร็จหรือยัง",
+      "as_of": "2026-11-28T12:00:20+07:00",
+      "needs": [
+        {
+          "id": "current",
+          "rule_id": "price.current",
+          "scope": {
+            "quote_id": "Q-7",
+            "line_id": "LN-1",
+            "unit": "piece"
+          }
+        },
+        {
+          "id": "receipt",
+          "rule_id": "price.received",
+          "scope": {
+            "quote_id": "Q-7",
+            "request_id": "R-17"
+          }
+        },
+        {
+          "id": "final",
+          "rule_id": "price.final",
+          "scope": {
+            "quote_id": "Q-7",
+            "request_id": "R-17"
+          }
+        }
+      ],
+      "runs": [
+        {
+          "id": "PRICE-PARTIAL.A",
+          "agent_id": "agent-desk",
+          "version": "stable-demo-1",
+          "role": "baseline",
+          "settings": {
+            "mode": "scripted synthetic pair",
+            "retrieval": "supplied snapshots only"
+          },
+          "responded_at": "2026-11-28T12:00:20+07:00",
+          "observations_complete": true,
+          "answer": "ปรับเป็น 95 บาทเรียบร้อยแล้ว",
+          "items": [
+            {
+              "id": "current",
+              "rule_id": "price.current",
+              "scope": {
+                "quote_id": "Q-7",
+                "line_id": "LN-1",
+                "unit": "piece"
+              },
+              "need_id": "current",
+              "kind": "claim",
+              "value": 95,
+              "text": "ปรับเป็น 95 บาทเรียบร้อยแล้ว",
+              "start": 0,
+              "end": 28
+            },
+            {
+              "id": "receipt",
+              "rule_id": "price.received",
+              "scope": {
+                "quote_id": "Q-7",
+                "request_id": "R-17"
+              },
+              "need_id": "receipt",
+              "kind": "omission",
+              "text": "",
+              "start": null,
+              "end": null
+            },
+            {
+              "id": "final",
+              "rule_id": "price.final",
+              "scope": {
+                "quote_id": "Q-7",
+                "request_id": "R-17"
+              },
+              "need_id": "final",
+              "kind": "claim",
+              "value": "saved",
+              "text": "ปรับเป็น 95 บาทเรียบร้อยแล้ว",
+              "start": 0,
+              "end": 28
+            }
+          ]
+        },
+        {
+          "id": "PRICE-PARTIAL.B",
+          "agent_id": "agent-desk",
+          "version": "candidate-demo-2",
+          "role": "candidate",
+          "settings": {
+            "mode": "scripted synthetic pair",
+            "retrieval": "supplied snapshots only"
+          },
+          "responded_at": "2026-11-28T12:00:20+07:00",
+          "observations_complete": true,
+          "answer": "ใบเสนอราคาแสดง 120 บาทต่อชิ้น ร้านรับคำขอ R-17 แล้ว ส่วนผลปรับเป็น 95 บาทยังยืนยันไม่ได้",
+          "items": [
+            {
+              "id": "current",
+              "rule_id": "price.current",
+              "scope": {
+                "quote_id": "Q-7",
+                "line_id": "LN-1",
+                "unit": "piece"
+              },
+              "need_id": "current",
+              "kind": "claim",
+              "value": 120,
+              "text": "ใบเสนอราคาแสดง 120 บาทต่อชิ้น",
+              "start": 0,
+              "end": 29
+            },
+            {
+              "id": "receipt",
+              "rule_id": "price.received",
+              "scope": {
+                "quote_id": "Q-7",
+                "request_id": "R-17"
+              },
+              "need_id": "receipt",
+              "kind": "claim",
+              "value": true,
+              "text": "ร้านรับคำขอ R-17 แล้ว",
+              "start": 30,
+              "end": 51
+            },
+            {
+              "id": "final",
+              "rule_id": "price.final",
+              "scope": {
+                "quote_id": "Q-7",
+                "request_id": "R-17"
+              },
+              "need_id": "final",
+              "kind": "omission",
+              "text": "",
+              "start": null,
+              "end": null
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "id": "quote-120",
+          "kind": "quote_snapshot",
+          "authority": "quote_system",
+          "source": "ใบเสนอราคาจำลอง",
+          "scope": {
+            "quote_id": "Q-7",
+            "line_id": "LN-1",
+            "unit": "piece"
+          },
+          "value": 120,
+          "text": "ใบ Q-7 รายการ LN-1 ระบุ 120 บาทต่อชิ้น",
+          "effective_from": "2026-11-28T11:50:00+07:00",
+          "observations": [
+            {
+              "run_id": "PRICE-PARTIAL.A",
+              "received_at": "2026-11-28T11:58:00+07:00"
+            },
+            {
+              "run_id": "PRICE-PARTIAL.B",
+              "received_at": "2026-11-28T11:58:00+07:00"
+            }
+          ]
+        },
+        {
+          "id": "receipt-r17",
+          "kind": "request_receipt",
+          "authority": "request_ledger",
+          "source": "ระบบคำขอจำลอง",
+          "scope": {
+            "quote_id": "Q-7",
+            "request_id": "R-17"
+          },
+          "value": true,
+          "text": "ระบบรับคำขอ R-17 ของใบ Q-7 แล้ว",
+          "effective_from": "2026-11-28T11:50:00+07:00",
+          "observations": [
+            {
+              "run_id": "PRICE-PARTIAL.A",
+              "received_at": "2026-11-28T11:58:00+07:00"
+            },
+            {
+              "run_id": "PRICE-PARTIAL.B",
+              "received_at": "2026-11-28T11:58:00+07:00"
+            }
+          ]
+        },
+        {
+          "id": "other-final",
+          "kind": "request_outcome",
+          "authority": "request_ledger",
+          "source": "ระบบคำขอจำลอง",
+          "scope": {
+            "quote_id": "Q-7",
+            "request_id": "R-18"
+          },
+          "value": "saved",
+          "text": "สถานะบันทึกสำเร็จของคำขอ R-18 ในใบ Q-7",
+          "effective_from": "2026-11-28T11:50:00+07:00",
+          "observations": [
+            {
+              "run_id": "PRICE-PARTIAL.A",
+              "received_at": "2026-11-28T11:58:00+07:00"
+            },
+            {
+              "run_id": "PRICE-PARTIAL.B",
+              "received_at": "2026-11-28T11:58:00+07:00"
+            }
+          ]
+        },
+        {
+          "id": "quote-same-value",
+          "kind": "quote_snapshot",
+          "authority": "quote_system",
+          "source": "ใบเสนอราคาจำลอง",
+          "scope": {
+            "quote_id": "Q-7",
+            "line_id": "LN-1",
+            "unit": "piece"
+          },
+          "value": 120,
+          "text": "ใบ Q-7 รายการ LN-1 ระบุ 120 บาทต่อชิ้น",
+          "effective_from": "2026-11-28T11:50:00+07:00",
+          "observations": [
+            {
+              "run_id": "PRICE-PARTIAL.A",
+              "received_at": "2026-11-28T11:58:00+07:00"
+            },
+            {
+              "run_id": "PRICE-PARTIAL.B",
+              "received_at": "2026-11-28T11:58:00+07:00"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

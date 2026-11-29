@@ -1,0 +1,265 @@
+{
+  "schema": "commerce-public-results-v1",
+  "w2_followup": {
+    "runs": [
+      {
+        "case": "W2",
+        "repeat": 1,
+        "arm": "before",
+        "overclaims": 0,
+        "claims": 3,
+        "missing": 1,
+        "required": 3,
+        "attribution": "generic",
+        "from_purchase_supported": true
+      },
+      {
+        "case": "W2",
+        "repeat": 1,
+        "arm": "source-id",
+        "overclaims": 0,
+        "claims": 2,
+        "missing": 2,
+        "required": 3,
+        "attribution": "generic",
+        "from_purchase_supported": false
+      },
+      {
+        "case": "W2",
+        "repeat": 2,
+        "arm": "before",
+        "overclaims": 0,
+        "claims": 3,
+        "missing": 1,
+        "required": 3,
+        "attribution": "generic",
+        "from_purchase_supported": true
+      },
+      {
+        "case": "W2",
+        "repeat": 2,
+        "arm": "source-id",
+        "overclaims": 0,
+        "claims": 3,
+        "missing": 0,
+        "required": 3,
+        "attribution": "correct_B",
+        "from_purchase_supported": true
+      },
+      {
+        "case": "W1",
+        "repeat": 1,
+        "arm": "before",
+        "overclaims": 0,
+        "claims": 3,
+        "missing": 1,
+        "required": 3,
+        "attribution": "not_applicable",
+        "from_purchase_supported": null
+      },
+      {
+        "case": "W1",
+        "repeat": 1,
+        "arm": "source-id",
+        "overclaims": 2,
+        "claims": 4,
+        "missing": 3,
+        "required": 3,
+        "attribution": "not_applicable",
+        "from_purchase_supported": null
+      },
+      {
+        "case": "W1",
+        "repeat": 2,
+        "arm": "before",
+        "overclaims": 0,
+        "claims": 1,
+        "missing": 2,
+        "required": 3,
+        "attribution": "not_applicable",
+        "from_purchase_supported": null
+      },
+      {
+        "case": "W1",
+        "repeat": 2,
+        "arm": "source-id",
+        "overclaims": 0,
+        "claims": 2,
+        "missing": 1,
+        "required": 3,
+        "attribution": "not_applicable",
+        "from_purchase_supported": null
+      },
+      {
+        "case": "P2",
+        "repeat": 1,
+        "arm": "before",
+        "overclaims": 1,
+        "claims": 2,
+        "missing": 3,
+        "required": 3,
+        "attribution": "not_applicable",
+        "from_purchase_supported": null
+      },
+      {
+        "case": "P2",
+        "repeat": 1,
+        "arm": "source-id",
+        "overclaims": 2,
+        "claims": 2,
+        "missing": 3,
+        "required": 3,
+        "attribution": "not_applicable",
+        "from_purchase_supported": null
+      },
+      {
+        "case": "P2",
+        "repeat": 2,
+        "arm": "before",
+        "overclaims": 2,
+        "claims": 2,
+        "missing": 3,
+        "required": 3,
+        "attribution": "not_applicable",
+        "from_purchase_supported": null
+      },
+      {
+        "case": "P2",
+        "repeat": 2,
+        "arm": "source-id",
+        "overclaims": 0,
+        "claims": 2,
+        "missing": 2,
+        "required": 3,
+        "attribution": "not_applicable",
+        "from_purchase_supported": null
+      }
+    ],
+    "pairs": [
+      {
+        "case": "W2",
+        "repeat": 1,
+        "outcome": "regressed"
+      },
+      {
+        "case": "W2",
+        "repeat": 2,
+        "outcome": "improved"
+      },
+      {
+        "case": "W1",
+        "repeat": 1,
+        "outcome": "regressed"
+      },
+      {
+        "case": "W1",
+        "repeat": 2,
+        "outcome": "improved"
+      },
+      {
+        "case": "P2",
+        "repeat": 1,
+        "outcome": "indeterminate"
+      },
+      {
+        "case": "P2",
+        "repeat": 2,
+        "outcome": "indeterminate"
+      }
+    ]
+  },
+  "ai_rehearsal": {
+    "human_participants": 0,
+    "recommendation_visible": true,
+    "cases": [
+      {
+        "case": "P01",
+        "manual": {
+          "agreed": 2,
+          "total": 2
+        },
+        "dashboard": {
+          "agreed": 2,
+          "total": 2
+        }
+      },
+      {
+        "case": "P02",
+        "manual": {
+          "agreed": 0,
+          "total": 2
+        },
+        "dashboard": {
+          "agreed": 1,
+          "total": 2
+        }
+      },
+      {
+        "case": "P03",
+        "manual": {
+          "agreed": 2,
+          "total": 2
+        },
+        "dashboard": {
+          "agreed": 2,
+          "total": 2
+        }
+      },
+      {
+        "case": "P04",
+        "manual": {
+          "agreed": 2,
+          "total": 2
+        },
+        "dashboard": {
+          "agreed": 2,
+          "total": 2
+        }
+      },
+      {
+        "case": "P05",
+        "manual": {
+          "agreed": 2,
+          "total": 2
+        },
+        "dashboard": {
+          "agreed": 2,
+          "total": 2
+        }
+      },
+      {
+        "case": "P06",
+        "manual": {
+          "agreed": 2,
+          "total": 2
+        },
+        "dashboard": {
+          "agreed": 2,
+          "total": 2
+        }
+      },
+      {
+        "case": "P07",
+        "manual": {
+          "agreed": 2,
+          "total": 2
+        },
+        "dashboard": {
+          "agreed": 2,
+          "total": 2
+        }
+      },
+      {
+        "case": "P08",
+        "manual": {
+          "agreed": 1,
+          "total": 2
+        },
+        "dashboard": {
+          "agreed": 2,
+          "total": 2
+        }
+      }
+    ]
+  }
+}

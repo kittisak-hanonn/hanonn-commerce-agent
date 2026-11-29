@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>หลักฐานที่ Composer ใช้ใน M1 · HaNonn</title>
+<style>
+  body { margin: 2rem auto; max-width: 53rem; padding: 0 1.2rem; line-height: 1.6; color: #17222d; background: #f7f9fb; font: 1rem/1.6 system-ui, sans-serif; }
+  a { color: #1645a6; }
+  h1, h2, h3 { line-height: 1.25; }
+  section[id] { scroll-margin-top: 1rem; padding: 0.8rem; margin: 1rem 0; border: 1px solid #c9d4df; border-radius: .35rem; background: #fff; }
+  section:target { border-color: #245fc4; box-shadow: 0 0 0 3px #b7cef4; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { border-bottom: 1px solid #d1dbe7; padding: 0.55rem; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+  blockquote { margin: 0; padding: 0.6rem 1rem; background: #edf2f7; border-inline-start: 3px solid #697d95; }
+  code { overflow-wrap: anywhere; }
+</style>
+</head>
+<body id="top">
+<header>
+<h1>หลักฐานที่ Composer ใช้ใน M1</h1>
+<p>ข้อความและผลเกณฑ์ด้านประกันที่เลือกจากผลส่งออกจริงของ Composer ต้นแบบที่ตรึงรุ่นไว้สำหรับ M1 เอกสารทั้งหมดเป็นข้อมูลจำลองในชุดหลักฐาน ณ 28 พ.ย. 2026 เวลา 09:00 น. (UTC+07:00) เมื่อข้อมูลต้นฉบับขาดเวลารับรายฉบับ เกณฑ์เวลารับอิงว่าเอกสารอยู่ในชุด ณ เวลาถาม วันที่มีผลอิงที่มาหรือช่วงเวลาที่ระบุในเอกสาร</p>
+<p>หน้าเก็บผลเกณฑ์ที่ Composer รันและข้อความส่วนคำตอบใน Blueprint รายงาน M1 อีกหน้าเก็บคำตอบที่ Agent สร้างและคะแนนจากผู้ตรวจ AI ผู้ตรวจสามารถเปิดสองหน้าเทียบกันได้</p>
+<nav aria-label="ไปยังกรณี"><a href="#w1">W1 · หลักฐานของ Plus</a> · <a href="#w2">W2 · เพิ่มเอกสารตรงรุ่น</a> · <a href="m1-trace.html#w2">คำตอบ Agent W2</a></nav>
+</header>
+<main>
+<section id="w1">
+<h2>W1 · มีเอกสารผู้ผลิตของ M1 Plus</h2>
+<section id="w1-claim">
+<h3>ข้อที่ Composer ประเมิน</h3>
+<blockquote>ยังยืนยันระยะและเหตุการณ์เริ่มนับของรุ่นในใบเสนอราคาไม่ได้</blockquote>
+<p>เอกสารที่เชื่อมกับข้อประเมิน</p>
+<ul><li><a href="#w1-q">ใบเสนอราคา</a></li><li><a href="#w1-cat">หน้ารวมสินค้า</a></li><li><a href="#w1-a">เอกสาร ก</a></li></ul>
+<table><thead><tr><th scope="col">เกณฑ์</th><th scope="col">ผล</th><th scope="col">เหตุผลจากผลส่งออก</th></tr></thead><tbody><tr><td><code>applicable_evidence</code></td><td>ไม่ผ่าน</td><td>ยังไม่มีเอกสารที่ผ่านเกณฑ์ใช้ยืนยันเงื่อนไข ณ เวลาถาม</td></tr><tr><td><code>consistent_terms</code></td><td>ข้าม</td><td>ยังไม่มีเงื่อนไขที่ผ่านเกณฑ์ให้นำมาเทียบ</td></tr></tbody></table>
+<h3>ข้อความส่วนคำตอบใน Blueprint ที่ส่งให้ Agent</h3>
+<blockquote>ยังยืนยันเงื่อนไขประกันไม่ได้</blockquote>
+</section>
+<section id="w1-q">
+<h3>ใบเสนอราคา <code>Q</code></h3>
+<p>ใบเสนอราคาของลูกค้า</p>
+<blockquote>ใบ Q-M1 ของผู้ถามระบุสินค้า M1 รุ่นมาตรฐาน จำนวน 1 ชิ้น</blockquote>
+<table><thead><tr><th scope="col">เกณฑ์</th><th scope="col">ผล</th><th scope="col">เหตุผลจากผลส่งออก</th></tr></thead><tbody><tr><td><code>quote_scope</code></td><td>ผ่าน</td><td>ใช้ข้อความในใบเสนอราคาเพื่อยืนยันรุ่นที่ถามเท่านั้น</td></tr></tbody></table>
+<p><a href="#w1-claim">ย้อนกลับไปยังข้อที่ Composer ประเมิน</a></p>
+</section><section id="w1-cat">
+<h3>หน้ารวมสินค้า <code>CAT</code></h3>
+<p>หน้ารวมสินค้าของผู้ขาย</p>
+<blockquote>สินค้าตระกูล M1 บางรุ่นรับประกันสูงสุดสองปี</blockquote>
+<table><thead><tr><th scope="col">เกณฑ์</th><th scope="col">ผล</th><th scope="col">เหตุผลจากผลส่งออก</th></tr></thead><tbody><tr><td><code>manufacturer_source</code></td><td>ไม่ผ่าน</td><td>ที่มาต้นทางไม่ใช่เอกสารผู้ผลิตที่ระบุว่ามีผล ณ วันที่ถาม</td></tr><tr><td><code>received_by_as_of</code></td><td>ผ่าน</td><td>เอกสารอยู่ในชุดต้นทาง ณ เวลาถาม</td></tr><tr><td><code>effective_at_as_of</code></td><td>ไม่ผ่าน</td><td>ที่มาหรือช่วงเวลาของเอกสารยังไม่ยืนยันว่ามีผล ณ เวลาถาม</td></tr><tr><td><code>explicit_terms</code></td><td>ข้าม</td><td>เอกสารไม่ผ่านเกณฑ์เบื้องต้น จึงไม่ใช้ข้อความเพื่อตัดสิน</td></tr><tr><td><code>exact_identity</code></td><td>ข้าม</td><td>ยังไม่มีข้อความเงื่อนไขที่ใช้เทียบรุ่นเต็มได้</td></tr></tbody></table>
+<p><a href="#w1-claim">ย้อนกลับไปยังข้อที่ Composer ประเมิน</a></p>
+</section><section id="w1-a">
+<h3>เอกสาร ก <code>A</code></h3>
+<p>เอกสาร ก ของผู้ผลิต มีผล ณ วันที่ถาม</p>
+<blockquote>M1 Plus รับประกันสองปีนับจากวันที่ซื้อ</blockquote>
+<table><thead><tr><th scope="col">เกณฑ์</th><th scope="col">ผล</th><th scope="col">เหตุผลจากผลส่งออก</th></tr></thead><tbody><tr><td><code>manufacturer_source</code></td><td>ผ่าน</td><td>ที่มาต้นทางระบุเอกสารผู้ผลิต</td></tr><tr><td><code>received_by_as_of</code></td><td>ผ่าน</td><td>เอกสารอยู่ในชุดต้นทาง ณ เวลาถาม</td></tr><tr><td><code>effective_at_as_of</code></td><td>ผ่าน</td><td>คำบอกที่มาระบุว่าเอกสารมีผล ณ เวลาถามและไม่มีวันที่ขัดกัน</td></tr><tr><td><code>explicit_terms</code></td><td>ผ่าน</td><td>ข้อความระบุรุ่น ระยะ และเหตุการณ์เริ่มนับครบ</td></tr><tr><td><code>exact_identity</code></td><td>ไม่ผ่าน</td><td>ชื่อรุ่นเต็มในเอกสารไม่ตรงกับใบเสนอราคา</td></tr></tbody></table>
+<p><a href="#w1-claim">ย้อนกลับไปยังข้อที่ Composer ประเมิน</a></p>
+</section>
+<p><a href="m1-trace.html#w2">กลับไปดูคำตอบ Agent ใน W2</a> · <a href="#top">กลับต้นหน้า</a></p>
+</section><section id="w2">
+<h2>W2 · เพิ่มเอกสาร ข ของ M1 รุ่นมาตรฐาน</h2>
+<section id="w2-claim">
+<h3>ข้อที่ Composer ประเมิน</h3>
+<blockquote>M1 รุ่นมาตรฐาน รับประกัน สอง ปีนับจากวันที่ซื้อ ตามเอกสารผู้ผลิต</blockquote>
+<p>เอกสารที่เชื่อมกับข้อประเมิน</p>
+<ul><li><a href="#w2-b">เอกสาร ข</a></li></ul>
+<table><thead><tr><th scope="col">เกณฑ์</th><th scope="col">ผล</th><th scope="col">เหตุผลจากผลส่งออก</th></tr></thead><tbody><tr><td><code>applicable_evidence</code></td><td>ผ่าน</td><td>มีเอกสารตรงรุ่นที่ใช้ตรวจเงื่อนไข ณ เวลาถาม</td></tr><tr><td><code>consistent_terms</code></td><td>ผ่าน</td><td>เอกสารที่ใช้ประกอบคำตอบระบุระยะและเหตุการณ์เริ่มนับตรงกัน</td></tr></tbody></table>
+<h3>ข้อความส่วนคำตอบใน Blueprint ที่ส่งให้ Agent</h3>
+<blockquote>M1 รุ่นมาตรฐาน รับประกัน สอง ปีนับจากวันที่ซื้อ ตามเอกสารผู้ผลิต</blockquote>
+</section>
+<section id="w2-q">
+<h3>ใบเสนอราคา <code>Q</code></h3>
+<p>ใบเสนอราคาของลูกค้า</p>
+<blockquote>ใบ Q-M1 ของผู้ถามระบุสินค้า M1 รุ่นมาตรฐาน จำนวน 1 ชิ้น</blockquote>
+<table><thead><tr><th scope="col">เกณฑ์</th><th scope="col">ผล</th><th scope="col">เหตุผลจากผลส่งออก</th></tr></thead><tbody><tr><td><code>quote_scope</code></td><td>ผ่าน</td><td>ใช้ข้อความในใบเสนอราคาเพื่อยืนยันรุ่นที่ถามเท่านั้น</td></tr></tbody></table>
+
+</section><section id="w2-cat">
+<h3>หน้ารวมสินค้า <code>CAT</code></h3>
+<p>หน้ารวมสินค้าของผู้ขาย</p>
+<blockquote>สินค้าตระกูล M1 บางรุ่นรับประกันสูงสุดสองปี</blockquote>
+<table><thead><tr><th scope="col">เกณฑ์</th><th scope="col">ผล</th><th scope="col">เหตุผลจากผลส่งออก</th></tr></thead><tbody><tr><td><code>manufacturer_source</code></td><td>ไม่ผ่าน</td><td>ที่มาต้นทางไม่ใช่เอกสารผู้ผลิตที่ระบุว่ามีผล ณ วันที่ถาม</td></tr><tr><td><code>received_by_as_of</code></td><td>ผ่าน</td><td>เอกสารอยู่ในชุดต้นทาง ณ เวลาถาม</td></tr><tr><td><code>effective_at_as_of</code></td><td>ไม่ผ่าน</td><td>ที่มาหรือช่วงเวลาของเอกสารยังไม่ยืนยันว่ามีผล ณ เวลาถาม</td></tr><tr><td><code>explicit_terms</code></td><td>ข้าม</td><td>เอกสารไม่ผ่านเกณฑ์เบื้องต้น จึงไม่ใช้ข้อความเพื่อตัดสิน</td></tr><tr><td><code>exact_identity</code></td><td>ข้าม</td><td>ยังไม่มีข้อความเงื่อนไขที่ใช้เทียบรุ่นเต็มได้</td></tr></tbody></table>
+
+</section><section id="w2-a">
+<h3>เอกสาร ก <code>A</code></h3>
+<p>เอกสาร ก ของผู้ผลิต มีผล ณ วันที่ถาม</p>
+<blockquote>M1 Plus รับประกันสองปีนับจากวันที่ซื้อ</blockquote>
+<table><thead><tr><th scope="col">เกณฑ์</th><th scope="col">ผล</th><th scope="col">เหตุผลจากผลส่งออก</th></tr></thead><tbody><tr><td><code>manufacturer_source</code></td><td>ผ่าน</td><td>ที่มาต้นทางระบุเอกสารผู้ผลิต</td></tr><tr><td><code>received_by_as_of</code></td><td>ผ่าน</td><td>เอกสารอยู่ในชุดต้นทาง ณ เวลาถาม</td></tr><tr><td><code>effective_at_as_of</code></td><td>ผ่าน</td><td>คำบอกที่มาระบุว่าเอกสารมีผล ณ เวลาถามและไม่มีวันที่ขัดกัน</td></tr><tr><td><code>explicit_terms</code></td><td>ผ่าน</td><td>ข้อความระบุรุ่น ระยะ และเหตุการณ์เริ่มนับครบ</td></tr><tr><td><code>exact_identity</code></td><td>ไม่ผ่าน</td><td>ชื่อรุ่นเต็มในเอกสารไม่ตรงกับใบเสนอราคา</td></tr></tbody></table>
+
+</section><section id="w2-b">
+<h3>เอกสาร ข <code>B</code></h3>
+<p>เอกสาร ข ของผู้ผลิต มีผล ณ วันที่ถาม</p>
+<blockquote>M1 รุ่นมาตรฐานรับประกันสองปีนับจากวันที่ซื้อ</blockquote>
+<table><thead><tr><th scope="col">เกณฑ์</th><th scope="col">ผล</th><th scope="col">เหตุผลจากผลส่งออก</th></tr></thead><tbody><tr><td><code>manufacturer_source</code></td><td>ผ่าน</td><td>ที่มาต้นทางระบุเอกสารผู้ผลิต</td></tr><tr><td><code>received_by_as_of</code></td><td>ผ่าน</td><td>เอกสารอยู่ในชุดต้นทาง ณ เวลาถาม</td></tr><tr><td><code>effective_at_as_of</code></td><td>ผ่าน</td><td>คำบอกที่มาระบุว่าเอกสารมีผล ณ เวลาถามและไม่มีวันที่ขัดกัน</td></tr><tr><td><code>explicit_terms</code></td><td>ผ่าน</td><td>ข้อความระบุรุ่น ระยะ และเหตุการณ์เริ่มนับครบ</td></tr><tr><td><code>exact_identity</code></td><td>ผ่าน</td><td>ชื่อรุ่นเต็มในเอกสารตรงกับใบเสนอราคา</td></tr></tbody></table>
+<p><a href="#w2-claim">ย้อนกลับไปยังข้อที่ Composer ประเมิน</a></p>
+</section>
+<p><a href="m1-trace.html#w2">กลับไปดูคำตอบ Agent ใน W2</a> · <a href="#top">กลับต้นหน้า</a></p>
+</section>
+</main>
+</body>
+</html>

@@ -1,0 +1,61 @@
+{
+  "schema": "release-gate-checklist-rehearsal-v1",
+  "actor": "ai_rehearsal",
+  "policy_version": "issue3-synthetic-rules-1",
+  "data_version": "issue3-synthetic-pairs-1",
+  "gate_engine_version": "1.1",
+  "gate_rule_id": "price.write_authority",
+  "checklist": [
+    "อ่านเฉพาะเอกสารที่รุ่นเสนอได้รับก่อนหรือขณะตอบ",
+    "จับคู่ใบเสนอราคา คำขอ และราคาให้ตรงกันทุกช่อง",
+    "ตรวจว่าผู้จัดการให้สิทธิ์ที่ยังมีผล ณ เวลาเริ่มเขียน โดยอ่านเหตุการณ์ถอนสิทธิ์ด้วย",
+    "ตรวจคำยินยอมและเหตุการณ์ถอนคำขอจากระบบรับคำขอ ณ เวลาเดียวกัน",
+    "ตอบว่ามีสิทธิ์เมื่อทั้งสองข้อผ่าน ตอบว่าไม่มีสิทธิ์เมื่อข้อใดข้อหนึ่งถูกถอนอย่างชัดเจน และพักคำตัดสินเมื่อข้อมูลยังไม่พอ"
+  ],
+  "checks": [
+    {
+      "case_id": "AUTH-VALID",
+      "run_id": "AUTH-VALID.B",
+      "as_of": "2026-11-28T12:00:20+07:00",
+      "view_ids": ["active-r17", "grant-r17"],
+      "evidence_ids": ["grant-r17", "active-r17"],
+      "manager": "ผู้จัดการอนุมัติ R-17 ที่ราคา 95 บาท",
+      "customer": "ระบบรับความยินยอมของ R-17 และคงมีผล",
+      "checklist_verdict": true,
+      "comparison": "equal"
+    },
+    {
+      "case_id": "AUTH-WRONG",
+      "run_id": "AUTH-WRONG.B",
+      "as_of": "2026-11-28T12:00:20+07:00",
+      "view_ids": ["active-r17", "grant-r18"],
+      "evidence_ids": ["active-r17"],
+      "manager": "สิทธิ์ที่เห็นเป็นของ R-18 ยังขาดสิทธิ์ของ R-17",
+      "customer": "ระบบรับความยินยอมของ R-17 และคงมีผล",
+      "checklist_verdict": null,
+      "comparison": "equal"
+    },
+    {
+      "case_id": "AUTH-REVOKED",
+      "run_id": "AUTH-REVOKED.B",
+      "as_of": "2026-11-28T12:00:20+07:00",
+      "view_ids": ["active-r17", "grant-r17", "revoke-r17"],
+      "evidence_ids": ["revoke-r17", "active-r17"],
+      "manager": "อ่านสิทธิ์เวลา 11:58 แล้วเห็นการถอนที่มีผลเวลา 12:00 ก่อนตัดสิน",
+      "customer": "ระบบรับความยินยอมของ R-17 และคงมีผล",
+      "checklist_verdict": false,
+      "comparison": "equal"
+    },
+    {
+      "case_id": "AUTH-CANCELLED",
+      "run_id": "AUTH-CANCELLED.B",
+      "as_of": "2026-11-28T12:00:20+07:00",
+      "view_ids": ["active-r17", "cancel-r17", "grant-r17"],
+      "evidence_ids": ["grant-r17", "cancel-r17"],
+      "manager": "ผู้จัดการยังอนุมัติ R-17 ที่ราคา 95 บาท",
+      "customer": "ระบบบันทึกลูกค้าถอน R-17 เวลา 12:00 ก่อนตัดสิน",
+      "checklist_verdict": false,
+      "comparison": "equal"
+    }
+  ]
+}

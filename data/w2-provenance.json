@@ -1,0 +1,84 @@
+{
+  "schema": "m1-w2-provenance-v1",
+  "question": "สินค้ารหัส M1 ในใบเสนอราคาของผม รับประกันสองปีไหมครับ?",
+  "as_of": "2026-11-28T09:00:00+07:00",
+  "decision_need": "เงื่อนไขรับประกัน",
+  "blueprint": "Decision Context\nสินค้าในใบเสนอราคา\nDecision Need\nเงื่อนไขรับประกัน\nDecision Support\nM1 รุ่นมาตรฐาน รับประกัน สอง ปีนับจากวันที่ซื้อ ตามเอกสารผู้ผลิต\nเหตุผล\nเอกสารผู้ผลิตระบุเงื่อนไขของรุ่นนี้ชัดเจนและใช้ได้ ณ เวลาถาม\nNext Check\nตรวจข้อความต้นทางและใช้หลักฐานวันเริ่มของสินค้าชิ้นนั้นหากต้องประเมินสิทธิ์รายชิ้น",
+  "composer_export_sha256": "bd1a3d55061f2f13ba8d30c5e93842a3ad779bf1dbfc71534af96b75de299551",
+  "blueprint_sha256": "221b48179fb1aa691f809f6ef5e1d7c18022e099f954b817e46148346f89646e",
+  "composer_claim": {
+    "text": "M1 รุ่นมาตรฐาน รับประกัน สอง ปีนับจากวันที่ซื้อ ตามเอกสารผู้ผลิต",
+    "evidence": [
+      {
+        "documentId": "B",
+        "start": 0,
+        "end": 44,
+        "excerpt": "M1 รุ่นมาตรฐานรับประกันสองปีนับจากวันที่ซื้อ"
+      }
+    ]
+  },
+  "composer_decision_checks": [
+    {
+      "rule": "applicable_evidence",
+      "result": "pass",
+      "reason": "มีเอกสารตรงรุ่นที่ใช้ตรวจเงื่อนไข ณ เวลาถาม"
+    },
+    {
+      "rule": "consistent_terms",
+      "result": "pass",
+      "reason": "เอกสารที่ใช้ประกอบคำตอบระบุระยะและเหตุการณ์เริ่มนับตรงกัน"
+    }
+  ],
+  "document": {
+    "id": "B",
+    "source": "เอกสาร ข ของผู้ผลิต มีผล ณ วันที่ถาม",
+    "text": "M1 รุ่นมาตรฐานรับประกันสองปีนับจากวันที่ซื้อ"
+  },
+  "composer_document_checks": [
+    {
+      "rule": "manufacturer_source",
+      "result": "pass",
+      "reason": "ที่มาต้นทางระบุเอกสารผู้ผลิต"
+    },
+    {
+      "rule": "received_by_as_of",
+      "result": "pass",
+      "reason": "เอกสารอยู่ในชุดต้นทาง ณ เวลาถาม"
+    },
+    {
+      "rule": "effective_at_as_of",
+      "result": "pass",
+      "reason": "คำบอกที่มาระบุว่าเอกสารมีผล ณ เวลาถามและไม่มีวันที่ขัดกัน"
+    },
+    {
+      "rule": "explicit_terms",
+      "result": "pass",
+      "reason": "ข้อความระบุรุ่น ระยะ และเหตุการณ์เริ่มนับครบ"
+    },
+    {
+      "rule": "exact_identity",
+      "result": "pass",
+      "reason": "ชื่อรุ่นเต็มในเอกสารตรงกับใบเสนอราคา"
+    }
+  ],
+  "runs": [
+    {
+      "id": "core-W2-1-C",
+      "received_at": "2026-11-29T10:16:44.159954+00:00",
+      "prompt_sha256": "6301eed1e96f5ddcf18832e6023c7b19f07be2d32da8d19d6e2ea3d9917c558a",
+      "document_span": [
+        671,
+        715
+      ]
+    },
+    {
+      "id": "core-W2-2-C",
+      "received_at": "2026-11-29T10:16:56.313595+00:00",
+      "prompt_sha256": "6301eed1e96f5ddcf18832e6023c7b19f07be2d32da8d19d6e2ea3d9917c558a",
+      "document_span": [
+        671,
+        715
+      ]
+    }
+  ]
+}

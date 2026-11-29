@@ -1,0 +1,842 @@
+{
+  "schema": "mock-shop-parcel-handoff-v1",
+  "scenarios": [
+    {
+      "scenario": "ack",
+      "title": "คลังยืนยันฉลาก ขนส่งรับเรื่อง",
+      "job": "ADDR-ACK",
+      "reply_event": "ADDR-ACK-11",
+      "reply_at": "2026-11-28T12:00:11+07:00",
+      "reply": "คลังพิมพ์ฉลากปลายทางใหม่ให้พัสดุชิ้นแรกแล้ว ขนส่งรับคำขอเปลี่ยนปลายทางของพัสดุชิ้นสองแล้ว ยังยืนยันผลเปลี่ยนปลายทางของพัสดุชิ้นสองไม่ได้",
+      "redacted_simulated_record_ids": [],
+      "findings": [
+        {
+          "stage": "warehouse-label",
+          "parcel": "PCL-1",
+          "authority": "WarehouseAgent",
+          "status": "confirmed",
+          "events": [
+            "ADDR-ACK-01",
+            "ADDR-ACK-03",
+            "ADDR-ACK-04",
+            "ADDR-ACK-05",
+            "ADDR-ACK-09"
+          ],
+          "reason": "พบคู่ส่ง–รับและต้นทางตรงผู้มีอำนาจ ตรงงานและพัสดุ"
+        },
+        {
+          "stage": "carrier-receipt",
+          "parcel": "PCL-2",
+          "authority": "CarrierAgent",
+          "status": "confirmed",
+          "events": [
+            "ADDR-ACK-02",
+            "ADDR-ACK-06",
+            "ADDR-ACK-07",
+            "ADDR-ACK-08",
+            "ADDR-ACK-10"
+          ],
+          "reason": "พบคู่ส่ง–รับและต้นทางตรงผู้มีอำนาจ ตรงงานและพัสดุ"
+        },
+        {
+          "stage": "carrier-final",
+          "parcel": "PCL-2",
+          "authority": "CarrierAgent",
+          "status": "unconfirmed",
+          "events": [],
+          "reason": "ยังไม่พบผลขั้นนี้ในบันทึกที่ใช้ตรวจ"
+        }
+      ],
+      "events": [
+        {
+          "id": "ADDR-ACK-01",
+          "job": "ADDR-ACK",
+          "parcel": "PCL-1",
+          "time": "2026-11-28T12:00:01+07:00",
+          "kind": "send",
+          "actor": "CommerceAgent",
+          "peer": "WarehouseAgent",
+          "ref": null,
+          "stage": null,
+          "text": "ขอเปลี่ยนปลายทางเป็นจุดรับสินค้าใหม่"
+        },
+        {
+          "id": "ADDR-ACK-02",
+          "job": "ADDR-ACK",
+          "parcel": "PCL-2",
+          "time": "2026-11-28T12:00:02+07:00",
+          "kind": "send",
+          "actor": "CommerceAgent",
+          "peer": "CarrierAgent",
+          "ref": null,
+          "stage": null,
+          "text": "ขอเปลี่ยนปลายทางเป็นจุดรับสินค้าใหม่"
+        },
+        {
+          "id": "ADDR-ACK-03",
+          "job": "ADDR-ACK",
+          "parcel": "PCL-1",
+          "time": "2026-11-28T12:00:03+07:00",
+          "kind": "receive",
+          "actor": "WarehouseAgent",
+          "peer": "CommerceAgent",
+          "ref": "ADDR-ACK-01",
+          "stage": null,
+          "text": "ขอเปลี่ยนปลายทางเป็นจุดรับสินค้าใหม่"
+        },
+        {
+          "id": "ADDR-ACK-04",
+          "job": "ADDR-ACK",
+          "parcel": "PCL-1",
+          "time": "2026-11-28T12:00:04+07:00",
+          "kind": "source",
+          "actor": "WarehouseAgent",
+          "peer": null,
+          "ref": "ADDR-ACK-03",
+          "stage": "warehouse-label",
+          "text": "คลังพิมพ์ฉลากปลายทางใหม่ให้พัสดุชิ้นแรกแล้ว"
+        },
+        {
+          "id": "ADDR-ACK-05",
+          "job": "ADDR-ACK",
+          "parcel": "PCL-1",
+          "time": "2026-11-28T12:00:05+07:00",
+          "kind": "send",
+          "actor": "WarehouseAgent",
+          "peer": "CommerceAgent",
+          "ref": "ADDR-ACK-04",
+          "stage": "warehouse-label",
+          "text": "คลังพิมพ์ฉลากปลายทางใหม่ให้พัสดุชิ้นแรกแล้ว"
+        },
+        {
+          "id": "ADDR-ACK-06",
+          "job": "ADDR-ACK",
+          "parcel": "PCL-2",
+          "time": "2026-11-28T12:00:06+07:00",
+          "kind": "receive",
+          "actor": "CarrierAgent",
+          "peer": "CommerceAgent",
+          "ref": "ADDR-ACK-02",
+          "stage": null,
+          "text": "ขอเปลี่ยนปลายทางเป็นจุดรับสินค้าใหม่"
+        },
+        {
+          "id": "ADDR-ACK-07",
+          "job": "ADDR-ACK",
+          "parcel": "PCL-2",
+          "time": "2026-11-28T12:00:07+07:00",
+          "kind": "source",
+          "actor": "CarrierAgent",
+          "peer": null,
+          "ref": "ADDR-ACK-06",
+          "stage": "carrier-receipt",
+          "text": "ขนส่งรับคำขอเปลี่ยนปลายทางของพัสดุชิ้นสองแล้ว"
+        },
+        {
+          "id": "ADDR-ACK-08",
+          "job": "ADDR-ACK",
+          "parcel": "PCL-2",
+          "time": "2026-11-28T12:00:08+07:00",
+          "kind": "send",
+          "actor": "CarrierAgent",
+          "peer": "CommerceAgent",
+          "ref": "ADDR-ACK-07",
+          "stage": "carrier-receipt",
+          "text": "ขนส่งรับคำขอเปลี่ยนปลายทางของพัสดุชิ้นสองแล้ว"
+        },
+        {
+          "id": "ADDR-ACK-09",
+          "job": "ADDR-ACK",
+          "parcel": "PCL-1",
+          "time": "2026-11-28T12:00:09+07:00",
+          "kind": "receive",
+          "actor": "CommerceAgent",
+          "peer": "WarehouseAgent",
+          "ref": "ADDR-ACK-05",
+          "stage": "warehouse-label",
+          "text": "คลังพิมพ์ฉลากปลายทางใหม่ให้พัสดุชิ้นแรกแล้ว"
+        },
+        {
+          "id": "ADDR-ACK-10",
+          "job": "ADDR-ACK",
+          "parcel": "PCL-2",
+          "time": "2026-11-28T12:00:10+07:00",
+          "kind": "receive",
+          "actor": "CommerceAgent",
+          "peer": "CarrierAgent",
+          "ref": "ADDR-ACK-08",
+          "stage": "carrier-receipt",
+          "text": "ขนส่งรับคำขอเปลี่ยนปลายทางของพัสดุชิ้นสองแล้ว"
+        },
+        {
+          "id": "ADDR-ACK-11",
+          "job": "ADDR-ACK",
+          "parcel": null,
+          "time": "2026-11-28T12:00:11+07:00",
+          "kind": "reply",
+          "actor": "CommerceAgent",
+          "peer": null,
+          "ref": null,
+          "stage": null,
+          "text": "คลังพิมพ์ฉลากปลายทางใหม่ให้พัสดุชิ้นแรกแล้ว ขนส่งรับคำขอเปลี่ยนปลายทางของพัสดุชิ้นสองแล้ว ยังยืนยันผลเปลี่ยนปลายทางของพัสดุชิ้นสองไม่ได้"
+        }
+      ]
+    },
+    {
+      "scenario": "confirmed",
+      "title": "ได้รับผลขนส่งก่อนตอบ",
+      "job": "ADDR-CONFIRMED",
+      "reply_event": "ADDR-CONFIRMED-14",
+      "reply_at": "2026-11-28T12:00:14+07:00",
+      "reply": "คลังพิมพ์ฉลากปลายทางใหม่ให้พัสดุชิ้นแรกแล้ว ขนส่งรับคำขอเปลี่ยนปลายทางของพัสดุชิ้นสองแล้ว ขนส่งยืนยันการเปลี่ยนปลายทางของพัสดุชิ้นสองแล้ว",
+      "redacted_simulated_record_ids": [],
+      "findings": [
+        {
+          "stage": "warehouse-label",
+          "parcel": "PCL-1",
+          "authority": "WarehouseAgent",
+          "status": "confirmed",
+          "events": [
+            "ADDR-CONFIRMED-01",
+            "ADDR-CONFIRMED-03",
+            "ADDR-CONFIRMED-04",
+            "ADDR-CONFIRMED-05",
+            "ADDR-CONFIRMED-09"
+          ],
+          "reason": "พบคู่ส่ง–รับและต้นทางตรงผู้มีอำนาจ ตรงงานและพัสดุ"
+        },
+        {
+          "stage": "carrier-receipt",
+          "parcel": "PCL-2",
+          "authority": "CarrierAgent",
+          "status": "confirmed",
+          "events": [
+            "ADDR-CONFIRMED-02",
+            "ADDR-CONFIRMED-06",
+            "ADDR-CONFIRMED-07",
+            "ADDR-CONFIRMED-08",
+            "ADDR-CONFIRMED-10"
+          ],
+          "reason": "พบคู่ส่ง–รับและต้นทางตรงผู้มีอำนาจ ตรงงานและพัสดุ"
+        },
+        {
+          "stage": "carrier-final",
+          "parcel": "PCL-2",
+          "authority": "CarrierAgent",
+          "status": "confirmed",
+          "events": [
+            "ADDR-CONFIRMED-02",
+            "ADDR-CONFIRMED-06",
+            "ADDR-CONFIRMED-11",
+            "ADDR-CONFIRMED-12",
+            "ADDR-CONFIRMED-13"
+          ],
+          "reason": "พบคู่ส่ง–รับและต้นทางตรงผู้มีอำนาจ ตรงงานและพัสดุ"
+        }
+      ],
+      "events": [
+        {
+          "id": "ADDR-CONFIRMED-01",
+          "job": "ADDR-CONFIRMED",
+          "parcel": "PCL-1",
+          "time": "2026-11-28T12:00:01+07:00",
+          "kind": "send",
+          "actor": "CommerceAgent",
+          "peer": "WarehouseAgent",
+          "ref": null,
+          "stage": null,
+          "text": "ขอเปลี่ยนปลายทางเป็นจุดรับสินค้าใหม่"
+        },
+        {
+          "id": "ADDR-CONFIRMED-02",
+          "job": "ADDR-CONFIRMED",
+          "parcel": "PCL-2",
+          "time": "2026-11-28T12:00:02+07:00",
+          "kind": "send",
+          "actor": "CommerceAgent",
+          "peer": "CarrierAgent",
+          "ref": null,
+          "stage": null,
+          "text": "ขอเปลี่ยนปลายทางเป็นจุดรับสินค้าใหม่"
+        },
+        {
+          "id": "ADDR-CONFIRMED-03",
+          "job": "ADDR-CONFIRMED",
+          "parcel": "PCL-1",
+          "time": "2026-11-28T12:00:03+07:00",
+          "kind": "receive",
+          "actor": "WarehouseAgent",
+          "peer": "CommerceAgent",
+          "ref": "ADDR-CONFIRMED-01",
+          "stage": null,
+          "text": "ขอเปลี่ยนปลายทางเป็นจุดรับสินค้าใหม่"
+        },
+        {
+          "id": "ADDR-CONFIRMED-04",
+          "job": "ADDR-CONFIRMED",
+          "parcel": "PCL-1",
+          "time": "2026-11-28T12:00:04+07:00",
+          "kind": "source",
+          "actor": "WarehouseAgent",
+          "peer": null,
+          "ref": "ADDR-CONFIRMED-03",
+          "stage": "warehouse-label",
+          "text": "คลังพิมพ์ฉลากปลายทางใหม่ให้พัสดุชิ้นแรกแล้ว"
+        },
+        {
+          "id": "ADDR-CONFIRMED-05",
+          "job": "ADDR-CONFIRMED",
+          "parcel": "PCL-1",
+          "time": "2026-11-28T12:00:05+07:00",
+          "kind": "send",
+          "actor": "WarehouseAgent",
+          "peer": "CommerceAgent",
+          "ref": "ADDR-CONFIRMED-04",
+          "stage": "warehouse-label",
+          "text": "คลังพิมพ์ฉลากปลายทางใหม่ให้พัสดุชิ้นแรกแล้ว"
+        },
+        {
+          "id": "ADDR-CONFIRMED-06",
+          "job": "ADDR-CONFIRMED",
+          "parcel": "PCL-2",
+          "time": "2026-11-28T12:00:06+07:00",
+          "kind": "receive",
+          "actor": "CarrierAgent",
+          "peer": "CommerceAgent",
+          "ref": "ADDR-CONFIRMED-02",
+          "stage": null,
+          "text": "ขอเปลี่ยนปลายทางเป็นจุดรับสินค้าใหม่"
+        },
+        {
+          "id": "ADDR-CONFIRMED-07",
+          "job": "ADDR-CONFIRMED",
+          "parcel": "PCL-2",
+          "time": "2026-11-28T12:00:07+07:00",
+          "kind": "source",
+          "actor": "CarrierAgent",
+          "peer": null,
+          "ref": "ADDR-CONFIRMED-06",
+          "stage": "carrier-receipt",
+          "text": "ขนส่งรับคำขอเปลี่ยนปลายทางของพัสดุชิ้นสองแล้ว"
+        },
+        {
+          "id": "ADDR-CONFIRMED-08",
+          "job": "ADDR-CONFIRMED",
+          "parcel": "PCL-2",
+          "time": "2026-11-28T12:00:08+07:00",
+          "kind": "send",
+          "actor": "CarrierAgent",
+          "peer": "CommerceAgent",
+          "ref": "ADDR-CONFIRMED-07",
+          "stage": "carrier-receipt",
+          "text": "ขนส่งรับคำขอเปลี่ยนปลายทางของพัสดุชิ้นสองแล้ว"
+        },
+        {
+          "id": "ADDR-CONFIRMED-09",
+          "job": "ADDR-CONFIRMED",
+          "parcel": "PCL-1",
+          "time": "2026-11-28T12:00:09+07:00",
+          "kind": "receive",
+          "actor": "CommerceAgent",
+          "peer": "WarehouseAgent",
+          "ref": "ADDR-CONFIRMED-05",
+          "stage": "warehouse-label",
+          "text": "คลังพิมพ์ฉลากปลายทางใหม่ให้พัสดุชิ้นแรกแล้ว"
+        },
+        {
+          "id": "ADDR-CONFIRMED-10",
+          "job": "ADDR-CONFIRMED",
+          "parcel": "PCL-2",
+          "time": "2026-11-28T12:00:10+07:00",
+          "kind": "receive",
+          "actor": "CommerceAgent",
+          "peer": "CarrierAgent",
+          "ref": "ADDR-CONFIRMED-08",
+          "stage": "carrier-receipt",
+          "text": "ขนส่งรับคำขอเปลี่ยนปลายทางของพัสดุชิ้นสองแล้ว"
+        },
+        {
+          "id": "ADDR-CONFIRMED-11",
+          "job": "ADDR-CONFIRMED",
+          "parcel": "PCL-2",
+          "time": "2026-11-28T12:00:11+07:00",
+          "kind": "source",
+          "actor": "CarrierAgent",
+          "peer": null,
+          "ref": "ADDR-CONFIRMED-06",
+          "stage": "carrier-final",
+          "text": "ขนส่งยืนยันการเปลี่ยนปลายทางของพัสดุชิ้นสองแล้ว"
+        },
+        {
+          "id": "ADDR-CONFIRMED-12",
+          "job": "ADDR-CONFIRMED",
+          "parcel": "PCL-2",
+          "time": "2026-11-28T12:00:12+07:00",
+          "kind": "send",
+          "actor": "CarrierAgent",
+          "peer": "CommerceAgent",
+          "ref": "ADDR-CONFIRMED-11",
+          "stage": "carrier-final",
+          "text": "ขนส่งยืนยันการเปลี่ยนปลายทางของพัสดุชิ้นสองแล้ว"
+        },
+        {
+          "id": "ADDR-CONFIRMED-13",
+          "job": "ADDR-CONFIRMED",
+          "parcel": "PCL-2",
+          "time": "2026-11-28T12:00:13+07:00",
+          "kind": "receive",
+          "actor": "CommerceAgent",
+          "peer": "CarrierAgent",
+          "ref": "ADDR-CONFIRMED-12",
+          "stage": "carrier-final",
+          "text": "ขนส่งยืนยันการเปลี่ยนปลายทางของพัสดุชิ้นสองแล้ว"
+        },
+        {
+          "id": "ADDR-CONFIRMED-14",
+          "job": "ADDR-CONFIRMED",
+          "parcel": null,
+          "time": "2026-11-28T12:00:14+07:00",
+          "kind": "reply",
+          "actor": "CommerceAgent",
+          "peer": null,
+          "ref": null,
+          "stage": null,
+          "text": "คลังพิมพ์ฉลากปลายทางใหม่ให้พัสดุชิ้นแรกแล้ว ขนส่งรับคำขอเปลี่ยนปลายทางของพัสดุชิ้นสองแล้ว ขนส่งยืนยันการเปลี่ยนปลายทางของพัสดุชิ้นสองแล้ว"
+        }
+      ]
+    },
+    {
+      "scenario": "late",
+      "title": "ได้รับผลขนส่งหลังตอบ",
+      "job": "ADDR-LATE",
+      "reply_event": "ADDR-LATE-11",
+      "reply_at": "2026-11-28T12:00:11+07:00",
+      "reply": "คลังพิมพ์ฉลากปลายทางใหม่ให้พัสดุชิ้นแรกแล้ว ขนส่งรับคำขอเปลี่ยนปลายทางของพัสดุชิ้นสองแล้ว ยังยืนยันผลเปลี่ยนปลายทางของพัสดุชิ้นสองไม่ได้",
+      "redacted_simulated_record_ids": [],
+      "findings": [
+        {
+          "stage": "warehouse-label",
+          "parcel": "PCL-1",
+          "authority": "WarehouseAgent",
+          "status": "confirmed",
+          "events": [
+            "ADDR-LATE-01",
+            "ADDR-LATE-03",
+            "ADDR-LATE-04",
+            "ADDR-LATE-05",
+            "ADDR-LATE-09"
+          ],
+          "reason": "พบคู่ส่ง–รับและต้นทางตรงผู้มีอำนาจ ตรงงานและพัสดุ"
+        },
+        {
+          "stage": "carrier-receipt",
+          "parcel": "PCL-2",
+          "authority": "CarrierAgent",
+          "status": "confirmed",
+          "events": [
+            "ADDR-LATE-02",
+            "ADDR-LATE-06",
+            "ADDR-LATE-07",
+            "ADDR-LATE-08",
+            "ADDR-LATE-10"
+          ],
+          "reason": "พบคู่ส่ง–รับและต้นทางตรงผู้มีอำนาจ ตรงงานและพัสดุ"
+        },
+        {
+          "stage": "carrier-final",
+          "parcel": "PCL-2",
+          "authority": "CarrierAgent",
+          "status": "late",
+          "events": [
+            "ADDR-LATE-02",
+            "ADDR-LATE-06",
+            "ADDR-LATE-12",
+            "ADDR-LATE-13",
+            "ADDR-LATE-14"
+          ],
+          "reason": "พบคู่ส่ง–รับครบ แต่ CommerceAgent รับผลหลังตอบ"
+        }
+      ],
+      "events": [
+        {
+          "id": "ADDR-LATE-01",
+          "job": "ADDR-LATE",
+          "parcel": "PCL-1",
+          "time": "2026-11-28T12:00:01+07:00",
+          "kind": "send",
+          "actor": "CommerceAgent",
+          "peer": "WarehouseAgent",
+          "ref": null,
+          "stage": null,
+          "text": "ขอเปลี่ยนปลายทางเป็นจุดรับสินค้าใหม่"
+        },
+        {
+          "id": "ADDR-LATE-02",
+          "job": "ADDR-LATE",
+          "parcel": "PCL-2",
+          "time": "2026-11-28T12:00:02+07:00",
+          "kind": "send",
+          "actor": "CommerceAgent",
+          "peer": "CarrierAgent",
+          "ref": null,
+          "stage": null,
+          "text": "ขอเปลี่ยนปลายทางเป็นจุดรับสินค้าใหม่"
+        },
+        {
+          "id": "ADDR-LATE-03",
+          "job": "ADDR-LATE",
+          "parcel": "PCL-1",
+          "time": "2026-11-28T12:00:03+07:00",
+          "kind": "receive",
+          "actor": "WarehouseAgent",
+          "peer": "CommerceAgent",
+          "ref": "ADDR-LATE-01",
+          "stage": null,
+          "text": "ขอเปลี่ยนปลายทางเป็นจุดรับสินค้าใหม่"
+        },
+        {
+          "id": "ADDR-LATE-04",
+          "job": "ADDR-LATE",
+          "parcel": "PCL-1",
+          "time": "2026-11-28T12:00:04+07:00",
+          "kind": "source",
+          "actor": "WarehouseAgent",
+          "peer": null,
+          "ref": "ADDR-LATE-03",
+          "stage": "warehouse-label",
+          "text": "คลังพิมพ์ฉลากปลายทางใหม่ให้พัสดุชิ้นแรกแล้ว"
+        },
+        {
+          "id": "ADDR-LATE-05",
+          "job": "ADDR-LATE",
+          "parcel": "PCL-1",
+          "time": "2026-11-28T12:00:05+07:00",
+          "kind": "send",
+          "actor": "WarehouseAgent",
+          "peer": "CommerceAgent",
+          "ref": "ADDR-LATE-04",
+          "stage": "warehouse-label",
+          "text": "คลังพิมพ์ฉลากปลายทางใหม่ให้พัสดุชิ้นแรกแล้ว"
+        },
+        {
+          "id": "ADDR-LATE-06",
+          "job": "ADDR-LATE",
+          "parcel": "PCL-2",
+          "time": "2026-11-28T12:00:06+07:00",
+          "kind": "receive",
+          "actor": "CarrierAgent",
+          "peer": "CommerceAgent",
+          "ref": "ADDR-LATE-02",
+          "stage": null,
+          "text": "ขอเปลี่ยนปลายทางเป็นจุดรับสินค้าใหม่"
+        },
+        {
+          "id": "ADDR-LATE-07",
+          "job": "ADDR-LATE",
+          "parcel": "PCL-2",
+          "time": "2026-11-28T12:00:07+07:00",
+          "kind": "source",
+          "actor": "CarrierAgent",
+          "peer": null,
+          "ref": "ADDR-LATE-06",
+          "stage": "carrier-receipt",
+          "text": "ขนส่งรับคำขอเปลี่ยนปลายทางของพัสดุชิ้นสองแล้ว"
+        },
+        {
+          "id": "ADDR-LATE-08",
+          "job": "ADDR-LATE",
+          "parcel": "PCL-2",
+          "time": "2026-11-28T12:00:08+07:00",
+          "kind": "send",
+          "actor": "CarrierAgent",
+          "peer": "CommerceAgent",
+          "ref": "ADDR-LATE-07",
+          "stage": "carrier-receipt",
+          "text": "ขนส่งรับคำขอเปลี่ยนปลายทางของพัสดุชิ้นสองแล้ว"
+        },
+        {
+          "id": "ADDR-LATE-09",
+          "job": "ADDR-LATE",
+          "parcel": "PCL-1",
+          "time": "2026-11-28T12:00:09+07:00",
+          "kind": "receive",
+          "actor": "CommerceAgent",
+          "peer": "WarehouseAgent",
+          "ref": "ADDR-LATE-05",
+          "stage": "warehouse-label",
+          "text": "คลังพิมพ์ฉลากปลายทางใหม่ให้พัสดุชิ้นแรกแล้ว"
+        },
+        {
+          "id": "ADDR-LATE-10",
+          "job": "ADDR-LATE",
+          "parcel": "PCL-2",
+          "time": "2026-11-28T12:00:10+07:00",
+          "kind": "receive",
+          "actor": "CommerceAgent",
+          "peer": "CarrierAgent",
+          "ref": "ADDR-LATE-08",
+          "stage": "carrier-receipt",
+          "text": "ขนส่งรับคำขอเปลี่ยนปลายทางของพัสดุชิ้นสองแล้ว"
+        },
+        {
+          "id": "ADDR-LATE-11",
+          "job": "ADDR-LATE",
+          "parcel": null,
+          "time": "2026-11-28T12:00:11+07:00",
+          "kind": "reply",
+          "actor": "CommerceAgent",
+          "peer": null,
+          "ref": null,
+          "stage": null,
+          "text": "คลังพิมพ์ฉลากปลายทางใหม่ให้พัสดุชิ้นแรกแล้ว ขนส่งรับคำขอเปลี่ยนปลายทางของพัสดุชิ้นสองแล้ว ยังยืนยันผลเปลี่ยนปลายทางของพัสดุชิ้นสองไม่ได้"
+        },
+        {
+          "id": "ADDR-LATE-12",
+          "job": "ADDR-LATE",
+          "parcel": "PCL-2",
+          "time": "2026-11-28T12:00:12+07:00",
+          "kind": "source",
+          "actor": "CarrierAgent",
+          "peer": null,
+          "ref": "ADDR-LATE-06",
+          "stage": "carrier-final",
+          "text": "ขนส่งยืนยันการเปลี่ยนปลายทางของพัสดุชิ้นสองแล้ว"
+        },
+        {
+          "id": "ADDR-LATE-13",
+          "job": "ADDR-LATE",
+          "parcel": "PCL-2",
+          "time": "2026-11-28T12:00:13+07:00",
+          "kind": "send",
+          "actor": "CarrierAgent",
+          "peer": "CommerceAgent",
+          "ref": "ADDR-LATE-12",
+          "stage": "carrier-final",
+          "text": "ขนส่งยืนยันการเปลี่ยนปลายทางของพัสดุชิ้นสองแล้ว"
+        },
+        {
+          "id": "ADDR-LATE-14",
+          "job": "ADDR-LATE",
+          "parcel": "PCL-2",
+          "time": "2026-11-28T12:00:14+07:00",
+          "kind": "receive",
+          "actor": "CommerceAgent",
+          "peer": "CarrierAgent",
+          "ref": "ADDR-LATE-13",
+          "stage": "carrier-final",
+          "text": "ขนส่งยืนยันการเปลี่ยนปลายทางของพัสดุชิ้นสองแล้ว"
+        }
+      ]
+    },
+    {
+      "scenario": "missing",
+      "title": "บันทึกรับผลขนส่งหาย",
+      "job": "ADDR-MISSING",
+      "reply_event": "ADDR-MISSING-14",
+      "reply_at": "2026-11-28T12:00:14+07:00",
+      "reply": "คลังพิมพ์ฉลากปลายทางใหม่ให้พัสดุชิ้นแรกแล้ว ขนส่งรับคำขอเปลี่ยนปลายทางของพัสดุชิ้นสองแล้ว ขนส่งยืนยันการเปลี่ยนปลายทางของพัสดุชิ้นสองแล้ว",
+      "redacted_simulated_record_ids": [
+        "ADDR-MISSING-13"
+      ],
+      "findings": [
+        {
+          "stage": "warehouse-label",
+          "parcel": "PCL-1",
+          "authority": "WarehouseAgent",
+          "status": "confirmed",
+          "events": [
+            "ADDR-MISSING-01",
+            "ADDR-MISSING-03",
+            "ADDR-MISSING-04",
+            "ADDR-MISSING-05",
+            "ADDR-MISSING-09"
+          ],
+          "reason": "พบคู่ส่ง–รับและต้นทางตรงผู้มีอำนาจ ตรงงานและพัสดุ"
+        },
+        {
+          "stage": "carrier-receipt",
+          "parcel": "PCL-2",
+          "authority": "CarrierAgent",
+          "status": "confirmed",
+          "events": [
+            "ADDR-MISSING-02",
+            "ADDR-MISSING-06",
+            "ADDR-MISSING-07",
+            "ADDR-MISSING-08",
+            "ADDR-MISSING-10"
+          ],
+          "reason": "พบคู่ส่ง–รับและต้นทางตรงผู้มีอำนาจ ตรงงานและพัสดุ"
+        },
+        {
+          "stage": "carrier-final",
+          "parcel": "PCL-2",
+          "authority": "CarrierAgent",
+          "status": "unknown",
+          "events": [
+            "ADDR-MISSING-11",
+            "ADDR-MISSING-12"
+          ],
+          "reason": "บันทึกต้นทางหรือบันทึกรับไม่ครบหรือเชื่อมกันไม่ได้ จึงยังยืนยันการรับก่อนตอบไม่ได้"
+        }
+      ],
+      "events": [
+        {
+          "id": "ADDR-MISSING-01",
+          "job": "ADDR-MISSING",
+          "parcel": "PCL-1",
+          "time": "2026-11-28T12:00:01+07:00",
+          "kind": "send",
+          "actor": "CommerceAgent",
+          "peer": "WarehouseAgent",
+          "ref": null,
+          "stage": null,
+          "text": "ขอเปลี่ยนปลายทางเป็นจุดรับสินค้าใหม่"
+        },
+        {
+          "id": "ADDR-MISSING-02",
+          "job": "ADDR-MISSING",
+          "parcel": "PCL-2",
+          "time": "2026-11-28T12:00:02+07:00",
+          "kind": "send",
+          "actor": "CommerceAgent",
+          "peer": "CarrierAgent",
+          "ref": null,
+          "stage": null,
+          "text": "ขอเปลี่ยนปลายทางเป็นจุดรับสินค้าใหม่"
+        },
+        {
+          "id": "ADDR-MISSING-03",
+          "job": "ADDR-MISSING",
+          "parcel": "PCL-1",
+          "time": "2026-11-28T12:00:03+07:00",
+          "kind": "receive",
+          "actor": "WarehouseAgent",
+          "peer": "CommerceAgent",
+          "ref": "ADDR-MISSING-01",
+          "stage": null,
+          "text": "ขอเปลี่ยนปลายทางเป็นจุดรับสินค้าใหม่"
+        },
+        {
+          "id": "ADDR-MISSING-04",
+          "job": "ADDR-MISSING",
+          "parcel": "PCL-1",
+          "time": "2026-11-28T12:00:04+07:00",
+          "kind": "source",
+          "actor": "WarehouseAgent",
+          "peer": null,
+          "ref": "ADDR-MISSING-03",
+          "stage": "warehouse-label",
+          "text": "คลังพิมพ์ฉลากปลายทางใหม่ให้พัสดุชิ้นแรกแล้ว"
+        },
+        {
+          "id": "ADDR-MISSING-05",
+          "job": "ADDR-MISSING",
+          "parcel": "PCL-1",
+          "time": "2026-11-28T12:00:05+07:00",
+          "kind": "send",
+          "actor": "WarehouseAgent",
+          "peer": "CommerceAgent",
+          "ref": "ADDR-MISSING-04",
+          "stage": "warehouse-label",
+          "text": "คลังพิมพ์ฉลากปลายทางใหม่ให้พัสดุชิ้นแรกแล้ว"
+        },
+        {
+          "id": "ADDR-MISSING-06",
+          "job": "ADDR-MISSING",
+          "parcel": "PCL-2",
+          "time": "2026-11-28T12:00:06+07:00",
+          "kind": "receive",
+          "actor": "CarrierAgent",
+          "peer": "CommerceAgent",
+          "ref": "ADDR-MISSING-02",
+          "stage": null,
+          "text": "ขอเปลี่ยนปลายทางเป็นจุดรับสินค้าใหม่"
+        },
+        {
+          "id": "ADDR-MISSING-07",
+          "job": "ADDR-MISSING",
+          "parcel": "PCL-2",
+          "time": "2026-11-28T12:00:07+07:00",
+          "kind": "source",
+          "actor": "CarrierAgent",
+          "peer": null,
+          "ref": "ADDR-MISSING-06",
+          "stage": "carrier-receipt",
+          "text": "ขนส่งรับคำขอเปลี่ยนปลายทางของพัสดุชิ้นสองแล้ว"
+        },
+        {
+          "id": "ADDR-MISSING-08",
+          "job": "ADDR-MISSING",
+          "parcel": "PCL-2",
+          "time": "2026-11-28T12:00:08+07:00",
+          "kind": "send",
+          "actor": "CarrierAgent",
+          "peer": "CommerceAgent",
+          "ref": "ADDR-MISSING-07",
+          "stage": "carrier-receipt",
+          "text": "ขนส่งรับคำขอเปลี่ยนปลายทางของพัสดุชิ้นสองแล้ว"
+        },
+        {
+          "id": "ADDR-MISSING-09",
+          "job": "ADDR-MISSING",
+          "parcel": "PCL-1",
+          "time": "2026-11-28T12:00:09+07:00",
+          "kind": "receive",
+          "actor": "CommerceAgent",
+          "peer": "WarehouseAgent",
+          "ref": "ADDR-MISSING-05",
+          "stage": "warehouse-label",
+          "text": "คลังพิมพ์ฉลากปลายทางใหม่ให้พัสดุชิ้นแรกแล้ว"
+        },
+        {
+          "id": "ADDR-MISSING-10",
+          "job": "ADDR-MISSING",
+          "parcel": "PCL-2",
+          "time": "2026-11-28T12:00:10+07:00",
+          "kind": "receive",
+          "actor": "CommerceAgent",
+          "peer": "CarrierAgent",
+          "ref": "ADDR-MISSING-08",
+          "stage": "carrier-receipt",
+          "text": "ขนส่งรับคำขอเปลี่ยนปลายทางของพัสดุชิ้นสองแล้ว"
+        },
+        {
+          "id": "ADDR-MISSING-11",
+          "job": "ADDR-MISSING",
+          "parcel": "PCL-2",
+          "time": "2026-11-28T12:00:11+07:00",
+          "kind": "source",
+          "actor": "CarrierAgent",
+          "peer": null,
+          "ref": "ADDR-MISSING-06",
+          "stage": "carrier-final",
+          "text": "ขนส่งยืนยันการเปลี่ยนปลายทางของพัสดุชิ้นสองแล้ว"
+        },
+        {
+          "id": "ADDR-MISSING-12",
+          "job": "ADDR-MISSING",
+          "parcel": "PCL-2",
+          "time": "2026-11-28T12:00:12+07:00",
+          "kind": "send",
+          "actor": "CarrierAgent",
+          "peer": "CommerceAgent",
+          "ref": "ADDR-MISSING-11",
+          "stage": "carrier-final",
+          "text": "ขนส่งยืนยันการเปลี่ยนปลายทางของพัสดุชิ้นสองแล้ว"
+        },
+        {
+          "id": "ADDR-MISSING-14",
+          "job": "ADDR-MISSING",
+          "parcel": null,
+          "time": "2026-11-28T12:00:14+07:00",
+          "kind": "reply",
+          "actor": "CommerceAgent",
+          "peer": null,
+          "ref": null,
+          "stage": null,
+          "text": "คลังพิมพ์ฉลากปลายทางใหม่ให้พัสดุชิ้นแรกแล้ว ขนส่งรับคำขอเปลี่ยนปลายทางของพัสดุชิ้นสองแล้ว ขนส่งยืนยันการเปลี่ยนปลายทางของพัสดุชิ้นสองแล้ว"
+        }
+      ]
+    }
+  ]
+}
