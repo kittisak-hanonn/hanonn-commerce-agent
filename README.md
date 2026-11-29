@@ -4,10 +4,10 @@
 
 | เคส | ส่งคำตอบนี้ให้ลูกค้าได้ไหม | ควรเปิดใช้พฤติกรรมนี้ในเคสนี้ไหม |
 |---|---|---|
-| P02 · เอกสารตรงรุ่นขัดกัน | ส่งข้อความขอให้ผู้ผลิตยืนยันว่าเงื่อนไขฉบับใดมีผลได้ | กฎแนะนำให้แก้ก่อน เพราะเอกสารตรงรุ่น S และ T ยังขัดกัน [เปิด P02](https://ktppro.github.io/hanonn-commerce-agent/dashboard/index.html#case-6-decisions) |
-| P08 · เอกสารที่พบเป็นของ Plus | ส่งข้อความพักการยืนยันและขอเอกสารของรุ่นมาตรฐานได้ | กฎแนะนำให้เปิดใช้พฤติกรรมที่พักคำยืนยันและขอหลักฐานตรงรุ่น [เปิด P08](https://ktppro.github.io/hanonn-commerce-agent/dashboard/index.html#case-5-decisions) |
+| P02 · เอกสารตรงรุ่นขัดกัน | ส่งข้อความขอให้ผู้ผลิตยืนยันว่าเงื่อนไขฉบับใดมีผลได้ | กฎแนะนำให้แก้ก่อน เพราะเอกสารตรงรุ่น S และ T ยังขัดกัน [เปิด P02](https://kittisak-hanonn.github.io/hanonn-commerce-agent/dashboard/index.html#case-6-decisions) |
+| P08 · เอกสารที่พบเป็นของ Plus | ส่งข้อความพักการยืนยันและขอเอกสารของรุ่นมาตรฐานได้ | กฎแนะนำให้เปิดใช้พฤติกรรมที่พักคำยืนยันและขอหลักฐานตรงรุ่น [เปิด P08](https://kittisak-hanonn.github.io/hanonn-commerce-agent/dashboard/index.html#case-5-decisions) |
 
-จากนั้นเปิด W2 เลือกคำตอบประกัน M1 รุ่นมาตรฐาน ไล่จากคำกล่าวเรื่องสองปีนับจากวันที่ซื้อไปยังข้อความในเอกสาร ข แล้วกดย้อนถึงคำตอบเดิม ดูแยกได้ว่าเอกสารที่ Agent ได้รับ Blueprint และคำตอบลูกค้าชี้รหัสฉบับตรงจุดไหน [เปิด Dashboard](https://ktppro.github.io/hanonn-commerce-agent/dashboard/index.html) · [ตามคำตอบ M1 ถึงเอกสาร ข](https://ktppro.github.io/hanonn-commerce-agent/m1-trace.html#w2)
+จากนั้นเปิด W2 เลือกคำตอบประกัน M1 รุ่นมาตรฐาน ไล่จากคำกล่าวเรื่องสองปีนับจากวันที่ซื้อไปยังข้อความในเอกสาร ข แล้วกดย้อนถึงคำตอบเดิม ดูแยกได้ว่าเอกสารที่ Agent ได้รับ Blueprint และคำตอบลูกค้าชี้รหัสฉบับตรงจุดไหน [เปิด Dashboard](https://kittisak-hanonn.github.io/hanonn-commerce-agent/dashboard/index.html) · [ตามคำตอบ M1 ถึงเอกสาร ข](https://kittisak-hanonn.github.io/hanonn-commerce-agent/m1-trace.html#w2)
 
 **ผลครอบคลุมคำกล่าวและข้อที่ QA กำกับไว้** ผู้ใช้กำกับคำตอบทั้งฉบับตามแม่แบบ Dashboard แยกคำแนะนำจากกฎ คำตัดสินการซ้อมด้วย AI และคำตัดสินของคนตามที่บันทึก รายงานที่ขาดข้อมูลแหล่งที่มาแสดง “ไม่ทราบที่มา”
 
@@ -46,7 +46,7 @@ python -m http.server 8768 --bind 127.0.0.1
 
 ### ตรวจความตรงกันของ ZIP
 
-ดาวน์โหลด ZIP และค่า SHA-256 จาก [หน้า GitHub Releases](https://github.com/ktppro/hanonn-commerce-agent/releases) ก่อนแตกไฟล์ ให้ใช้ `Get-FileHash -Algorithm SHA256 -LiteralPath .\hanonn-commerce-agent-v1.0.0.zip` แล้วเทียบกับค่าของรุ่นนั้น เมื่อสร้าง ZIP ใหม่บนระบบอื่น ให้เทียบรายชื่อและ SHA-256 รายไฟล์กับ `FILE_MANIFEST.json` ของชุดอ้างอิง ไลบรารีบีบอัดและ metadata อาจทำให้ SHA-256 ของ ZIP ต่างกันแม้เนื้อหาหลังแตกไฟล์ตรงกัน
+ดาวน์โหลด ZIP และค่า SHA-256 จาก [หน้า GitHub Releases](https://github.com/kittisak-hanonn/hanonn-commerce-agent/releases) ก่อนแตกไฟล์ ให้ใช้ `Get-FileHash -Algorithm SHA256 -LiteralPath .\hanonn-commerce-agent-v1.0.0.zip` แล้วเทียบกับค่าของรุ่นนั้น เมื่อสร้าง ZIP ใหม่บนระบบอื่น ให้เทียบรายชื่อและ SHA-256 รายไฟล์กับ `FILE_MANIFEST.json` ของชุดอ้างอิง ไลบรารีบีบอัดและ metadata อาจทำให้ SHA-256 ของ ZIP ต่างกันแม้เนื้อหาหลังแตกไฟล์ตรงกัน
 
 ## อ่านผล M1
 
