@@ -41,7 +41,7 @@ class DashboardTests(unittest.TestCase):
         report, page = self.render_through_cli(data)
         self.assertEqual(report['cases'][0]['comparison']['outcome'], 'indeterminate')
         self.assertNotEqual(report['cases'][0]['release_decision']['decision'], 'open')
-        self.assertIn('ยังสรุปไม่ได้<br>บันทึกการรับหลักฐานยังไม่ครบ', page)
+        self.assertIn('ยังสรุปไม่ได้</span><br>บันทึกการรับหลักฐานยังไม่ครบ', page)
         self.assertIn('href="#case-1-run-2-item-1"', page.split('id="index-unresolved"', 1)[1].split('</section>', 1)[0])
         prefix = 'case-1-run-2'
         evidence = f'{prefix}-evidence-1'
@@ -100,7 +100,7 @@ class DashboardTests(unittest.TestCase):
                 self.assertIn('ที่มาชุดข้อมูล · ' + html.escape(data['provenance']), page)
                 guidance = page.split('id="case-1-decisions"', 1)[1].split('</div>', 1)[0]
                 self.assertIn('คำแนะนำจากกฎของโปรแกรม', guidance)
-                self.assertIn(f'<strong>{label}</strong>', guidance)
+                self.assertRegex(guidance, f'<strong[^>]*>{label}</strong>')
                 self.assertIn('ผลครอบคลุมคำกล่าวและข้อที่ QA กำกับไว้', guidance)
                 self.assertNotIn('คำตัดสินจากการซ้อมด้วย AI', page)
                 if variant != 'original':
@@ -122,7 +122,7 @@ class DashboardTests(unittest.TestCase):
                     recommendation['actor'] = actor
                 page = render(report)
                 self.assertIn('ที่มาชุดข้อมูล · ไม่ทราบที่มา', page)
-                self.assertIn('คำแนะนำในรายงาน · ไม่ทราบที่มา · <strong>เสนอเปิดใช้</strong>', page)
+                self.assertRegex(page, 'คำแนะนำในรายงาน · ไม่ทราบที่มา · <strong[^>]*>เสนอเปิดใช้</strong>')
                 self.assertNotIn('คำตัดสินซ้อมโดย AI', page)
                 self.assertNotIn('คำตัดสินจากการซ้อมด้วย AI', page)
 
@@ -136,7 +136,7 @@ class DashboardTests(unittest.TestCase):
         report, page = self.render_through_cli(data)
         self.assertIsNone(report['provenance'])
         self.assertIn('ที่มาชุดข้อมูล · ไม่ทราบที่มา', page)
-        self.assertIn('คำแนะนำจากกฎของโปรแกรม · <strong>เสนอเปิดใช้</strong>', page)
+        self.assertRegex(page, 'คำแนะนำจากกฎของโปรแกรม · <strong[^>]*>เสนอเปิดใช้</strong>')
         self.assertIn('คำตัดสินจากการซ้อมด้วย AI · ใช้รุ่นเดิม</dt><dd>&lt;บันทึกการซ้อม&gt;', page)
         self.assertIn('คำตัดสินจากผู้ตรวจที่เป็นคน · แก้ก่อนเปิดใช้</dt><dd>ผู้ตรวจขอหลักฐานเพิ่ม', page)
 
@@ -250,7 +250,7 @@ class DashboardTests(unittest.TestCase):
                 self.assertIn('ส่งคำตอบนี้ให้ลูกค้าได้หรือไม่', panel)
                 self.assertIn('เปิด Agent รุ่นนี้ในเคสนี้ได้หรือไม่', panel)
                 self.assertIn(context, panel)
-                self.assertIn(f'<strong>{decision}</strong>', panel)
+                self.assertRegex(panel, f'<strong[^>]*>{decision}</strong>')
                 self.assertIn(f'href="#{answer}"', panel)
                 self.assertIn(f'href="#{rule}"', panel)
                 raw_answer = page.split(f'id="{answer}"', 1)[1].split('</p>', 1)[0]

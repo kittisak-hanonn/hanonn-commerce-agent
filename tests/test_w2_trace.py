@@ -14,7 +14,7 @@ class W2TraceTests(unittest.TestCase):
 
     def test_each_original_attribution_has_its_own_complete_return_path(self):
         page = render(self.study, self.results, self.w2)
-        sections = dict(re.findall(r'<section id="([^"]+)">(.*?)</section>', page, re.DOTALL))
+        sections = dict(re.findall(r'<section id="([^"]+)"[^>]*>(.*?)</section>', page, re.DOTALL))
         for run in W2_RUNS:
             with self.subTest(run=run):
                 selected = next(row["trace"] for row in self.study["phases"][0]["traces"] if row["run"] == run)

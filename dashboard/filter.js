@@ -53,8 +53,12 @@ function showMatching() {
 
 function focusAnchor() {
   const id = window.location.hash.slice(1);
+  if (!id) return;
   const target = document.getElementById(id);
   if (!target || target.closest('[hidden]')) return;
+  const details = target.closest('details');
+  if (details && !details.open) details.open = true;
+  target.scrollIntoView({ block: 'nearest', behavior: 'auto' });
   if (target.hasAttribute('tabindex')) target.focus({ preventScroll: true });
 }
 

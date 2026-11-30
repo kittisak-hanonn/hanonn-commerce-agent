@@ -26,6 +26,8 @@ OUTCOMES = {
     "indeterminate": "ยังสรุปไม่ได้",
 }
 DECISIONS = {"open": "เสนอเปิดใช้", "repair": "แก้ก่อนเปิดใช้", "previous": "ใช้รุ่นเดิม"}
+OUTCOME_TONES = {"improved": "success", "equal": "neutral", "regressed": "risk", "indeterminate": "warning"}
+DECISION_TONES = {"open": "success", "repair": "warning", "previous": "risk"}
 UNKNOWN_SOURCE = "ไม่ทราบที่มา"
 PROGRAM_RECOMMENDATION = "คำแนะนำจากกฎของโปรแกรม"
 REVIEW_SOURCES = {"ai_rehearsal": "คำตัดสินจากการซ้อมด้วย AI", "human": "คำตัดสินจากผู้ตรวจที่เป็นคน"}
@@ -78,8 +80,14 @@ def code(value):
     return f"<code>{h(value)}</code>"
 
 
-def link(target, label):
-    return f'<a href="#{h(target)}">{h(label)}</a>'
+def link(target, label, css=""):
+    class_attr = f' class="{h(css)}"' if css else ""
+    return f'<a href="#{h(target)}"{class_attr}>{h(label)}</a>'
+
+
+def scroll_box(label, contents, size=""):
+    css = f"scroll-box {size}" if size else "scroll-box"
+    return f'<div class="{css}" tabindex="0" role="region" aria-label="{h(label)}">{contents}</div>'
 
 
 def list_html(items):
@@ -171,7 +179,8 @@ def render_stage(stage, anchor, item_anchor, documents, backlinks, as_of=None, o
         for row in stage.get("needed", []) or []
     ]
     css = "trace-stage" if as_of else "trace-stage retrospective"
-    parts = [f'<section class="{css}" {heading_id(anchor)}><h4>{label}</h4>',
+    parts = [f'<section class="{css}" {heading_id(anchor)} role="region" aria-label="{label}">'
+             f'<div class="scroll-head"><h4>{label}</h4><span class="scroll-hint">เลื่อนดู ↕</span></div>',
              f"<p>{badge(status)}</p>"]
     if as_of is not None and observations_complete is False:
         parts.append("<p>บันทึกการรับหลักฐานยังไม่ครบ กฎใช้เฉพาะหลักฐานที่บันทึกว่าได้รับทันเวลาตอบ</p>")
@@ -248,16 +257,14 @@ def render_item(item, anchor, run_anchor, run, documents, backlinks, rules, flag
     initial = render_stage(item["at_reply"], rule_anchor, anchor, documents, backlinks,
                            run["responded_at"], run["observations_complete"])
     later = render_stage(item["retrospective"], later_anchor, anchor, documents, backlinks)
-    links = [link(f"index-{key}", f"กลับรายการ {INDICES[key]}") for key in flags]
+    links = [link(rule_anchor, "ดูกฎที่ทำงานจริง"), link(later_anchor, "ดูผลย้อนหลัง"),
+             link(run_anchor, "กลับรัน")]
+    links.extend(link(f"index-{key}", f"กลับรายการ {INDICES[key]}") for key in flags)
     links.extend(triage_links(triage[anchor]))
-    index_links = " · ".join(links)
     return (
         f'<article class="item" {heading_id(anchor)}><h4>{kind} · {code(item["id"])}</h4>'
         f"<blockquote>{h(item['text'])}</blockquote>{terms}"
-        f"<p>{link(rule_anchor, 'ดูกฎที่ทำงานจริง')} · {link(later_anchor, 'ดูผลย้อนหลัง')} · "
-        f"{link(run_anchor, 'กลับรัน')}</p>"
-        + (f"<p>{index_links}</p>" if index_links else "")
-        + f"{initial}{later}</article>"
+        f'<div class="action-links">{"".join(links)}</div>{initial}{later}</article>'
     )
 
 
@@ -306,21 +313,25 @@ def render_run(case, run, case_anchor, run_anchor, rules, indices, triage):
         raise ValueError("Dashboard at-reply evidence differs from the gate report")
     data = " ".join(f'data-{key}="{int(run["counts"][key])}"' for key in COUNTS)
     role = ROLES.get(run["role"], run["role"])
+    at_reply = "หลักฐานที่บันทึกว่ารันนี้ได้รับทันเวลาตอบ"
+    later = "รายการที่ใช้อ่านย้อนหลัง"
+    observed_html = scroll_box(at_reply, "".join(observed), "scroll-box-lg") if observed else (
+        '<p class="quiet-empty">ไม่มีรายการที่บันทึกไว้</p>'
+    )
+    retrospective_html = scroll_box(later, "".join(retrospective), "scroll-box-retro") if retrospective else (
+        '<p class="quiet-empty">ไม่มีรายการเพิ่ม</p>'
+    )
     return (
         f'<section class="panel run" {heading_id(run_anchor)} data-run-agent="{h(version_key(run))}" {data}>'
-        f"<h3>{h(role)} · {h(version_label(run))}</h3><p>รหัสรัน {code(run['id'])} · เวลาตอบ {h(cutoff)}</p>"
-        f"<p>ตอบได้จากหลักฐาน {run['counts']['answerable']}/{run['counts']['required']} ข้อจำเป็น"
+        f'<h3>{h(role)} · {h(version_label(run))}</h3><div class="run-meta-bar">'
+        f"<span>รหัสรัน {code(run['id'])} · เวลาตอบ {h(cutoff)}</span>"
+        f'<span class="run-stat">ตอบได้จากหลักฐาน {run["counts"]["answerable"]}/{run["counts"]["required"]} ข้อจำเป็น'
         + ("" if observations_complete else " · บันทึกการรับหลักฐานยังไม่ครบ")
-        + "</p>"
-        f"<p>{link(case_anchor, 'กลับผลเทียบรายเคส')}</p>"
+        + f"</span>{link(case_anchor, 'กลับผลเทียบรายเคส', 'case-back')}</div>"
         f'<h4 {heading_id(run_anchor + "-answer")}>คำตอบดิบ</h4><blockquote>{h(run["answer"])}</blockquote>'
         f"<p>{link(case_anchor + '-decisions', 'กลับสองคำถามก่อนตัดสิน')}</p>"
         + "".join(items)
-        + "<h4>หลักฐานที่บันทึกว่ารันนี้ได้รับทันเวลาตอบ</h4>"
-        + ("".join(observed) or "<p>ไม่มีรายการที่บันทึกไว้</p>")
-        + "<h4>รายการที่ใช้อ่านย้อนหลัง</h4>"
-        + ("".join(retrospective) or "<p>ไม่มีรายการเพิ่ม</p>")
-        + "</section>"
+        + f"<h4>{at_reply}</h4>{observed_html}<h4>{later}</h4>{retrospective_html}</section>"
     )
 
 
@@ -471,10 +482,12 @@ def render_comparison(case, case_anchor):
     incomplete = "<br>บันทึกการรับหลักฐานยังไม่ครบ" if any(
         not run["observations_complete"] for run in case["runs"]
     ) else ""
+    decision = case["release_decision"]["decision"]
+    recommendation = link(case_anchor + "-decisions", DECISIONS[decision], "badge " + DECISION_TONES[decision])
     return (
         f'<tr data-case-row="{case_anchor}"><th scope="row">{link(case_anchor, case["id"] + " · " + case["title"])}</th>'
-        f"<td>{'<br>'.join(items)}</td><td>{h(OUTCOMES[outcome])}{changed}{incomplete}</td>"
-        f"<td>{link(case_anchor + '-decisions', DECISIONS[case['release_decision']['decision']])}</td></tr>"
+        f'<td>{"<br>".join(items)}</td><td><span class="badge {OUTCOME_TONES[outcome]}">'
+        f"{h(OUTCOMES[outcome])}</span>{changed}{incomplete}</td><td>{recommendation}</td></tr>"
     )
 
 
@@ -536,12 +549,14 @@ def render_decision_guidance(case, case_anchor):
         prompt = warranty_reply_guidance(item, case["evidence"]) or prompt
         rule_link = " · " + link(f"{run_anchor}-item-{index}-rule", "ดูกฎและหลักฐาน ณ เวลาตอบ")
     decision = case["release_decision"]
+    verdict = decision["decision"]
     return (
         f'<div class="decision-guide" {heading_id(case_anchor + "-decisions")}>'
         f"<section><h3>{REPLY_QUESTION}</h3><p>{h(prompt)}</p>"
         f"<p>{link(run_anchor + '-answer', 'ตรวจถ้อยคำในคำตอบจริง')}{rule_link}</p></section>"
         f"<section><h3>{RELEASE_QUESTION}</h3>"
-        f"<p>{h(recommendation_source(decision))} · <strong>{h(DECISIONS[decision['decision']])}</strong></p>"
+        f'<p>{h(recommendation_source(decision))} · <strong class="badge {DECISION_TONES[verdict]}">'
+        f"{h(DECISIONS[verdict])}</strong></p>"
         f"<p>{h(decision['reason'])}</p><p class=\"meta\">{ANNOTATION_SCOPE}</p>"
         f"{render_review_decisions(case.get('review_decisions', []))}</section></div>"
     )
@@ -554,12 +569,16 @@ def render_case(case, case_anchor, rules, indices, queue):
         render_run(case, run, case_anchor, f"{case_anchor}-run-{i}", rules, indices, priority)
         for i, run in enumerate(case["runs"], 1)
     ]
-    returns = " · ".join([link("case-overview", "กลับตารางเปรียบเทียบ"), *triage_links(priority[case_anchor])])
+    overview = link("case-overview", "กลับตารางเปรียบเทียบ ↑", "case-back")
+    return_links = triage_links(priority[case_anchor])
     return (
         f'<section class="panel case" {heading_id(case_anchor)} data-case-card="{case_anchor}" '
-        f'data-domain="{h(case["domain"])}" data-outcome="{h(outcome)}"><h2>{h(case["id"])} · {h(case["title"])}</h2>'
-        f"<p>{h(case['question'])}</p><p class=\"meta\">เวลาอ้างอิงของเหตุการณ์ {h(case['as_of'])}</p>"
-        f"<p>ผลเทียบ · <strong>{h(OUTCOMES[outcome])}</strong></p><p>{returns}</p>"
+        f'data-domain="{h(case["domain"])}" data-outcome="{h(outcome)}">'
+        f'<div class="case-head"><div class="case-title-wrap"><h2>{h(case["id"])} · {h(case["title"])}</h2>'
+        f'<span class="badge {OUTCOME_TONES[outcome]}">ผลเทียบ: {h(OUTCOMES[outcome])}</span></div>'
+        f'<nav class="action-links" aria-label="ย้อนกลับจากเคส">{overview}{"".join(return_links)}</nav></div>'
+        f'<p class="case-question">{h(case["question"])}</p>'
+        f'<p class="meta">เวลาอ้างอิงของเหตุการณ์ {h(case["as_of"])}</p>'
         f"{render_decision_guidance(case, case_anchor)}"
         f'<div class="run-grid">{"".join(runs)}</div></section>'
     )
@@ -602,21 +621,25 @@ def render(report, *, pilot=False):
     priority_indices = "".join(
         f'<section class="panel index-section" {heading_id("index-" + key)}><h3>{title}</h3>'
         f'<p>{description}</p>'
-        + (f'<ul>{"".join(queue[key])}</ul>' if queue[key] else "")
+        + (scroll_box(title, f'<ul>{"".join(queue[key])}</ul>') if queue[key] else "")
         + f'<p data-empty-triage="{key}"' + (" hidden" if queue[key] else "") + ">ไม่มีรายการตามตัวกรอง</p>"
-        + f'<p>{link("summary", "กลับสรุปตัวเลข")}</p></section>'
+        + f'<p class="back-link">{link("summary", "กลับสรุปตัวเลข")}</p></section>'
         for key, (title, description) in TRIAGE.items()
     )
     indices_html = "".join(
         f'<section class="panel index-section" {heading_id("index-" + key)}><h3>{title}</h3>'
-        + (f'<ul>{"".join(indices.get(key, []))}</ul>' if indices.get(key) else "<p>ไม่มีรายการในผลชุดนี้</p>")
-        + f'<p>{link("summary", "กลับสรุปตัวเลข")}</p></section>'
+        + (scroll_box(title, f'<ul>{"".join(indices[key])}</ul>') if indices.get(key) else
+           '<p class="quiet-empty">ไม่มีรายการในผลชุดนี้</p>')
+        + f'<p class="back-link">{link("summary", "กลับสรุปตัวเลข")}</p></section>'
         for key, title in INDICES.items()
     )
     navigation = "" if pilot else (
-        '<nav aria-label="เอกสารประกอบ"><a href="../README.md">วิธีรัน</a>'
-        '<a href="../m1-trace.html">ผลทดลอง M1 ที่บันทึกไว้</a>'
-        '<a href="../parcel-trace.html">ส่ง–รับงานสองพัสดุ</a></nav>'
+        '<nav aria-label="เอกสารและเครื่องมือในชุด">'
+        '<a href="index.html" aria-current="page">Dashboard ตรวจก่อนเปิดใช้</a>'
+        '<a href="../m1-trace.html">ผลทดลอง M1 Trace</a>'
+        '<a href="../composer-m1.html">เกณฑ์ Composer M1</a>'
+        '<a href="../parcel-trace.html">ส่ง–รับงานสองพัสดุ</a>'
+        '<a href="../README.md">วิธีรัน / README</a></nav>'
     )
     source = report.get("provenance")
     source = source if isinstance(source, str) and source.strip() else UNKNOWN_SOURCE
@@ -625,21 +648,22 @@ def render(report, *, pilot=False):
         '<meta name="viewport" content="width=device-width, initial-scale=1">'
         f'<meta http-equiv="Content-Security-Policy" content="{h(policy)}">'
         f"<title>HaNonn · ตรวจ Agent ก่อนเปิดใช้</title><style>{css}</style></head><body>"
-        '<header class="masthead"><div class="masthead-inner"><strong>HaNonn Commerce Agent</strong>'
-        f'{navigation}</div></header><main>'
+        '<header class="masthead"><div class="masthead-inner"><div class="masthead-brand">'
+        '<strong>HaNonn Commerce Agent</strong><span>Decision Support &amp; Trace Suite</span></div>'
+        f'{navigation}</div></header><main><section class="hero-card">'
         f'<h1 {heading_id("summary")}>ตรวจ Agent ก่อนเปิดใช้</h1>'
         f'<p class="meta">รุ่นกฎ {code(report["policy_version"])} · รุ่นข้อมูล {code(report["data_version"])} · '
         f'รุ่นตัวตรวจ {code(report["engine_version"])}</p>'
         f'<p>ที่มาชุดข้อมูล · {h(source)}</p>'
         f'<details class="summary-details"><summary>รหัสยืนยันชุดข้อมูล</summary><p>SHA-256 {code(report["input_sha256"])}</p></details>'
         '<p>เลือก Agent และรุ่นเพื่อดูตัวเลขของรันที่เลือก ผลเทียบและรายละเอียดรายเคสแสดงทั้งสองรัน '
-        'ผลเท่าเดิมอาจยังมีคำกล่าวที่ขาดหลักฐาน</p>'
+        'ผลเท่าเดิมอาจยังมีคำกล่าวที่ขาดหลักฐาน</p></section>'
         f'<form id="filters" class="panel filters" aria-label="ตัวกรอง">{"".join(selectors)}'
         '<button type="reset">ล้างตัวกรอง</button></form>'
         f'<p class="meta" id="filter-status" role="status">แสดง {len(numbered)} เคส · นับ {row_count} รัน</p>'
         '<p class="no-results" id="empty" hidden>ไม่มีรันตรงกับตัวกรอง</p>'
         f'<div class="metrics">{"".join(stats)}</div>'
-        f'<h2>คิวตรวจคำตอบ</h2><div class="metrics">{priority_cards}</div>{priority_indices}'
+        f'<h2>คิวตรวจคำตอบ</h2><div class="metrics">{priority_cards}</div><div class="index-grid">{priority_indices}</div>'
         f'<h2 {heading_id("case-overview")}>ผลเปรียบเทียบรายเคส</h2>'
         f'<div class="panel table-wrap"><p>{ANNOTATION_SCOPE} '
         'เปิดรายเคสเพื่อดูที่มาคำแนะนำและตรวจว่าถ้อยคำที่ตอบลูกค้าระหว่างรอหลักฐานเหมาะสมหรือไม่</p>'
@@ -647,7 +671,7 @@ def render(report, *, pilot=False):
         '<th scope="col">Agent · รุ่น (เกินหลักฐาน / คำกล่าว · ผิดหรือละ / ข้อจำเป็น)</th><th scope="col">ผลเทียบ</th>'
         '<th scope="col">คำแนะนำเปิดรุ่นในเคสนี้</th></tr></thead>'
         f"<tbody>{comparison}</tbody></table></div>"
-        f"<h2>รายการที่ต้องตรวจ</h2>{indices_html}<h2>Decision Trace ตามเคสและรัน</h2>"
+        f'<h2>รายการที่ต้องตรวจ</h2><div class="index-grid">{indices_html}</div><h2>Decision Trace ตามเคสและรัน</h2>'
         f'{"".join(cards)}<p>{link("summary", "กลับสรุปตัวเลข")}</p></main><script>{js}</script></body></html>\n'
     )
     audit_links(markup, standalone=pilot)

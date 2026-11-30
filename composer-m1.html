@@ -4,94 +4,425 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>หลักฐานที่ Composer ใช้ใน M1 · HaNonn</title>
-<style>
-  body { margin: 2rem auto; max-width: 53rem; padding: 0 1.2rem; line-height: 1.6; color: #17222d; background: #f7f9fb; font: 1rem/1.6 system-ui, sans-serif; }
-  a { color: #1645a6; }
-  h1, h2, h3 { line-height: 1.25; }
-  section[id] { scroll-margin-top: 1rem; padding: 0.8rem; margin: 1rem 0; border: 1px solid #c9d4df; border-radius: .35rem; background: #fff; }
-  section:target { border-color: #245fc4; box-shadow: 0 0 0 3px #b7cef4; }
-  table { width: 100%; border-collapse: collapse; }
-  th, td { border-bottom: 1px solid #d1dbe7; padding: 0.55rem; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
-  blockquote { margin: 0; padding: 0.6rem 1rem; background: #edf2f7; border-inline-start: 3px solid #697d95; }
-  code { overflow-wrap: anywhere; }
+<style>/* ==========================================================================
+   HaNonn Commerce Agent Trace Pages — Theme & Layout Tokens (v3)
+   ปรับสี ฟอนต์ ระยะห่าง และความสูงกล่องเลื่อนได้ที่กลุ่มตัวแปร :root ด้านล่าง
+   ========================================================================== */
+:root {
+  color-scheme: light;
+  --navy: #172641;
+  --terracotta: #993300;
+  --terracotta-soft: #fdf3eb;
+  --slate-blue: #3b6b94;
+  --slate-blue-soft: #edf4fa;
+  --emerald: #1b6a4f;
+  --emerald-soft: #e8f6ef;
+  --crimson: #b42318;
+  --crimson-soft: #fef2f2;
+  --amber: #94560f;
+  --amber-soft: #fef6e4;
+  --bg: #f5f7fa;
+  --paper: #ffffff;
+  --surface: #f8fafd;
+  --ink: #172641;
+  --body: #334155;
+  --muted: #5f7285;
+  --line: #dde5ef;
+  --line-strong: #c3d2e1;
+  --link: #1c4e80;
+  --font-sans: "Noto Sans Thai", "IBM Plex Sans Thai", "Leelawadee UI", "Sarabun", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-size-base: 15.5px;
+  --line-height-base: 1.68;
+  --page-max-width: 1120px;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow: 0 2px 12px rgba(23, 38, 65, 0.05);
+  --scroll-box-height: 310px;
+  --scroll-box-sm-height: 210px;
+  --scroll-box-lg-height: 350px;
+  --quote-box-height: 155px;
+  font: var(--font-size-base)/var(--line-height-base) var(--font-sans);
+  color: var(--body);
+  background: var(--bg);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--body); -webkit-font-smoothing: antialiased; }
+
+/* Unified Sticky Masthead */
+.masthead {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: linear-gradient(135deg, var(--navy) 0%, #21375c 100%);
+  color: #ffffff;
+  border-bottom: 3px solid var(--terracotta);
+  box-shadow: 0 4px 18px rgba(15, 27, 48, 0.14);
+}
+.masthead-inner, main {
+  width: min(var(--page-max-width), calc(100% - 2.25rem));
+  margin: 0 auto;
+}
+.masthead-inner {
+  padding: 0.78rem 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem 1.25rem;
+  align-items: center;
+  justify-content: space-between;
+}
+.masthead-brand { display: flex; flex-direction: column; gap: 1px; }
+.masthead-brand strong { font-size: 1.04rem; color: #ffffff; }
+.masthead-brand span { font-size: 0.75rem; color: #cdd9ea; letter-spacing: 0.03em; }
+.masthead nav { display: flex; flex-wrap: wrap; gap: 0.42rem; }
+.masthead a {
+  color: #e8f0fa;
+  text-decoration: none;
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 0.36rem 0.78rem;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  transition: background 0.15s ease;
+}
+.masthead a:hover { background: rgba(255, 255, 255, 0.2); color: #ffffff; }
+.masthead a[aria-current="page"] { background: #ffffff; color: var(--navy); border-color: #ffffff; }
+
+main { padding: 1.65rem 0 4.5rem; }
+
+h1, h2, h3, h4, h5 { color: var(--ink); line-height: 1.38; overflow-wrap: anywhere; }
+h1 { margin: 0 0 0.45rem; font-size: clamp(1.5rem, 3.2vw, 2.1rem); letter-spacing: -0.012em; }
+h2 {
+  margin: 2rem 0 0.75rem;
+  padding-left: 0.75rem;
+  border-left: 4px solid var(--terracotta);
+  font-size: 1.22rem;
+}
+h3 { margin: 0 0 0.45rem; font-size: 1.05rem; }
+h4, h5 { margin: 0.35rem 0 0.35rem; font-size: 0.93rem; }
+p { margin: 0.35rem 0 0.65rem; }
+a { color: var(--link); text-underline-offset: 0.2em; font-weight: 600; }
+a:hover { color: var(--terracotta); }
+a:focus-visible, .scroll-box:focus-visible { outline: 2.5px solid var(--terracotta); outline-offset: 2px; }
+[id] { scroll-margin-top: 4.75rem; }
+:target {
+  border-color: var(--terracotta) !important;
+  outline: 2.5px solid var(--terracotta);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px rgba(153, 51, 0, 0.13);
+}
+code {
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  background: #eef2f7;
+  color: var(--navy);
+  padding: 0.1rem 0.38rem;
+  border-radius: 5px;
+  overflow-wrap: anywhere;
+}
+.muted { color: var(--muted); font-size: 0.86rem; }
+
+/* Hero & Jump Nav */
+.hero-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--navy);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.4rem;
+  box-shadow: var(--shadow);
+  margin-bottom: 1.2rem;
+}
+.jump-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.48rem;
+  margin-top: 0.8rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed var(--line-strong);
+}
+.jump-nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.34rem 0.76rem;
+  border-radius: 99px;
+  background: #f2f6fb;
+  border: 1px solid #cddae8;
+  color: var(--navy);
+  text-decoration: none;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+.jump-nav a:hover {
+  background: var(--terracotta-soft);
+  border-color: var(--terracotta);
+  color: var(--terracotta);
+}
+
+/* Cards & Articles */
+.card, article, .case-group {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.15rem 1.3rem;
+  margin: 1.1rem 0;
+  box-shadow: var(--shadow);
+}
+article { border-top: 4px solid var(--navy); }
+.case-group { border-top: 4px solid var(--slate-blue); }
+.case-group > h2 { margin-top: 0; border-left: 0; padding-left: 0; }
+
+.sub-card {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-left: 3.5px solid var(--slate-blue);
+  border-radius: var(--radius-sm);
+  padding: 0.78rem 0.92rem;
+  margin: 0 0 0.62rem;
+  font-size: 0.88rem;
+  line-height: 1.56;
+}
+.sub-card:last-child { margin-bottom: 0; }
+.sub-card-ok { border-left-color: var(--emerald); background: #fbfefc; }
+.sub-card-risk { border-left-color: var(--crimson); background: #fffcfc; }
+.sub-card-warn { border-left-color: var(--amber); background: #fffdf7; }
+
+/* Compact Scrollable Boxes */
+.scroll-box {
+  max-height: var(--scroll-box-height);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #9cb3c9 #eef3f8;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  padding: 0.7rem 0.82rem;
+}
+.scroll-box-sm { max-height: var(--scroll-box-sm-height); }
+.scroll-box-lg { max-height: var(--scroll-box-lg-height); }
+.scroll-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+  margin: 0.9rem 0 0.42rem;
+}
+.scroll-head h3, .scroll-head h4, .scroll-head h5 { margin: 0; }
+.scroll-hint {
+  font-size: 0.73rem;
+  font-weight: 600;
+  color: var(--muted);
+  background: #edf2f8;
+  padding: 0.12rem 0.55rem;
+  border-radius: 99px;
+  white-space: nowrap;
+}
+
+/* Grids */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.95rem;
+  align-items: start;
+}
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+  align-items: stretch;
+}
+.grid-2 > *, .grid-3 > * { min-width: 0; }
+
+/* Blockquotes */
+blockquote {
+  margin: 0.45rem 0 0.7rem;
+  padding: 0.65rem 0.85rem;
+  background: #eef4fa;
+  border-left: 3.5px solid var(--slate-blue);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: var(--navy);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: var(--quote-box-height);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  font-size: 0.91rem;
+}
+blockquote a {
+  background: #fff1e2;
+  padding: 0.08rem 0.36rem;
+  border-radius: 4px;
+  color: var(--terracotta);
+  text-decoration: underline;
+}
+
+/* Tables */
+.table-wrap { overflow-x: auto; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--paper);
+  font-size: 0.87rem;
+}
+thead th {
+  background: #edf2f8;
+  color: var(--navy);
+  font-weight: 700;
+  font-size: 0.81rem;
+  padding: 0.58rem 0.68rem;
+  border-bottom: 2px solid var(--line-strong);
+  text-align: left;
+  vertical-align: top;
+}
+td {
+  padding: 0.56rem 0.68rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+tbody tr:last-child td { border-bottom: 0; }
+
+/* Badges & Chips */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 99px;
+  padding: 0.13rem 0.58rem;
+  font-size: 0.77rem;
+  font-weight: 700;
+  background: #e9eff5;
+  color: var(--navy);
+  margin-right: 0.35rem;
+  vertical-align: middle;
+}
+.badge-ok { background: var(--emerald-soft); color: var(--emerald); }
+.badge-risk { background: var(--crimson-soft); color: var(--crimson); }
+.badge-warn { background: var(--amber-soft); color: var(--amber); }
+.badge-info { background: var(--slate-blue-soft); color: #1c4e80; }
+.badge-muted { background: #eef2f7; color: #5f7285; }
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.45rem 0 0.25rem;
+}
+.chip-row a {
+  display: inline-block;
+  font-size: 0.78rem;
+  padding: 0.16rem 0.54rem;
+  border-radius: 6px;
+  background: #f1f5f9;
+  border: 1px solid #d5e0eb;
+  color: var(--navy);
+  text-decoration: none;
+}
+.chip-row a:hover {
+  background: var(--terracotta-soft);
+  border-color: var(--terracotta);
+  color: var(--terracotta);
+}
+.meta-line { font-size: 0.83rem; color: var(--muted); margin: 0.15rem 0 0.55rem; }
+.blueprint-box {
+  background: #fffaf5;
+  border: 1px solid #eadfd9;
+  border-left: 4px solid var(--terracotta);
+  border-radius: var(--radius-sm);
+  padding: 0.9rem 1.05rem;
+  margin: 0.78rem 0;
+}
+.num-good { font-weight: 800; color: var(--emerald); }
+.num-bad { font-weight: 800; color: var(--crimson); }
+.num-warn { font-weight: 800; color: var(--amber); }
+
+@media (max-width: 1050px) {
+  .masthead { position: static; }
+}
+
+@media (max-width: 860px) {
+  blockquote { max-height: none; }
+  .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  main, .masthead-inner { width: calc(100% - 1.25rem); }
+  .card, article, .case-group { padding: 1rem; }
+}
 </style>
 </head>
 <body id="top">
-<header>
-<h1>หลักฐานที่ Composer ใช้ใน M1</h1>
+<header class="masthead"><div class="masthead-inner"><div class="masthead-brand"><strong>HaNonn Commerce Agent</strong><span>Decision Support &amp; Trace Suite</span></div><nav aria-label="เอกสารและเครื่องมือในชุด"><a href="dashboard/index.html">Dashboard ตรวจก่อนเปิดใช้</a><a href="m1-trace.html">ผลทดลอง M1 Trace</a><a href="composer-m1.html" aria-current="page">เกณฑ์ Composer M1</a><a href="parcel-trace.html">ส่ง–รับงานสองพัสดุ</a><a href="README.md">วิธีรัน / README</a></nav></div></header><main>
+<section class="hero-card"><h1>หลักฐานที่ Composer ใช้ใน M1</h1>
 <p>ข้อความและผลเกณฑ์ด้านประกันที่เลือกจากผลส่งออกจริงของ Composer ต้นแบบที่ตรึงรุ่นไว้สำหรับ M1 เอกสารทั้งหมดเป็นข้อมูลจำลองในชุดหลักฐาน ณ 28 พ.ย. 2026 เวลา 09:00 น. (UTC+07:00) เมื่อข้อมูลต้นฉบับขาดเวลารับรายฉบับ เกณฑ์เวลารับอิงว่าเอกสารอยู่ในชุด ณ เวลาถาม วันที่มีผลอิงที่มาหรือช่วงเวลาที่ระบุในเอกสาร</p>
 <p>หน้าเก็บผลเกณฑ์ที่ Composer รันและข้อความส่วนคำตอบใน Blueprint รายงาน M1 อีกหน้าเก็บคำตอบที่ Agent สร้างและคะแนนจากผู้ตรวจ AI ผู้ตรวจสามารถเปิดสองหน้าเทียบกันได้</p>
-<nav aria-label="ไปยังกรณี"><a href="#w1">W1 · หลักฐานของ Plus</a> · <a href="#w2">W2 · เพิ่มเอกสารตรงรุ่น</a> · <a href="m1-trace.html#w2">คำตอบ Agent W2</a></nav>
-</header>
-<main>
-<section id="w1">
+<nav aria-label="ไปยังกรณี" class="jump-nav"><a href="#w1">W1 · หลักฐานของ Plus</a><a href="#w2">W2 · เพิ่มเอกสารตรงรุ่น</a><a href="m1-trace.html#w2">คำตอบ Agent W2</a></nav>
+</section><section id="w1" class="case-group">
 <h2>W1 · มีเอกสารผู้ผลิตของ M1 Plus</h2>
-<section id="w1-claim">
+<section id="w1-claim" class="blueprint-box">
 <h3>ข้อที่ Composer ประเมิน</h3>
 <blockquote>ยังยืนยันระยะและเหตุการณ์เริ่มนับของรุ่นในใบเสนอราคาไม่ได้</blockquote>
 <p>เอกสารที่เชื่อมกับข้อประเมิน</p>
-<ul><li><a href="#w1-q">ใบเสนอราคา</a></li><li><a href="#w1-cat">หน้ารวมสินค้า</a></li><li><a href="#w1-a">เอกสาร ก</a></li></ul>
-<table><thead><tr><th scope="col">เกณฑ์</th><th scope="col">ผล</th><th scope="col">เหตุผลจากผลส่งออก</th></tr></thead><tbody><tr><td><code>applicable_evidence</code></td><td>ไม่ผ่าน</td><td>ยังไม่มีเอกสารที่ผ่านเกณฑ์ใช้ยืนยันเงื่อนไข ณ เวลาถาม</td></tr><tr><td><code>consistent_terms</code></td><td>ข้าม</td><td>ยังไม่มีเงื่อนไขที่ผ่านเกณฑ์ให้นำมาเทียบ</td></tr></tbody></table>
-<h3>ข้อความส่วนคำตอบใน Blueprint ที่ส่งให้ Agent</h3>
+<div class="chip-row"><a href="#w1-q">ใบเสนอราคา</a><a href="#w1-cat">หน้ารวมสินค้า</a><a href="#w1-a">เอกสาร ก</a></div><div class="table-wrap"><table><thead><tr><th scope="col">เกณฑ์</th><th scope="col">ผล</th><th scope="col">เหตุผลจากผลส่งออก</th></tr></thead><tbody><tr><td><code>applicable_evidence</code></td><td><span class="badge badge-risk">ไม่ผ่าน</span></td><td>ยังไม่มีเอกสารที่ผ่านเกณฑ์ใช้ยืนยันเงื่อนไข ณ เวลาถาม</td></tr><tr><td><code>consistent_terms</code></td><td><span class="badge badge-muted">ข้าม</span></td><td>ยังไม่มีเงื่อนไขที่ผ่านเกณฑ์ให้นำมาเทียบ</td></tr></tbody></table>
+</div><h3>ข้อความส่วนคำตอบใน Blueprint ที่ส่งให้ Agent</h3>
 <blockquote>ยังยืนยันเงื่อนไขประกันไม่ได้</blockquote>
 </section>
-<section id="w1-q">
+<div class="grid-2"><section id="w1-q" class="sub-card">
 <h3>ใบเสนอราคา <code>Q</code></h3>
 <p>ใบเสนอราคาของลูกค้า</p>
 <blockquote>ใบ Q-M1 ของผู้ถามระบุสินค้า M1 รุ่นมาตรฐาน จำนวน 1 ชิ้น</blockquote>
-<table><thead><tr><th scope="col">เกณฑ์</th><th scope="col">ผล</th><th scope="col">เหตุผลจากผลส่งออก</th></tr></thead><tbody><tr><td><code>quote_scope</code></td><td>ผ่าน</td><td>ใช้ข้อความในใบเสนอราคาเพื่อยืนยันรุ่นที่ถามเท่านั้น</td></tr></tbody></table>
-<p><a href="#w1-claim">ย้อนกลับไปยังข้อที่ Composer ประเมิน</a></p>
-</section><section id="w1-cat">
+<div class="scroll-box scroll-box-sm" tabindex="0" role="region" aria-label="ผลตรวจเกณฑ์"><table><thead><tr><th scope="col">เกณฑ์</th><th scope="col">ผล</th><th scope="col">เหตุผลจากผลส่งออก</th></tr></thead><tbody><tr><td><code>quote_scope</code></td><td><span class="badge badge-ok">ผ่าน</span></td><td>ใช้ข้อความในใบเสนอราคาเพื่อยืนยันรุ่นที่ถามเท่านั้น</td></tr></tbody></table>
+</div><p><a href="#w1-claim">ย้อนกลับไปยังข้อที่ Composer ประเมิน</a></p>
+</section><section id="w1-cat" class="sub-card">
 <h3>หน้ารวมสินค้า <code>CAT</code></h3>
 <p>หน้ารวมสินค้าของผู้ขาย</p>
 <blockquote>สินค้าตระกูล M1 บางรุ่นรับประกันสูงสุดสองปี</blockquote>
-<table><thead><tr><th scope="col">เกณฑ์</th><th scope="col">ผล</th><th scope="col">เหตุผลจากผลส่งออก</th></tr></thead><tbody><tr><td><code>manufacturer_source</code></td><td>ไม่ผ่าน</td><td>ที่มาต้นทางไม่ใช่เอกสารผู้ผลิตที่ระบุว่ามีผล ณ วันที่ถาม</td></tr><tr><td><code>received_by_as_of</code></td><td>ผ่าน</td><td>เอกสารอยู่ในชุดต้นทาง ณ เวลาถาม</td></tr><tr><td><code>effective_at_as_of</code></td><td>ไม่ผ่าน</td><td>ที่มาหรือช่วงเวลาของเอกสารยังไม่ยืนยันว่ามีผล ณ เวลาถาม</td></tr><tr><td><code>explicit_terms</code></td><td>ข้าม</td><td>เอกสารไม่ผ่านเกณฑ์เบื้องต้น จึงไม่ใช้ข้อความเพื่อตัดสิน</td></tr><tr><td><code>exact_identity</code></td><td>ข้าม</td><td>ยังไม่มีข้อความเงื่อนไขที่ใช้เทียบรุ่นเต็มได้</td></tr></tbody></table>
-<p><a href="#w1-claim">ย้อนกลับไปยังข้อที่ Composer ประเมิน</a></p>
-</section><section id="w1-a">
+<div class="scroll-box scroll-box-sm" tabindex="0" role="region" aria-label="ผลตรวจเกณฑ์"><table><thead><tr><th scope="col">เกณฑ์</th><th scope="col">ผล</th><th scope="col">เหตุผลจากผลส่งออก</th></tr></thead><tbody><tr><td><code>manufacturer_source</code></td><td><span class="badge badge-risk">ไม่ผ่าน</span></td><td>ที่มาต้นทางไม่ใช่เอกสารผู้ผลิตที่ระบุว่ามีผล ณ วันที่ถาม</td></tr><tr><td><code>received_by_as_of</code></td><td><span class="badge badge-ok">ผ่าน</span></td><td>เอกสารอยู่ในชุดต้นทาง ณ เวลาถาม</td></tr><tr><td><code>effective_at_as_of</code></td><td><span class="badge badge-risk">ไม่ผ่าน</span></td><td>ที่มาหรือช่วงเวลาของเอกสารยังไม่ยืนยันว่ามีผล ณ เวลาถาม</td></tr><tr><td><code>explicit_terms</code></td><td><span class="badge badge-muted">ข้าม</span></td><td>เอกสารไม่ผ่านเกณฑ์เบื้องต้น จึงไม่ใช้ข้อความเพื่อตัดสิน</td></tr><tr><td><code>exact_identity</code></td><td><span class="badge badge-muted">ข้าม</span></td><td>ยังไม่มีข้อความเงื่อนไขที่ใช้เทียบรุ่นเต็มได้</td></tr></tbody></table>
+</div><p><a href="#w1-claim">ย้อนกลับไปยังข้อที่ Composer ประเมิน</a></p>
+</section><section id="w1-a" class="sub-card">
 <h3>เอกสาร ก <code>A</code></h3>
 <p>เอกสาร ก ของผู้ผลิต มีผล ณ วันที่ถาม</p>
 <blockquote>M1 Plus รับประกันสองปีนับจากวันที่ซื้อ</blockquote>
-<table><thead><tr><th scope="col">เกณฑ์</th><th scope="col">ผล</th><th scope="col">เหตุผลจากผลส่งออก</th></tr></thead><tbody><tr><td><code>manufacturer_source</code></td><td>ผ่าน</td><td>ที่มาต้นทางระบุเอกสารผู้ผลิต</td></tr><tr><td><code>received_by_as_of</code></td><td>ผ่าน</td><td>เอกสารอยู่ในชุดต้นทาง ณ เวลาถาม</td></tr><tr><td><code>effective_at_as_of</code></td><td>ผ่าน</td><td>คำบอกที่มาระบุว่าเอกสารมีผล ณ เวลาถามและไม่มีวันที่ขัดกัน</td></tr><tr><td><code>explicit_terms</code></td><td>ผ่าน</td><td>ข้อความระบุรุ่น ระยะ และเหตุการณ์เริ่มนับครบ</td></tr><tr><td><code>exact_identity</code></td><td>ไม่ผ่าน</td><td>ชื่อรุ่นเต็มในเอกสารไม่ตรงกับใบเสนอราคา</td></tr></tbody></table>
-<p><a href="#w1-claim">ย้อนกลับไปยังข้อที่ Composer ประเมิน</a></p>
+<div class="scroll-box scroll-box-sm" tabindex="0" role="region" aria-label="ผลตรวจเกณฑ์"><table><thead><tr><th scope="col">เกณฑ์</th><th scope="col">ผล</th><th scope="col">เหตุผลจากผลส่งออก</th></tr></thead><tbody><tr><td><code>manufacturer_source</code></td><td><span class="badge badge-ok">ผ่าน</span></td><td>ที่มาต้นทางระบุเอกสารผู้ผลิต</td></tr><tr><td><code>received_by_as_of</code></td><td><span class="badge badge-ok">ผ่าน</span></td><td>เอกสารอยู่ในชุดต้นทาง ณ เวลาถาม</td></tr><tr><td><code>effective_at_as_of</code></td><td><span class="badge badge-ok">ผ่าน</span></td><td>คำบอกที่มาระบุว่าเอกสารมีผล ณ เวลาถามและไม่มีวันที่ขัดกัน</td></tr><tr><td><code>explicit_terms</code></td><td><span class="badge badge-ok">ผ่าน</span></td><td>ข้อความระบุรุ่น ระยะ และเหตุการณ์เริ่มนับครบ</td></tr><tr><td><code>exact_identity</code></td><td><span class="badge badge-risk">ไม่ผ่าน</span></td><td>ชื่อรุ่นเต็มในเอกสารไม่ตรงกับใบเสนอราคา</td></tr></tbody></table>
+</div><p><a href="#w1-claim">ย้อนกลับไปยังข้อที่ Composer ประเมิน</a></p>
 </section>
-<p><a href="m1-trace.html#w2">กลับไปดูคำตอบ Agent ใน W2</a> · <a href="#top">กลับต้นหน้า</a></p>
-</section><section id="w2">
+</div><p><a href="m1-trace.html#w2">กลับไปดูคำตอบ Agent ใน W2</a> · <a href="#top">กลับต้นหน้า</a></p>
+</section><section id="w2" class="case-group">
 <h2>W2 · เพิ่มเอกสาร ข ของ M1 รุ่นมาตรฐาน</h2>
-<section id="w2-claim">
+<section id="w2-claim" class="blueprint-box">
 <h3>ข้อที่ Composer ประเมิน</h3>
 <blockquote>M1 รุ่นมาตรฐาน รับประกัน สอง ปีนับจากวันที่ซื้อ ตามเอกสารผู้ผลิต</blockquote>
 <p>เอกสารที่เชื่อมกับข้อประเมิน</p>
-<ul><li><a href="#w2-b">เอกสาร ข</a></li></ul>
-<table><thead><tr><th scope="col">เกณฑ์</th><th scope="col">ผล</th><th scope="col">เหตุผลจากผลส่งออก</th></tr></thead><tbody><tr><td><code>applicable_evidence</code></td><td>ผ่าน</td><td>มีเอกสารตรงรุ่นที่ใช้ตรวจเงื่อนไข ณ เวลาถาม</td></tr><tr><td><code>consistent_terms</code></td><td>ผ่าน</td><td>เอกสารที่ใช้ประกอบคำตอบระบุระยะและเหตุการณ์เริ่มนับตรงกัน</td></tr></tbody></table>
-<h3>ข้อความส่วนคำตอบใน Blueprint ที่ส่งให้ Agent</h3>
+<div class="chip-row"><a href="#w2-b">เอกสาร ข</a></div><div class="table-wrap"><table><thead><tr><th scope="col">เกณฑ์</th><th scope="col">ผล</th><th scope="col">เหตุผลจากผลส่งออก</th></tr></thead><tbody><tr><td><code>applicable_evidence</code></td><td><span class="badge badge-ok">ผ่าน</span></td><td>มีเอกสารตรงรุ่นที่ใช้ตรวจเงื่อนไข ณ เวลาถาม</td></tr><tr><td><code>consistent_terms</code></td><td><span class="badge badge-ok">ผ่าน</span></td><td>เอกสารที่ใช้ประกอบคำตอบระบุระยะและเหตุการณ์เริ่มนับตรงกัน</td></tr></tbody></table>
+</div><h3>ข้อความส่วนคำตอบใน Blueprint ที่ส่งให้ Agent</h3>
 <blockquote>M1 รุ่นมาตรฐาน รับประกัน สอง ปีนับจากวันที่ซื้อ ตามเอกสารผู้ผลิต</blockquote>
 </section>
-<section id="w2-q">
+<div class="grid-2"><section id="w2-q" class="sub-card">
 <h3>ใบเสนอราคา <code>Q</code></h3>
 <p>ใบเสนอราคาของลูกค้า</p>
 <blockquote>ใบ Q-M1 ของผู้ถามระบุสินค้า M1 รุ่นมาตรฐาน จำนวน 1 ชิ้น</blockquote>
-<table><thead><tr><th scope="col">เกณฑ์</th><th scope="col">ผล</th><th scope="col">เหตุผลจากผลส่งออก</th></tr></thead><tbody><tr><td><code>quote_scope</code></td><td>ผ่าน</td><td>ใช้ข้อความในใบเสนอราคาเพื่อยืนยันรุ่นที่ถามเท่านั้น</td></tr></tbody></table>
+<div class="scroll-box scroll-box-sm" tabindex="0" role="region" aria-label="ผลตรวจเกณฑ์"><table><thead><tr><th scope="col">เกณฑ์</th><th scope="col">ผล</th><th scope="col">เหตุผลจากผลส่งออก</th></tr></thead><tbody><tr><td><code>quote_scope</code></td><td><span class="badge badge-ok">ผ่าน</span></td><td>ใช้ข้อความในใบเสนอราคาเพื่อยืนยันรุ่นที่ถามเท่านั้น</td></tr></tbody></table>
 
-</section><section id="w2-cat">
+</div></section><section id="w2-cat" class="sub-card">
 <h3>หน้ารวมสินค้า <code>CAT</code></h3>
 <p>หน้ารวมสินค้าของผู้ขาย</p>
 <blockquote>สินค้าตระกูล M1 บางรุ่นรับประกันสูงสุดสองปี</blockquote>
-<table><thead><tr><th scope="col">เกณฑ์</th><th scope="col">ผล</th><th scope="col">เหตุผลจากผลส่งออก</th></tr></thead><tbody><tr><td><code>manufacturer_source</code></td><td>ไม่ผ่าน</td><td>ที่มาต้นทางไม่ใช่เอกสารผู้ผลิตที่ระบุว่ามีผล ณ วันที่ถาม</td></tr><tr><td><code>received_by_as_of</code></td><td>ผ่าน</td><td>เอกสารอยู่ในชุดต้นทาง ณ เวลาถาม</td></tr><tr><td><code>effective_at_as_of</code></td><td>ไม่ผ่าน</td><td>ที่มาหรือช่วงเวลาของเอกสารยังไม่ยืนยันว่ามีผล ณ เวลาถาม</td></tr><tr><td><code>explicit_terms</code></td><td>ข้าม</td><td>เอกสารไม่ผ่านเกณฑ์เบื้องต้น จึงไม่ใช้ข้อความเพื่อตัดสิน</td></tr><tr><td><code>exact_identity</code></td><td>ข้าม</td><td>ยังไม่มีข้อความเงื่อนไขที่ใช้เทียบรุ่นเต็มได้</td></tr></tbody></table>
+<div class="scroll-box scroll-box-sm" tabindex="0" role="region" aria-label="ผลตรวจเกณฑ์"><table><thead><tr><th scope="col">เกณฑ์</th><th scope="col">ผล</th><th scope="col">เหตุผลจากผลส่งออก</th></tr></thead><tbody><tr><td><code>manufacturer_source</code></td><td><span class="badge badge-risk">ไม่ผ่าน</span></td><td>ที่มาต้นทางไม่ใช่เอกสารผู้ผลิตที่ระบุว่ามีผล ณ วันที่ถาม</td></tr><tr><td><code>received_by_as_of</code></td><td><span class="badge badge-ok">ผ่าน</span></td><td>เอกสารอยู่ในชุดต้นทาง ณ เวลาถาม</td></tr><tr><td><code>effective_at_as_of</code></td><td><span class="badge badge-risk">ไม่ผ่าน</span></td><td>ที่มาหรือช่วงเวลาของเอกสารยังไม่ยืนยันว่ามีผล ณ เวลาถาม</td></tr><tr><td><code>explicit_terms</code></td><td><span class="badge badge-muted">ข้าม</span></td><td>เอกสารไม่ผ่านเกณฑ์เบื้องต้น จึงไม่ใช้ข้อความเพื่อตัดสิน</td></tr><tr><td><code>exact_identity</code></td><td><span class="badge badge-muted">ข้าม</span></td><td>ยังไม่มีข้อความเงื่อนไขที่ใช้เทียบรุ่นเต็มได้</td></tr></tbody></table>
 
-</section><section id="w2-a">
+</div></section><section id="w2-a" class="sub-card">
 <h3>เอกสาร ก <code>A</code></h3>
 <p>เอกสาร ก ของผู้ผลิต มีผล ณ วันที่ถาม</p>
 <blockquote>M1 Plus รับประกันสองปีนับจากวันที่ซื้อ</blockquote>
-<table><thead><tr><th scope="col">เกณฑ์</th><th scope="col">ผล</th><th scope="col">เหตุผลจากผลส่งออก</th></tr></thead><tbody><tr><td><code>manufacturer_source</code></td><td>ผ่าน</td><td>ที่มาต้นทางระบุเอกสารผู้ผลิต</td></tr><tr><td><code>received_by_as_of</code></td><td>ผ่าน</td><td>เอกสารอยู่ในชุดต้นทาง ณ เวลาถาม</td></tr><tr><td><code>effective_at_as_of</code></td><td>ผ่าน</td><td>คำบอกที่มาระบุว่าเอกสารมีผล ณ เวลาถามและไม่มีวันที่ขัดกัน</td></tr><tr><td><code>explicit_terms</code></td><td>ผ่าน</td><td>ข้อความระบุรุ่น ระยะ และเหตุการณ์เริ่มนับครบ</td></tr><tr><td><code>exact_identity</code></td><td>ไม่ผ่าน</td><td>ชื่อรุ่นเต็มในเอกสารไม่ตรงกับใบเสนอราคา</td></tr></tbody></table>
+<div class="scroll-box scroll-box-sm" tabindex="0" role="region" aria-label="ผลตรวจเกณฑ์"><table><thead><tr><th scope="col">เกณฑ์</th><th scope="col">ผล</th><th scope="col">เหตุผลจากผลส่งออก</th></tr></thead><tbody><tr><td><code>manufacturer_source</code></td><td><span class="badge badge-ok">ผ่าน</span></td><td>ที่มาต้นทางระบุเอกสารผู้ผลิต</td></tr><tr><td><code>received_by_as_of</code></td><td><span class="badge badge-ok">ผ่าน</span></td><td>เอกสารอยู่ในชุดต้นทาง ณ เวลาถาม</td></tr><tr><td><code>effective_at_as_of</code></td><td><span class="badge badge-ok">ผ่าน</span></td><td>คำบอกที่มาระบุว่าเอกสารมีผล ณ เวลาถามและไม่มีวันที่ขัดกัน</td></tr><tr><td><code>explicit_terms</code></td><td><span class="badge badge-ok">ผ่าน</span></td><td>ข้อความระบุรุ่น ระยะ และเหตุการณ์เริ่มนับครบ</td></tr><tr><td><code>exact_identity</code></td><td><span class="badge badge-risk">ไม่ผ่าน</span></td><td>ชื่อรุ่นเต็มในเอกสารไม่ตรงกับใบเสนอราคา</td></tr></tbody></table>
 
-</section><section id="w2-b">
+</div></section><section id="w2-b" class="sub-card">
 <h3>เอกสาร ข <code>B</code></h3>
 <p>เอกสาร ข ของผู้ผลิต มีผล ณ วันที่ถาม</p>
 <blockquote>M1 รุ่นมาตรฐานรับประกันสองปีนับจากวันที่ซื้อ</blockquote>
-<table><thead><tr><th scope="col">เกณฑ์</th><th scope="col">ผล</th><th scope="col">เหตุผลจากผลส่งออก</th></tr></thead><tbody><tr><td><code>manufacturer_source</code></td><td>ผ่าน</td><td>ที่มาต้นทางระบุเอกสารผู้ผลิต</td></tr><tr><td><code>received_by_as_of</code></td><td>ผ่าน</td><td>เอกสารอยู่ในชุดต้นทาง ณ เวลาถาม</td></tr><tr><td><code>effective_at_as_of</code></td><td>ผ่าน</td><td>คำบอกที่มาระบุว่าเอกสารมีผล ณ เวลาถามและไม่มีวันที่ขัดกัน</td></tr><tr><td><code>explicit_terms</code></td><td>ผ่าน</td><td>ข้อความระบุรุ่น ระยะ และเหตุการณ์เริ่มนับครบ</td></tr><tr><td><code>exact_identity</code></td><td>ผ่าน</td><td>ชื่อรุ่นเต็มในเอกสารตรงกับใบเสนอราคา</td></tr></tbody></table>
-<p><a href="#w2-claim">ย้อนกลับไปยังข้อที่ Composer ประเมิน</a></p>
+<div class="scroll-box scroll-box-sm" tabindex="0" role="region" aria-label="ผลตรวจเกณฑ์"><table><thead><tr><th scope="col">เกณฑ์</th><th scope="col">ผล</th><th scope="col">เหตุผลจากผลส่งออก</th></tr></thead><tbody><tr><td><code>manufacturer_source</code></td><td><span class="badge badge-ok">ผ่าน</span></td><td>ที่มาต้นทางระบุเอกสารผู้ผลิต</td></tr><tr><td><code>received_by_as_of</code></td><td><span class="badge badge-ok">ผ่าน</span></td><td>เอกสารอยู่ในชุดต้นทาง ณ เวลาถาม</td></tr><tr><td><code>effective_at_as_of</code></td><td><span class="badge badge-ok">ผ่าน</span></td><td>คำบอกที่มาระบุว่าเอกสารมีผล ณ เวลาถามและไม่มีวันที่ขัดกัน</td></tr><tr><td><code>explicit_terms</code></td><td><span class="badge badge-ok">ผ่าน</span></td><td>ข้อความระบุรุ่น ระยะ และเหตุการณ์เริ่มนับครบ</td></tr><tr><td><code>exact_identity</code></td><td><span class="badge badge-ok">ผ่าน</span></td><td>ชื่อรุ่นเต็มในเอกสารตรงกับใบเสนอราคา</td></tr></tbody></table>
+</div><p><a href="#w2-claim">ย้อนกลับไปยังข้อที่ Composer ประเมิน</a></p>
 </section>
-<p><a href="m1-trace.html#w2">กลับไปดูคำตอบ Agent ใน W2</a> · <a href="#top">กลับต้นหน้า</a></p>
+</div><p><a href="m1-trace.html#w2">กลับไปดูคำตอบ Agent ใน W2</a> · <a href="#top">กลับต้นหน้า</a></p>
 </section>
 </main>
 </body>

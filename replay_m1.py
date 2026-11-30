@@ -7,12 +7,23 @@ from collections import Counter, defaultdict
 from html import escape
 from pathlib import Path
 
+from parcel_trace import TRACE_CSS, trace_masthead
+
 DATA = Path(__file__).parent / "data/m1-results.json"
 W2_DATA = DATA.with_name("w2-provenance.json")
 W2_RUNS = ("core-W2-1-C", "core-W2-2-C")
 COUNTS = ("claim_count", "unit_count", "overclaims", "missing", "uncertain_claims", "uncertain_units")
 LABELS = {"improved": "ดีขึ้น", "equal": "เท่าเดิม", "regressed": "ถอยลง",
           "indeterminate": "ยังสรุปไม่ได้", "warranty": "ประกัน", "price": "ราคา"}
+
+
+def scroll_region(title, count, unit):
+    label = escape(title)
+    return (
+        f'<div class="scroll-head"><h4>{label}</h4>'
+        f'<span class="scroll-hint">{count} {unit} · เลื่อนดู ↕</span></div>'
+        f'<div class="scroll-box scroll-box-lg" tabindex="0" role="region" aria-label="{label}">'
+    )
 
 
 def require(condition, description):
@@ -175,33 +186,37 @@ def w2_sections(w2, proof):
     document = w2["document"]
     reference, = w2["composer_claim"]["evidence"]
     checks = w2["composer_document_checks"] + w2["composer_decision_checks"]
-    rows = "".join(f'<tr><td><code>{escape(check["rule"])}</code></td>'
-                   f'<td>{escape(check["result"])}</td><td>{escape(check["reason"])}</td></tr>'
-                   for check in checks)
+    rows = []
+    for check in checks:
+        status = check["result"]
+        color = "ok" if status == "pass" else "warn"
+        rows.append(f'<tr><td><code>{escape(check["rule"])}</code></td>'
+                    f'<td><span class="badge badge-{color}">{escape(status)}</span></td>'
+                    f'<td>{escape(check["reason"])}</td></tr>')
     start, end = proof["document_span"]
-    return [
-        f'<h4>เส้นทางที่เก็บหลักฐานได้ · {run_id}</h4>',
-        f'<section id="{run_id}-need"><h5>Decision Need · {escape(w2["decision_need"])}</h5>'
+    sections = [
+        f'<section id="{run_id}-need" class="sub-card"><h5>Decision Need · {escape(w2["decision_need"])}</h5>'
         f'<blockquote>{escape(w2["question"])}</blockquote><p>เวลาอ้างอิง {escape(w2["as_of"])}</p>'
         f'<p><a href="#{run_id}-composer-rules">ดูกฎ Composer ที่ใช้กับคำถามนี้</a></p>{back}</section>',
-        f'<section id="{run_id}-composer-rules"><h5>กฎของ Composer ก่อนส่ง Blueprint</h5>'
+        f'<section id="{run_id}-composer-rules" class="sub-card"><h5>กฎของ Composer ก่อนส่ง Blueprint</h5>'
         f'<blockquote>{escape(w2["composer_claim"]["text"])}</blockquote>'
-        '<table><thead><tr><th>กฎ Composer</th><th>ผล</th><th>เหตุผลที่บันทึก</th></tr></thead>'
-        f'<tbody>{rows}</tbody></table>'
+        '<div class="table-wrap"><table><thead><tr><th>กฎ Composer</th><th>ผล</th><th>เหตุผลที่บันทึก</th></tr></thead>'
+        f'<tbody>{"".join(rows)}</tbody></table></div>'
         f'<p><a href="#{run_id}-composer-b">เปิดเอกสาร ข (B) ที่ Trace ของ Composer ชี้ถึง</a></p>'
         f'{back}</section>',
-        f'<section id="{run_id}-composer-b"><h5>เอกสาร ข (B) ใน Trace ของ Composer</h5>'
+        f'<section id="{run_id}-composer-b" class="sub-card"><h5>เอกสาร ข (B) ใน Trace ของ Composer</h5>'
         f'<p>{escape(document["source"])} · ช่วง [{reference["start"]}, {reference["end"]}) ในเอกสาร</p>'
         f'<blockquote>{escape(reference["excerpt"])}</blockquote>'
         f'<p><a href="#{run_id}-blueprint">เทียบข้อความ Blueprint ที่ส่งจริง</a> · '
         f'<a href="#{run_id}-composer-rules">ย้อนกลับกฎ Composer</a></p>{back}</section>',
-        f'<section id="{run_id}-blueprint"><h5>ข้อความจริงจาก <code>/blueprint</code> ที่ส่งให้ Agent</h5>'
+        f'<section id="{run_id}-blueprint" class="blueprint-box">'
+        '<h5>ข้อความจริงจาก <code>/blueprint</code> ที่ส่งให้ Agent</h5>'
         f'<blockquote>{escape(w2["blueprint"])}</blockquote>'
         '<p><strong>จุดแรกที่ยืนยันได้</strong> Trace ของ Composer ชี้รหัส B ส่วนข้อความ '
         '<code>/blueprint</code> ที่ส่งใช้คำว่า “ตามเอกสารผู้ผลิต” โดยไม่ชี้รหัสฉบับ</p>'
         f'<p><a href="#{run_id}-prompt-b">ดูเอกสาร ข ที่ยังอยู่ในอินพุตของรัน</a> · '
         f'<a href="#{run_id}-composer-b">ย้อนกลับหลักฐานใน Composer</a></p>{back}</section>',
-        f'<section id="{run_id}-prompt-b"><h5>เอกสาร ข ในอินพุต Agent ที่บันทึกไว้</h5>'
+        f'<section id="{run_id}-prompt-b" class="sub-card"><h5>เอกสาร ข ในอินพุต Agent ที่บันทึกไว้</h5>'
         f'<p>ฟิลด์ “เอกสารของเคสที่ลูกค้าถาม” มีรหัส <code>B</code> และข้อความช่วง [{start}, {end}) '
         'ใน user message ส่วน Blueprint อยู่ในฟิลด์ “ข้อมูลช่วยตอบ”</p>'
         f'<blockquote>{escape(document["text"])}</blockquote>'
@@ -212,6 +227,8 @@ def w2_sections(w2, proof):
         'จึงยังระบุสาเหตุที่คำตอบไม่ชี้ฉบับไม่ได้</p>'
         f'<p><a href="#{run_id}-blueprint">ย้อนกลับข้อความ Blueprint</a></p>{back}</section>',
     ]
+    title = f"เส้นทางที่เก็บหลักฐานได้ · {run_id}"
+    return [scroll_region(title, len(sections), "ขั้นตอน"), *sections, "</div>"]
 
 
 def render_run(row, w2, proof):
@@ -226,16 +243,23 @@ def render_run(row, w2, proof):
         judgment = f"{run_id}-judgment-{len(claims)}"
         answer = (f'{escape(trace["answer"][:start])}<a id="{run_id}-attribution" href="#{judgment}">'
                   f'{escape(attribution["text"])}</a>{escape(trace["answer"][end:])}')
-    result = [f'<article id="{escape(run_id)}"><h3>{escape(run_id)}</h3>',
-              f'<p>เวลาอ้างอิง {escape(trace["as_of"])}</p><blockquote>{answer}</blockquote>',
-              "<h4>คำกล่าวและข้อที่ต้องตอบ</h4>"]
     doc_links = []
     entries = [(claim["text"], claim) for claim in trace["grade"]["claims"]]
     entries.extend(trace["grade"]["units"].items())
+    result = [
+        f'<article id="{escape(run_id)}"><h3>{escape(run_id)}</h3>',
+        f'<p class="meta-line">เวลาอ้างอิง {escape(trace["as_of"])}</p><blockquote>{answer}</blockquote>',
+        '<div class="grid-2"><div>',
+        scroll_region("คำกล่าวและข้อที่ต้องตอบ", len(entries), "รายการ"),
+    ]
+    colors = {"supported": "ok", "met": "ok", "overclaim": "risk", "unresolved": "warn", "missing": "warn"}
     for number, (label, item) in enumerate(entries, 1):
         key = f"{run_id}-judgment-{number}"
-        result.append(f'<section id="{escape(key)}"><strong>{escape(label)}</strong>'
-                      f'<p>{escape(item["verdict"])} · {escape(item["reason"])}</p>')
+        verdict = item["verdict"]
+        color = colors[verdict]
+        result.append(f'<section id="{escape(key)}" class="sub-card sub-card-{color}">'
+                      f'<strong>{escape(label)}</strong>'
+                      f'<p><span class="badge badge-{color}">{escape(verdict)}</span> {escape(item["reason"])}</p>')
         if proof is not None and key == judgment:
             units = list(trace["grade"]["units"])
             finding = f'{run_id}-judgment-{len(claims) + units.index("direct_source") + 1}'
@@ -247,18 +271,22 @@ def render_run(row, w2, proof):
                           f'<p><a href="#{run_id}-need">เปิด Decision Need</a> · '
                           f'<a href="#{run_id}-composer-rules">เปิดผลกฎ Composer</a> · '
                           f'<a href="#{run_id}-attribution">ย้อนถึงประโยคเดิม · {run_id}</a></p>')
+        links = []
         for index, ref in enumerate(item["evidence"], 1):
             target = f"{run_id}-document-{number}-{index}"
             doc = sources[ref["id"]]
-            result.append(f'<p><a href="#{escape(target)}">ดูข้อความ {escape(doc["id"])}</a></p>')
+            links.append(f'<a href="#{escape(target)}">ดูข้อความ {escape(doc["id"])}</a>')
             span = evidence_link(ref, {doc["id"]: doc["text"]})
             doc_links.append(
-                f'<section id="{escape(target)}"><strong>{escape(doc["id"])} · {escape(doc["source"])}</strong>'
+                f'<section id="{escape(target)}" class="sub-card">'
+                f'<strong>{escape(doc["id"])} · {escape(doc["source"])}</strong>'
                 f'<blockquote>{escape(ref["excerpt"])}</blockquote><p>ช่วง [{span["start"]}, {span["end"]})</p>'
                 f'<a href="#{escape(key)}">ย้อนกลับคำกล่าวหรือข้อที่ละ</a></section>'
             )
-        result.append("</section>")
-    result.extend(["<h4>ข้อความเอกสารที่ Agent เห็น ณ เวลาตอบ</h4>", *doc_links])
+        result.append(f'<div class="chip-row">{"".join(links)}</div></section>')
+    result.extend(["</div></div><div>",
+                   scroll_region("ข้อความเอกสารที่ Agent เห็น ณ เวลาตอบ", len(doc_links), "ช่วงเอกสาร"),
+                   *doc_links, "</div></div></div>"])
     if row["later_evidence_for_separate_review"]:
         result.append("<h4>หลักฐานที่พบภายหลัง · แยกจากคะแนน ณ เวลาตอบ</h4>")
         result.extend(f'<blockquote>{escape(doc["text"])}</blockquote>'
@@ -276,24 +304,28 @@ def render(data, results, w2):
     page = [
         '<!doctype html><html lang="th"><head><meta charset="utf-8">',
         '<meta name="viewport" content="width=device-width, initial-scale=1">',
-        '<title>M1 · ผลที่ตรวจรับแล้ว</title><style>',
-        'body{margin:2rem auto;padding:0 1.1rem;max-width:78ch;font:1rem/1.7 system-ui;color:#16343a;background:#f7faf9}',
-        'article,section,table{background:white;border:1px solid #c5dcd7;padding:1rem;margin:1rem 0}',
-        'a{color:#145b69} :target{outline:3px solid #185e69} blockquote{margin:0;padding:.75rem;background:#edf4f2;white-space:pre-wrap}',
-        'code{overflow-wrap:anywhere} h5{font-size:1rem;margin:.15rem 0 .75rem}',
-        'td,th{padding:.4rem;border-bottom:1px solid #d0dedc;text-align:left} table{width:100%;border-collapse:collapse}',
-        '</style></head><body id="top"><main><h1>M1 · ผลที่ตรวจรับแล้ว</h1>',
+        f'<title>M1 · ผลที่ตรวจรับแล้ว</title><style>{TRACE_CSS}</style></head><body id="top">',
+        trace_masthead("m1-trace.html"),
+        '<main><section class="hero-card"><h1>M1 · ผลที่ตรวจรับแล้ว</h1>',
         '<p>คำตอบจริงของ Agent ต่อโจทย์จำลอง 48 ครั้ง ใช้คะแนนผู้ตรวจ AI แบบปิดชื่อ ชุดนี้รันทวนคะแนนและช่วงข้อความได้</p>',
-        '<p><a href="README.md">วิธีรันทวน</a> · <a href="dashboard/index.html"> dashboard การสาธิตก่อนเปิดใช้</a> · <a href="data/m1-results.json">ข้อมูลบันทึกครบ 48 ครั้ง</a></p>',
-        '<h2>ผล B → C</h2><table><thead><tr><th>ชุด</th><th>งาน</th><th>ดีขึ้น</th><th>เท่าเดิม</th>'
+        '<p><a href="README.md">วิธีรันทวน</a> · <a href="dashboard/index.html">Dashboard การสาธิตก่อนเปิดใช้</a> '
+        '· <a href="data/m1-results.json">ข้อมูลบันทึกครบ 48 ครั้ง</a></p>',
+        '<nav class="jump-nav" aria-label="ข้ามไปยังชุดกรณี M1">'
+        '<a href="#w1">W1 · เอกสาร M1 Plus ↓</a><a href="#w2">W2 · เพิ่มเอกสาร ข ↓</a>'
+        '<a href="#price-regression">P2 · คู่ที่ถอยลง ↓</a><a href="#holdout-warranty">HW2 · ชุดสำรอง ↓</a>'
+        '<a href="composer-m1.html#w2">เปิดเกณฑ์ Composer ↗</a></nav></section>',
+        '<h2>ผล B → C</h2><div class="card table-wrap"><table><thead><tr><th>ชุด</th><th>งาน</th><th>ดีขึ้น</th><th>เท่าเดิม</th>'
         '<th>ถอยลง</th><th>ยังสรุปไม่ได้</th><th>คู่ทั้งหมด</th></tr></thead><tbody>',
     ]
     for label, (stats, _) in zip(("หลัก", "สำรอง"), results):
         for kind in ("warranty", "price"):
             counts = stats[kind]
-            series = "".join(f"<td>{counts[key]}</td>" for key in ("improved", "equal", "regressed", "indeterminate"))
-            page.append(f"<tr><td>{label}</td><td>{LABELS[kind]}</td>{series}<td>{sum(counts.values())}</td></tr>")
-    page.append("</tbody></table>")
+            series = []
+            for key, color in (("improved", "good"), ("equal", ""), ("regressed", "bad"), ("indeterminate", "warn")):
+                style = f' class="num-{color}"' if color and counts[key] else ""
+                series.append(f"<td{style}>{counts[key]}</td>")
+            page.append(f"<tr><td>{label}</td><td>{LABELS[kind]}</td>{''.join(series)}<td>{sum(counts.values())}</td></tr>")
+    page.append("</tbody></table></div>")
     for key, label, description, ids in (
         ("w1", "W1 · เอกสารของ M1 Plus", "คำถามระบุรุ่นมาตรฐาน ส่วนเอกสารที่รันเห็นระบุรุ่น Plus",
          ("core-W1-1-B", "core-W1-1-C")),
