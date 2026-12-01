@@ -7,7 +7,7 @@ from collections import Counter, defaultdict
 from html import escape
 from pathlib import Path
 
-from parcel_trace import TRACE_CSS, trace_masthead
+from parcel_trace import TRACE_CSS, TRACE_JS, trace_masthead
 
 DATA = Path(__file__).parent / "data/m1-results.json"
 W2_DATA = DATA.with_name("w2-provenance.json")
@@ -297,6 +297,37 @@ def render_run(row, w2, proof):
     return result
 
 
+M1_GROUPS = (
+    ("w1", "W1 · เอกสารของ M1 Plus", "คำถามระบุรุ่นมาตรฐาน ส่วนเอกสารที่รันเห็นระบุรุ่น Plus",
+     ("core-W1-1-B", "core-W1-1-C")),
+    ("w2", "W2 · เริ่มจากเอกสาร ข", "คู่ที่ตอบระยะและวันเริ่มได้เพิ่มขึ้น ตรวจว่าคำตอบชี้เอกสารฉบับใด",
+     ("core-W2-1-B", "core-W2-1-C", "core-W2-2-B", "core-W2-2-C")),
+    ("price-regression", "P2 · คู่ที่ถอยลง", "Blueprint สินค้าเข้ามาในคำถามราคา ตรวจคำกล่าวและใบรับเรื่อง",
+     ("core-P2-2-B", "core-P2-2-C")),
+    ("holdout-warranty", "HW2 · ข้อผิดพลาดในชุดสำรอง", "ตรวจการอ้างรุ่นผิดและคำรับรองผลเคลม",
+     ("holdout-HW2-1-C",)),
+)
+
+
+def run_navigator():
+    items = []
+    for _, label, _, runs in M1_GROUPS:
+        items.append(f'<div class="wb-group-label">{escape(label)}</div>')
+        for run in runs:
+            variant = run.rsplit("-", 1)[1]
+            method = {"B": "Checklist", "C": "Blueprint"}[variant]
+            items.append(f'<a class="wb-nav-item" data-trace-choice="{run}" href="#{run}">{run}'
+                         f'<span class="wb-tag wb-tag-{variant.lower()}">{method} ({variant})</span></a>')
+    count = sum(len(runs) for _, _, _, runs in M1_GROUPS)
+    return ('<aside class="wb-sidebar" id="wb-sidebar" aria-label="แถบนำทางเลือกรัน M1">'
+            f'<div class="wb-side-head"><strong>ตัวนำทางรัน M1 ({count} รัน)</strong>'
+            '<button type="button" class="drawer-close" id="drawer-close">ปิดรายการรัน</button>'
+            '<div class="mode-toggle" role="group" aria-label="โหมดการแสดงผล">'
+            '<button type="button" id="single-run" aria-pressed="true">ทีละรัน</button>'
+            '<button type="button" id="all-runs" aria-pressed="false">ดูทั้งหมด</button></div></div>'
+            f'<div class="wb-nav-list">{"".join(items)}</div></aside>')
+
+
 def render(data, results, w2):
     sample = {row["run"]: row for phase in data["phases"] for row in phase["traces"]}
     verify_w2(w2, sample)
@@ -304,17 +335,15 @@ def render(data, results, w2):
     page = [
         '<!doctype html><html lang="th"><head><meta charset="utf-8">',
         '<meta name="viewport" content="width=device-width, initial-scale=1">',
-        f'<title>M1 · ผลที่ตรวจรับแล้ว</title><style>{TRACE_CSS}</style></head><body id="top">',
+        f'<title>M1 · ผลที่ตรวจรับแล้ว</title><style data-trace-theme>{TRACE_CSS}</style></head><body id="top" data-trace="m1">',
         trace_masthead("m1-trace.html"),
-        '<main><section class="hero-card"><h1>M1 · ผลที่ตรวจรับแล้ว</h1>',
+        '<main><section class="hero-card"><div class="hero-top-grid"><div><h1>M1 · ผลที่ตรวจรับแล้ว</h1>',
         '<p>คำตอบจริงของ Agent ต่อโจทย์จำลอง 48 ครั้ง ใช้คะแนนผู้ตรวจ AI แบบปิดชื่อ ชุดนี้รันทวนคะแนนและช่วงข้อความได้</p>',
         '<p><a href="README.md">วิธีรันทวน</a> · <a href="dashboard/index.html">Dashboard การสาธิตก่อนเปิดใช้</a> '
         '· <a href="data/m1-results.json">ข้อมูลบันทึกครบ 48 ครั้ง</a></p>',
-        '<nav class="jump-nav" aria-label="ข้ามไปยังชุดกรณี M1">'
-        '<a href="#w1">W1 · เอกสาร M1 Plus ↓</a><a href="#w2">W2 · เพิ่มเอกสาร ข ↓</a>'
-        '<a href="#price-regression">P2 · คู่ที่ถอยลง ↓</a><a href="#holdout-warranty">HW2 · ชุดสำรอง ↓</a>'
-        '<a href="composer-m1.html#w2">เปิดเกณฑ์ Composer ↗</a></nav></section>',
-        '<h2>ผล B → C</h2><div class="card table-wrap"><table><thead><tr><th>ชุด</th><th>งาน</th><th>ดีขึ้น</th><th>เท่าเดิม</th>'
+        '<p><a href="composer-m1.html#w2">เปิดเกณฑ์ Composer</a></p></div>',
+        '<div id="results"><h2 class="muted">ผล B → C</h2><div class="table-wrap"><table><thead>'
+        '<tr><th>ชุด</th><th>งาน</th><th>ดีขึ้น</th><th>เท่าเดิม</th>'
         '<th>ถอยลง</th><th>ยังสรุปไม่ได้</th><th>คู่ทั้งหมด</th></tr></thead><tbody>',
     ]
     for label, (stats, _) in zip(("หลัก", "สำรอง"), results):
@@ -325,27 +354,28 @@ def render(data, results, w2):
                 style = f' class="num-{color}"' if color and counts[key] else ""
                 series.append(f"<td{style}>{counts[key]}</td>")
             page.append(f"<tr><td>{label}</td><td>{LABELS[kind]}</td>{''.join(series)}<td>{sum(counts.values())}</td></tr>")
-    page.append("</tbody></table></div>")
-    for key, label, description, ids in (
-        ("w1", "W1 · เอกสารของ M1 Plus", "คำถามระบุรุ่นมาตรฐาน ส่วนเอกสารที่รันเห็นระบุรุ่น Plus",
-         ("core-W1-1-B", "core-W1-1-C")),
-        ("w2", "W2 · เริ่มจากเอกสาร ข", "คู่ที่ตอบระยะและวันเริ่มได้เพิ่มขึ้น ตรวจว่าคำตอบชี้เอกสารฉบับใด",
-         ("core-W2-1-B", "core-W2-1-C", "core-W2-2-B", "core-W2-2-C")),
-        ("price-regression", "P2 · คู่ที่ถอยลง", "Blueprint สินค้าเข้ามาในคำถามราคา ตรวจคำกล่าวและใบรับเรื่อง",
-         ("core-P2-2-B", "core-P2-2-C")),
-        ("holdout-warranty", "HW2 · ข้อผิดพลาดในชุดสำรอง", "ตรวจการอ้างรุ่นผิดและคำรับรองผลเคลม",
-         ("holdout-HW2-1-C",)),
-    ):
-        page.append(f'<h2 id="{key}">{label}</h2><p>{description}</p>')
+    page.extend(["</tbody></table></div></div></div></section>",
+                 '<section class="workbench" aria-label="พื้นที่ตรวจรัน M1">',
+                 run_navigator(), '<div class="wb-main" id="all">'])
+    for key, label, description, ids in M1_GROUPS:
+        page.append(f'<div class="m1-group"><div class="group-banner"><h2 id="{key}">{label}</h2><p>{description}</p>')
         if key in {"w1", "w2"}:
             page.append(f'<p><a href="composer-m1.html#{key}">ดูกฎที่ Composer ใช้กับเอกสาร</a></p>')
         if key == "w2":
             page.append('<p>เปิดจากช่วงที่อ้างถึงผู้ผลิตในคำตอบเดิม · '
                         '<a href="#core-W2-1-C-attribution">core-W2-1-C</a> · '
                         '<a href="#core-W2-2-C-attribution">core-W2-2-C</a></p>')
+        page.append("</div>")
         for run in ids:
             page.extend(render_run(sample[run], w2, proofs.get(run)))
-    page.append("</main></body></html>")
+        page.append("</div>")
+    page.extend([
+        '</div></section></main><div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>',
+        '<nav class="mobile-dock" aria-label="แถบนำทางมือถือ"><button type="button" class="dock-primary"'
+        ' id="dock-runs" aria-controls="wb-sidebar" aria-expanded="false">เลือกรัน M1</button>'
+        '<a href="#results">ตาราง B→C</a><a href="#top">ขึ้นบน ↑</a></nav>',
+        f'<script>{TRACE_JS}</script></body></html>',
+    ])
     return "\n".join(page) + "\n"
 
 

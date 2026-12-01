@@ -1,4 +1,6 @@
-# แก้หน้าตาเว็บ HaNonn Commerce Agent รุ่น 1.2.0
+# แก้หน้าตาเว็บ HaNonn Commerce Agent รุ่น 1.2.1
+
+ปรับธีมของ M1, Composer และพัสดุที่ `trace_ui/trace.css` คำสั่ง `stage` จะปรับสไตล์ที่ฝังในรายงาน M1 และพัสดุให้ตรงกันด้วย ส่วนเอกสารที่ส่งลูกค้าเปิดได้ด้วย HTML ไฟล์เดียว ให้รักษาสไตล์ในตัวและลิงก์ถึงหลักฐานภายในไฟล์ หากแก้รายงานที่สร้างจากข้อมูล ให้นำรูปแบบที่ผ่านการตรวจกลับเข้าตัวสร้างในโครงการฉบับเต็มด้วย เพื่อให้คนอื่นสร้างรายงานรูปแบบเดียวกันได้
 
 **สำหรับ Owner** ดาวน์โหลดไฟล์ที่มีชื่อ `html-edit` จากหน้า Release แตก ZIP ลงโฟลเดอร์ใหม่ แล้วเปิด **index.html** ด้วย Chrome, Edge หรือ Firefox บนเครื่อง คุณแก้ไฟล์ด้วยโปรแกรมแก้ข้อความ บันทึกเป็น UTF-8 แล้วกดรีเฟรชได้ หน้าเว็บและเอกสารของร้านในชุดนี้เป็นตัวอย่างสมมติ การดูตัวอย่างทำได้ออฟไลน์
 
@@ -14,7 +16,7 @@
 ใช้ Python 3.11 ขึ้นไปจากโฟลเดอร์โครงการฉบับเต็มที่ตรงกับรุ่นของ ZIP เปิด PowerShell ที่ราก checkout หรือโฟลเดอร์โครงการที่แตกจาก ZIP ฉบับเต็ม ชุดแก้ประกอบด้วยเว็บและไฟล์ที่ต้องใช้ในการแสดงผล ส่วนคำสั่งด้านล่างใช้โปรแกรมในโครงการฉบับเต็ม
 
 ```powershell
-python -B html_edit.py build ..\hanonn-commerce-agent-html-edit-v1.2.0.zip
+python -B html_edit.py build ..\hanonn-commerce-agent-html-edit-v1.2.1.zip
 python -B html_edit.py check ..\owner-returned.zip
 python -B html_edit.py stage ..\owner-returned.zip ..\reviewed-html-changes
 ```
@@ -23,7 +25,7 @@ python -B html_edit.py stage ..\owner-returned.zip ..\reviewed-html-changes
 
 ```powershell
 $preview = Join-Path $env:TEMP ('hanonn-html-' + [guid]::NewGuid())
-Expand-Archive '..\hanonn-commerce-agent-html-edit-v1.2.0.zip' $preview
+Expand-Archive '..\hanonn-commerce-agent-html-edit-v1.2.1.zip' $preview
 Get-ChildItem '..\reviewed-html-changes' | Copy-Item -Destination $preview -Recurse -Force
 Start-Process (Join-Path $preview 'index.html')
 ```

@@ -16,8 +16,8 @@
   },
   "EDIT_HTML_TH.md": {
     "category": "documentation",
-    "bytes": 9661,
-    "sha256": "58c010275fc275fe02eeb1740d3796c238b7ba8958cf5d4ff7f1f59b824df37d"
+    "bytes": 10602,
+    "sha256": "86223ce2384aadb8ca3b00684f57e36e61c9960ca6bf94628c2d137387aeb08f"
   },
   "LICENSE-MIT.txt": {
     "category": "license for specified Commerce code",
@@ -26,8 +26,8 @@
   },
   "README.md": {
     "category": "documentation",
-    "bytes": 23572,
-    "sha256": "9e5cbf2d4d05fbe624a19ec9ba7ddf038d1dd46e4be5e298860223938f696683"
+    "bytes": 23668,
+    "sha256": "0078ba175d06aa088716520534a7aa66d94c7aa11fee6c6f0f86eb93a4826887"
   },
   "RESEARCH_TH.md": {
     "category": "documentation",
@@ -41,33 +41,33 @@
   },
   "REUSE_TH.md": {
     "category": "file-level rights and permissions",
-    "bytes": 14001,
-    "sha256": "ea3ee893b3b6c74a4c3088d8382418ab8a6c027139460112ac424a747d09df46"
+    "bytes": 15151,
+    "sha256": "d0e281dcfc217a544dd5aa2f2b754137cd523fbed4d508a159b727197d7d484e"
   },
   "composer-m1.html": {
     "category": "selected M1 source and rule observations",
-    "bytes": 27644,
-    "sha256": "e430b97a1030f5ddc4546376301652cf58b93847e4131b396dadcc201e41f9a7"
+    "bytes": 20629,
+    "sha256": "2d4399d7fee51f1891fe0da4a72803192658dbd6010c97eb8d4bde157dc98511"
   },
   "dashboard/filter.js": {
     "category": "code",
-    "bytes": 3097,
-    "sha256": "aaeee6b2e62f63a6c943927a04d86c1a952fd6806a17ab20089008db583d7973"
+    "bytes": 12280,
+    "sha256": "c71c9dafb7de84c3b36164e22eec1611122337fcbdc8025b84fb116f386dcddf"
   },
   "dashboard/index.html": {
     "category": "generated review",
-    "bytes": 534539,
-    "sha256": "94f55dc7bfc92267bf188f3430575a917fa82be7f938ca0d0d8cc5bb6edbd73d"
+    "bytes": 587859,
+    "sha256": "699f68bf00d1ba259ceb14ee4cc9e7ddabad8bb727e9964a8bfbc7bb86a59b84"
   },
   "dashboard/render.py": {
     "category": "code",
-    "bytes": 42503,
-    "sha256": "3807765d3ba3031934fb6687537a8c2e66001c612e1a16f81ca5b26d5a0f4a4e"
+    "bytes": 49363,
+    "sha256": "c68349d31d00e29884ba827c51fbcb7f0c3c7db4a80ec7f2607f852a788b9257"
   },
   "dashboard/style.css": {
     "category": "code",
-    "bytes": 16783,
-    "sha256": "f8df752f1f394c812bb55cb495b2417c4585596ad9aba1312711ac0741701e9f"
+    "bytes": 24024,
+    "sha256": "b91cdd413422d954e5b1794e1fe0822b0ab826d3507cf69fc39278686cd603f0"
   },
   "data/checklist-rehearsal.json": {
     "category": "synthetic review",
@@ -106,23 +106,23 @@
   },
   "decision-demo/guide.css": {
     "category": "stylesheet",
-    "bytes": 1203,
-    "sha256": "36d2932ec6218c282ca47494c73c27124aee6bdd488a1a5037a4ccf020a54dc5"
+    "bytes": 4694,
+    "sha256": "35bd27539674f07c5b3713580b3dc220bd43ca3581e1ccb07ef6e9d67272dbf5"
   },
   "decision-demo/index.html": {
     "category": "demonstration",
-    "bytes": 2859,
-    "sha256": "f096450ac8b0dc1a1eadf868bcfc3f77d7d72c10a082f786e244468391292d94"
+    "bytes": 6521,
+    "sha256": "750b72e17a9c02d0c0e605df260a943d88969faf83711a991e7a896e504bd1b6"
   },
   "decision-demo/output/customer.html": {
     "category": "demonstration",
-    "bytes": 2972,
-    "sha256": "46beeefa8b7d621137df596377d0b7bbb738d87a017a6107505cab59df6ae1bd"
+    "bytes": 8355,
+    "sha256": "6d047ae803baf62b5ef22ae2f28ec719bc9822854839de03f11f031ee7645cd9"
   },
   "decision-demo/output/review.html": {
     "category": "demonstration",
-    "bytes": 7903,
-    "sha256": "45611583d5318f13ddebc5b34b3eb8bf510e483689a08d5fb92e03b0d54acc80"
+    "bytes": 13524,
+    "sha256": "bd77a713793dd09732b2a9c659a036ca8856dd57e77d1d8574159783780d4530"
   },
   "decision-demo/output/trace.json": {
     "category": "synthetic example",
@@ -156,8 +156,13 @@
   },
   "decision_review/pages.py": {
     "category": "code",
-    "bytes": 8525,
-    "sha256": "a99826074c1172cdf9096c6bd6902653a9fb8a52a13cda5020c416b5bd3fd3f1"
+    "bytes": 9473,
+    "sha256": "be9fc7e51dec04a6365b3f6a35af4ca43816a186bb91906465b954052c6a3a8f"
+  },
+  "decision_review/report.css": {
+    "category": "stylesheet",
+    "bytes": 5116,
+    "sha256": "60a5a5d98a3f05651d5813f639398bcfee9441f5f86050ebb0d4263385abd993"
   },
   "decision_review/store.py": {
     "category": "code",
@@ -171,13 +176,13 @@
   },
   "docs/RELEASE_QA_TH.md": {
     "category": "documentation",
-    "bytes": 8573,
-    "sha256": "1856057856d28fdd8a4cb2622127ea46fde58f4456e87ded8df8534ae0693cba"
+    "bytes": 12509,
+    "sha256": "2af197b7e5af69ab4aa48bfb68160a1e11f793e139698c142d0623e09d56896c"
   },
   "examples/customer/M1-v2.html": {
     "category": "simulated customer document",
-    "bytes": 7203,
-    "sha256": "9fe38e7239e8b46964f75bdd68473ce227ef6dcb094c479034b4010de56bee18"
+    "bytes": 7772,
+    "sha256": "d52aa18af35848cdf2574437be8f2aa63c8b64745200f08d19485b8420168a57"
   },
   "examples/customer/M1-v2.pdf": {
     "category": "simulated customer document",
@@ -186,8 +191,8 @@
   },
   "examples/customer/Q7-v2.html": {
     "category": "simulated customer document",
-    "bytes": 8340,
-    "sha256": "152bd5683bf2639bb1b44ae85ee8612f98850c4f547f09ac59df854ed6d80abb"
+    "bytes": 8909,
+    "sha256": "56c8d2c8c18985d11e308f6f83a06211111559de2a5bf6bb0dc7263cd25f3bf2"
   },
   "examples/customer/Q7-v2.pdf": {
     "category": "simulated customer document",
@@ -201,58 +206,58 @@
   },
   "html_edit.py": {
     "category": "code",
-    "bytes": 15750,
-    "sha256": "59fa8ad2c5dfb9e9b698582013dda4c3e8e70abe128e2765989ef30cfc31aad4"
+    "bytes": 16816,
+    "sha256": "331d422368b7b50e7e271f72dffd7e4ad846b60b49eec6d7267e63405f638e46"
   },
   "index.html": {
     "category": "demo landing page",
-    "bytes": 8744,
-    "sha256": "32b1d6648d55a2ccf99bf8b011286a99af4b6a026fcca65b6e46573f9f8b202c"
+    "bytes": 23115,
+    "sha256": "4c5b86cc74337c463346ab121b39e6a0a4282f5a2a58def11edc3bd188357fd1"
   },
   "m1-trace.html": {
     "category": "generated review",
-    "bytes": 147728,
-    "sha256": "82fe666ada3abd82be3694c29cea47d92e514b6d7cc0d77880fbe2959a2106e8"
+    "bytes": 162813,
+    "sha256": "d288dcf2393f1efb9adcc90905bae956da94fb087a7b4ba9ba0b15ab3e301428"
   },
   "parcel-trace.html": {
     "category": "generated mock shop handoff review",
-    "bytes": 59898,
-    "sha256": "581fdf27472242829be60c4853d1338457413d9f7830f313e4d14c520d86616c"
+    "bytes": 73495,
+    "sha256": "3a483c8fb473056dc89dbaf0eb5254a98c29ebcde7e33dca645b452cbc30507e"
   },
   "parcel_trace.py": {
     "category": "code",
-    "bytes": 25602,
-    "sha256": "a71b5d63d9d814848bede0c058071f7db609d25e9b718fcdf952ce4465f1cbc1"
+    "bytes": 18989,
+    "sha256": "051c1179c9a500f0da41d5cac87df646e1d4541ca421c8e8db0910634c4222cd"
   },
   "pilot/demo/deposit.html": {
     "category": "read-only Decision Tree demo",
-    "bytes": 7206,
-    "sha256": "ac08eaa723307493c23874b91d7820b62d4a5b4584e506b4d73a05fbffea1773"
+    "bytes": 9924,
+    "sha256": "01850143a08db7b84764809c822ce3769a78b9450452f8ca98b87b08ff76a07a"
   },
   "pilot/demo/index.html": {
     "category": "read-only Decision Tree demo",
-    "bytes": 10952,
-    "sha256": "46cad88e5f0a4b532aa96be6f735daf468a4aa248377d9369dc915c542443fe5"
+    "bytes": 13670,
+    "sha256": "f9693479c14e225fea0a14597968795bd3fad124a7008bbde650143730cb9ba2"
   },
   "pilot/demo/registration.html": {
     "category": "read-only Decision Tree demo",
-    "bytes": 8744,
-    "sha256": "1490f479b1457cebebb6a899380837184cbca17ceb79b3aade9126118d5e4092"
+    "bytes": 11462,
+    "sha256": "038bad75270ce0c8f1078a3cbb297d806dd9639b71c3929d5ade83d8219a966d"
   },
   "pilot/demo/review.html": {
     "category": "read-only Decision Tree demo",
-    "bytes": 15085,
-    "sha256": "74040feb95cb292ac1fdb21dd0cf09e5a954b8996116e6531c5e5845868ae6b7"
+    "bytes": 17803,
+    "sha256": "8a727bf516ce15e1e34a106d4bc745e1657bbce3b966a1e777c4485bc7f9ee83"
   },
   "pilot/demo/warranty.html": {
     "category": "read-only Decision Tree demo",
-    "bytes": 8435,
-    "sha256": "ad7af03f8471a93caae276f9a3778ee260a7b2dc37eee8d8136b9659e6ca1175"
+    "bytes": 11153,
+    "sha256": "4b94744e59c6675d2ff2f50c8245de63351ca8ffe34d451d5dbfa1cb406929ac"
   },
   "pilot/style.css": {
     "category": "read-only Decision Tree demo",
-    "bytes": 2179,
-    "sha256": "0c636e48fb92a2f680afddfedcd0727e0bdd876da9e2430f00becf206757035e"
+    "bytes": 3767,
+    "sha256": "fdc2d934fea9c4bba234db0ad09edabccd10ac2e0739d339fd2ffb010dd52293"
   },
   "pilot/tree-navigation.js": {
     "category": "read-only Decision Tree demo",
@@ -261,8 +266,8 @@
   },
   "pilot/tree.css": {
     "category": "read-only Decision Tree demo",
-    "bytes": 5634,
-    "sha256": "d2387eb4a3d9d54c66340d1ba6888c216f1820ecab52cada65217521bd8d681b"
+    "bytes": 6141,
+    "sha256": "8bfba719ff5f025713cba707e9d30f7087e47447849a6896ba48f472025bb7a4"
   },
   "public_results.py": {
     "category": "code",
@@ -271,8 +276,8 @@
   },
   "pyproject.toml": {
     "category": "distribution file",
-    "bytes": 757,
-    "sha256": "c1613616892cf1972c6bad7e7bf1e86337e05216d76f0b1f82137719d8385d17"
+    "bytes": 771,
+    "sha256": "50b87db91c48a3b48b0a76dd614d7778933856d681bdc2aaf36a7d9056a1551c"
   },
   "release.py": {
     "category": "code",
@@ -281,13 +286,23 @@
   },
   "replay_m1.py": {
     "category": "code",
-    "bytes": 23609,
-    "sha256": "b3a05d8536d9773dab9f1dde76ebb546d2c10c74f4428f53ca55525dcc962573"
+    "bytes": 25436,
+    "sha256": "b7cae9cf1687824e445f3baa05db12383f3895e21abe08b0796a2f052c4bfe31"
+  },
+  "tests/browser_dashboard.cjs": {
+    "category": "distribution file",
+    "bytes": 4361,
+    "sha256": "edcacf34ae1f3c280e090d1ef3769b1648f9790a040235a5e618b34ae905db68"
   },
   "tests/browser_static.cjs": {
     "category": "distribution file",
-    "bytes": 5580,
-    "sha256": "e1caf31327f47e2e84a620404b8c2c97bac5ecf17f5522159c723d5d41a3b5be"
+    "bytes": 6801,
+    "sha256": "a35e52bdf1e185acc9de087771b5c7e24f454bcbb4899fe1fb5fc048807c7f65"
+  },
+  "tests/browser_traces.cjs": {
+    "category": "distribution file",
+    "bytes": 4697,
+    "sha256": "861abc90b7350d30825d89be44bbe05fd22cad3ccf2e77b5ca5bdcf9dfb6ce4c"
   },
   "tests/test_dashboard.py": {
     "category": "test",
@@ -306,17 +321,32 @@
   },
   "tests/test_html_edit.py": {
     "category": "code",
-    "bytes": 2801,
-    "sha256": "7384015213c1ad125f6e7527725e59e3caf27849d42eeb8f1cc2b3a381ecab93"
+    "bytes": 3631,
+    "sha256": "68d2de3cd7f32609cecb4cf31956a4d63cfc8c6c169bc532f7da143ca19b42da"
   },
   "tests/test_parcel_trace.py": {
     "category": "test",
     "bytes": 6053,
     "sha256": "51f694bd9b875e978bf2744521c57e0ea4eb1e5cfeb1a09e63fb1e2dc80ecd41"
   },
+  "tests/test_portable_reports.py": {
+    "category": "code",
+    "bytes": 2584,
+    "sha256": "63fcb2fe1f84f6dfc0bae12f3a62b64aa9abf83284fc73ca080b2e81b88528ba"
+  },
   "tests/test_w2_trace.py": {
     "category": "test",
     "bytes": 2312,
     "sha256": "f7ac552aeac5b873e020394989431eca52bad81bf47609be5da909b82af9b5d4"
+  },
+  "trace_ui/navigation.js": {
+    "category": "distribution file",
+    "bytes": 4705,
+    "sha256": "147156a8bd6d992f203f94a575680c1fe2771d0ecbe88bf37b493c43123b3bb9"
+  },
+  "trace_ui/trace.css": {
+    "category": "stylesheet",
+    "bytes": 15262,
+    "sha256": "d925857f7f97b16c951e862ae0f481db00a6e91b7b4b3465bffb6b552927ce21"
   }
 }

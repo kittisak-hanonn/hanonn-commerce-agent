@@ -6,6 +6,26 @@ const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 const { chromium } = require('playwright');
 
+const sitePages = [
+  'index.html', 'decision-demo/index.html', 'decision-demo/output/customer.html',
+  'decision-demo/output/review.html', 'dashboard/index.html', 'm1-trace.html',
+  'composer-m1.html', 'parcel-trace.html', 'examples/customer/M1-v2.html',
+  'examples/customer/Q7-v2.html', 'pilot/demo/index.html', 'pilot/demo/review.html',
+  'pilot/demo/deposit.html', 'pilot/demo/registration.html', 'pilot/demo/warranty.html'
+];
+
+async function checkLayouts(page, root) {
+  for (const width of [320, 390, 1280]) {
+    await page.setViewportSize({width, height: 850});
+    for (const file of sitePages) {
+      await page.goto(new URL(file, root).href);
+      assert.ok(await page.title(), file);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+        file + ' overflows a ' + width + 'px viewport');
+    }
+  }
+}
+
 async function check(page, root, width, screenshots) {
   await page.setViewportSize({width, height: 900});
   await page.goto(root);
@@ -59,6 +79,12 @@ async function check(page, root, width, screenshots) {
   await page.locator(attribution).click();
   await page.locator(judgment+' a[href="'+documentB+'"]').click();
   assert.match(await page.locator(documentB).innerText(),/M1 รุ่นมาตรฐานรับประกันสองปีนับจากวันที่ซื้อ/);
+  await page.goBack();
+  assert.equal(new URL(page.url()).hash, judgment);
+  assert.ok(await page.locator(judgment).isVisible());
+  await page.goForward();
+  assert.equal(new URL(page.url()).hash, documentB);
+  assert.ok(await page.locator(documentB).isVisible());
   await page.locator(documentB+' a[href="'+judgment+'"]').click();
   await page.locator(judgment+' a[href="'+attribution+'"]').click();
   assert.equal(new URL(page.url()).hash,attribution);
@@ -77,14 +103,15 @@ async function main() {
   if (screenshots) await fs.mkdir(screenshots,{recursive:true});
   const browser = await chromium.launch({channel:'chrome', headless:true});
   try {
-    const context = await browser.newContext({offline:root.startsWith('file:')});
+    const context = await browser.newContext({offline:root.startsWith('file:'), reducedMotion:'reduce'});
     const page = await context.newPage();
     const errors = [];
     page.on('pageerror',err=>errors.push(String(err)));
     const visits = [];
     for (const width of [390,1280]) visits.push(await check(page, root, width, screenshots));
+    await checkLayouts(page, root);
     assert.deepEqual(errors, []);
-    console.log(JSON.stringify({chrome:browser.version(),visits,errors}));
+    console.log(JSON.stringify({chrome:browser.version(),visits,layoutChecks:sitePages.length*3,errors}));
   } finally {
     await browser.close();
   }

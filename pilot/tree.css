@@ -1,120 +1,144 @@
 .decision-tree {
-  --tree-line: #a6c2b9;
-  --tree-paper: #f3f8f5;
-  --tree-accent: #0c594d;
-  --tree-tint: #e0f1e8;
-  color: #193734;
+  --tree-line: #c2d1e0;
+  --tree-paper: #f8fafd;
+  --tree-accent: #1b6a4f;
+  --tree-tint: #e8f6ef;
+  color: #172641;
   background-color: #fff;
-  border: 1px solid var(--tree-line);
-  border-radius: 0.875rem;
-  padding: clamp(1rem, 2.75vw, 2rem);
+  border: 1px solid #dce5ef;
+  border-top: 4px solid #172641;
+  border-radius: 12px;
+  padding: clamp(1rem, 2.4vw, 1.5rem);
+  box-shadow: 0 2px 12px rgba(23, 38, 65, 0.05);
   overflow-wrap: anywhere;
 }
-
-.demo-header {
-  max-width: 69rem;
-  margin-inline: auto;
-  padding: .9rem clamp(1rem, 3.5vw, 2.4rem);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: .25rem 1.25rem;
-}
-.demo-header span { color: #48605b; }
 .tree-demo .demo-scenes {
-  margin: 0 0 1.25rem;
-  padding: 0;
-  gap: .35rem .65rem;
+  display: flex; flex-wrap: wrap;
+  margin: 0 0 1rem;
+  padding: .45rem;
+  gap: .4rem;
+  background: #ffffff;
+  border: 1px solid #dce5ef;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(23, 38, 65, 0.04);
 }
 .demo-scenes a, .demo-next a {
   display: inline-flex;
   align-items: center;
-  min-height: 2.75rem;
-  padding: .35rem .75rem;
-  border-radius: .35rem;
+  min-height: 2.5rem;
+  padding: .35rem .82rem;
+  border-radius: 99px;
+  font-size: .85rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: #172641;
+  background: #f3f6fa;
+  border: 1px solid transparent;
+  transition: background .15s ease, border-color .15s ease;
 }
+.demo-scenes a:hover { background: #fdf3eb; border-color: #993300; color: #993300; }
 .demo-scenes [aria-current="page"] {
-  background: #0c594d;
+  background: #172641;
   color: #fff;
   font-weight: 700;
 }
-.demo-next a { border: 1px solid #487e70; background: #fff; }
+.demo-next a {
+  border: 1px solid #993300;
+  background: #fdf3eb;
+  color: #993300;
+  font-weight: 700;
+}
+.demo-next a:hover { background: #993300; color: #fff; }
 .skip-main:not(:focus) { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
-.skip-main:focus { display: inline-block; padding: .65rem; }
+.skip-main:focus { display: inline-block; padding: .65rem; background: #fff; }
+
 .decision-tree h2 {
   margin-block: 0 0.6rem;
-  font-size: clamp(1.35rem, 2.8vw, 1.85rem);
-  line-height: 1.35;
+  font-size: 1.2rem;
+  padding-left: .7rem;
+  border-left: 4px solid #993300;
 }
 .decision-tree [data-state="hold"] {
-  --tree-accent: #863924;
-  --tree-tint: #fff0e9;
+  --tree-accent: #b42318;
+  --tree-tint: #fef2f2;
 }
 .decision-tree [data-state="followup"] {
-  --tree-accent: #70510e;
-  --tree-tint: #fbf3db;
+  --tree-accent: #94560f;
+  --tree-tint: #fef6e4;
 }
 .decision-tree .tree-layout {
   display: grid;
-  grid-template-columns: minmax(12rem, 1fr) minmax(0, 2.5fr);
+  grid-template-columns: minmax(13.5rem, 1fr) minmax(0, 2.6fr);
   align-items: start;
-  gap: clamp(1rem, 3vw, 2.25rem);
-  margin-block-start: 1.2rem;
+  gap: 1.25rem;
+  margin-block-start: 1rem;
 }
 .decision-tree .tree-nav {
   display: block;
   width: 100%;
   margin: 0;
   padding: 0.85rem;
-  border: 1px solid var(--tree-line);
-  border-radius: 0.65rem;
+  border: 1px solid #dce5ef;
+  border-top: 3px solid #3b6b94;
+  border-radius: 10px;
   background-color: var(--tree-paper);
 }
 .decision-tree .tree-nav :is(h3, strong) {
   display: block;
   margin: 0 0 0.5rem;
+  font-size: .92rem;
+  color: #172641;
 }
 .decision-tree .tree-nav :is(ol, ul) {
   display: grid;
-  gap: 0.25rem;
+  gap: 0.3rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 .decision-tree .tree-nav a {
   display: block;
-  min-block-size: 2.75rem;
-  padding: 0.5rem 0.65rem;
+  min-block-size: 2.5rem;
+  padding: 0.45rem 0.65rem;
   border-inline-start: 3px solid transparent;
-  border-radius: 0.25rem;
-  line-height: 1.5;
+  border-radius: 6px;
+  line-height: 1.45;
+  font-size: .85rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: #172641;
 }
 .decision-tree a {
-  color: #075f53;
+  color: #1c4e80;
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
 .decision-tree .tree-nav a:is(:hover, :focus-visible, [aria-current="location"]) {
-  border-inline-start-color: #0c594d;
-  background: #dcece5;
+  border-inline-start-color: #993300;
+  background: #eaf2fb;
+  color: #172641;
 }
-.decision-tree .tree-content {
-  min-width: 0;
-}
+.decision-tree .tree-content { min-width: 0; }
 .decision-tree .tree-result,
 .decision-tree .tree-global {
-  margin-block: 0.85rem;
-  padding: 0.75rem 1rem;
+  margin-block: 0.7rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid #dce5ef;
   border-inline-start: 4px solid var(--tree-accent);
-  border-radius: 0.3rem;
+  border-radius: 8px;
   background: var(--tree-tint);
 }
 .decision-tree .tree-result > span:first-child {
   display: block;
+  font-size: .78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .04em;
   color: var(--tree-accent);
 }
 .decision-tree .tree-result > strong {
-  font-size: 1.12rem;
+  font-size: 1.08rem;
+  color: #172641;
 }
 .decision-tree .tree-branches {
   margin: 0;
@@ -124,7 +148,7 @@
 .decision-tree .tree-branch {
   position: relative;
   margin: 0;
-  padding: 0 0 0.85rem 1.5rem;
+  padding: 0 0 0.8rem 1.4rem;
 }
 .decision-tree .tree-branch::before {
   content: "";
@@ -132,111 +156,83 @@
   inset: 0 auto 0 0.25rem;
   border-inline-start: 2px solid var(--tree-line);
 }
-.decision-tree .tree-branch:last-child::before {
-  height: 1.6rem;
-}
+.decision-tree .tree-branch:last-child::before { height: 1.6rem; }
 .decision-tree .tree-branch::after {
   content: "";
   position: absolute;
   left: 0.25rem;
   top: 1.5rem;
-  width: 1.25rem;
+  width: 1.15rem;
   border-block-start: 2px solid var(--tree-line);
 }
 .decision-tree .tree-branch details {
   margin: 0;
-  padding: 0.7rem 0.9rem;
-  border: 1px solid var(--tree-line);
-  border-radius: 0.6rem;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid #dce5ef;
+  border-left: 3.5px solid var(--tree-accent);
+  border-radius: 10px;
   background: #fff;
+  box-shadow: none;
 }
 .decision-tree summary {
   display: list-item;
-  min-block-size: 2.75rem;
-  padding-block: 0.5rem;
+  min-block-size: 2.5rem;
+  padding-block: 0.35rem;
   cursor: pointer;
-  font-weight: 600;
-  line-height: 1.5;
+  font-weight: 700;
+  line-height: 1.45;
 }
-.decision-tree summary::marker {
-  color: var(--tree-accent);
-}
-.decision-tree summary:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
+.decision-tree summary::marker { color: var(--tree-accent); }
 .decision-tree .tree-status {
   display: inline-block;
-  padding: 0.1rem 0.55rem;
-  border-radius: 0.3rem;
+  padding: 0.08rem 0.55rem;
+  border-radius: 99px;
   color: var(--tree-accent);
   background: var(--tree-tint);
-  font-weight: 650;
-  line-height: 1.6;
+  font-size: .78rem;
+  font-weight: 700;
+  line-height: 1.5;
+  margin-left: .35rem;
 }
-.decision-tree .tree-facts {
-  margin-block: 0.4rem;
-}
-.decision-tree .tree-facts dt {
-  margin-block-start: 0.65rem;
-  font-weight: 650;
-}
-.decision-tree .tree-facts dd {
-  margin-inline-start: 0;
-}
+.decision-tree .tree-facts { margin-block: 0.4rem; font-size: .9rem; }
+.decision-tree .tree-facts dt { margin-block-start: 0.55rem; font-weight: 700; color: #172641; }
+.decision-tree .tree-facts dd { margin-inline-start: 0; }
 .decision-tree .tree-facts blockquote {
-  margin: 0.5rem 0;
-  padding: 0.5rem 0.75rem;
-  border-inline-start: 3px solid #719c8d;
-  background: var(--tree-paper);
+  margin: 0.45rem 0;
+  padding: 0.55rem 0.8rem;
+  border-inline-start: 3.5px solid #3b6b94;
+  border-radius: 0 8px 8px 0;
+  background: #eef4fa;
+  color: #172641;
 }
 .decision-tree .tree-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.15rem 0.85rem;
+  gap: 0.2rem 0.85rem;
   align-items: baseline;
+  font-size: .84rem;
 }
 .decision-tree :is(.tree-links a, .tree-back a, a.tree-back, dd a) {
   display: inline-block;
-  padding-block: 0.35rem;
-  min-block-size: 2rem;
+  padding-block: 0.25rem;
 }
-.decision-tree :is([id], :target) {
-  scroll-margin-block-start: 1rem;
-}
+.decision-tree :is([id], :target) { scroll-margin-block-start: 4.5rem; }
 .decision-tree :focus-visible,
 .decision-tree :target,
 .decision-tree:target {
-  outline: 3px solid #8a420c;
+  outline: 2.5px solid #993300;
   outline-offset: 2px;
 }
 @media (min-width: 47.01rem) and (min-height: 37rem) {
   .decision-tree .tree-nav {
     position: sticky;
-    top: 1rem;
-    max-height: calc(100vh - 2rem);
+    top: 4.5rem;
+    max-height: calc(100vh - 5.5rem);
     overflow-y: auto;
   }
 }
 @media (max-width: 47rem) {
-  .decision-tree .tree-layout {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.85rem;
-  }
-  .decision-tree .tree-branch {
-    padding-inline-start: 1rem;
-  }
-  .decision-tree .tree-branch::after {
-    width: 0.75rem;
-  }
-}
-@media (forced-colors: active) {
-  .decision-tree :focus-visible,
-  .decision-tree :target,
-  .decision-tree:target {
-    outline-color: Highlight;
-  }
-  .decision-tree .tree-status {
-    border: 1px solid CanvasText;
-  }
+  .decision-tree .tree-layout { grid-template-columns: minmax(0, 1fr); gap: 0.85rem; }
+  .decision-tree .tree-branch { padding-inline-start: 1rem; }
+  .decision-tree .tree-branch::after { width: 0.75rem; }
 }

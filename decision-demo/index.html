@@ -7,21 +7,34 @@
   <link rel="stylesheet" href="guide.css">
 </head>
 <body>
-  <header><nav aria-label="หน้าหลัก"><a href="../index.html">กลับหน้าหลัก HaNonn Commerce Agent</a></nav></header>
+  <header class="masthead no-print"><div class="masthead-inner"><div class="masthead-brand"><strong>HaNonn Commerce Agent</strong><span>Decision Support &amp; Trace Suite · รุ่น 1.2.1</span></div><nav aria-label="เมนูหลักในชุดสาธิต"><a href="../index.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg><span>หน้าแรก</span></a><a href="../decision-demo/index.html" aria-current="page"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2-3 4"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><span>Decision Need</span></a><a href="../pilot/demo/index.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="3"/><circle cx="18" cy="6" r="3"/><path d="M6 15V9a3 3 0 0 1 3-3h6"/></svg><span>Decision Tree</span></a><a href="../dashboard/index.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg><span>Dashboard</span></a><a href="../m1-trace.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>M1 Trace</span></a><a href="../composer-m1.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span>Composer M1</span></a><a href="../parcel-trace.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg><span>Parcel Trace</span></a></nav></div></header>
   <main>
-    <h1>ราคาในใบกับสถานะคำขอ</h1>
-    <p>ร้านถุงผ้าปักชื่อได้รับคำขอปรับราคา ลูกค้าต้องรู้สองเรื่องเพื่อสั่งซื้อ คือใบแสดงราคาเท่าไร และร้านอนุมัติราคาที่ขอแล้วหรือยัง คำตอบแต่ละข้อต้องใช้หลักฐานต่างกัน</p>
-    <p>ตัวอย่างนี้ใช้ร้านและเอกสารสมมติ ทีมกำหนดประเด็นในไฟล์ตัวอย่าง แล้วให้โปรแกรมตรวจหลักฐานตามเวลาที่ร้านได้รับ การเปิดหน้านี้เป็นการอ่านผลที่บันทึกไว้</p>
+    <div class="hero-card">
+      <span class="eyebrow">Decision Need Decomposition · BAG-DEMO-17</span>
+      <h1>ราคาในใบกับสถานะคำขอ</h1>
+      <p>ร้านถุงผ้าปักชื่อได้รับคำขอปรับราคา ลูกค้าต้องรู้สองเรื่องเพื่อสั่งซื้อ คือใบแสดงราคาเท่าไร และร้านอนุมัติราคาที่ขอแล้วหรือยัง คำตอบแต่ละข้อต้องใช้หลักฐานต่างกัน</p>
+      <p>ตัวอย่างนี้ใช้ร้านและเอกสารสมมติ ทีมกำหนดประเด็นในไฟล์ตัวอย่าง แล้วให้โปรแกรมตรวจหลักฐานตามเวลาที่ร้านได้รับ การเปิดหน้านี้เป็นการอ่านผลที่บันทึกไว้</p>
+      <div class="need-diagram" role="region" aria-label="การแยกประเด็นคำถามลูกค้า">
+        <div class="need-pill">
+          <span aria-hidden="true">✓</span>
+          <div><strong>ประเด็น 1: ราคาในใบที่ใช้ได้ตอนถาม</strong><span>ตรวจจากใบเสนอราคา D17 (QUOTE-A) → ยืนยันได้ 180 บาทต่อใบ</span></div>
+        </div>
+        <div class="need-pill need-pill-warn">
+          <span aria-hidden="true">!</span>
+          <div><strong>ประเด็น 2: ผลคำขอ 145 บาท</strong><span>ใบรับคำขอ (REQUEST) ยังไม่ระบุผลอนุมัติ → พักยืนยันและรอทะเบียนผล</span></div>
+        </div>
+      </div>
+    </div>
     <div class="cards">
       <section>
         <h2>ลูกค้ารู้อะไรได้บ้าง</h2>
         <p>เปิดคำตอบ แล้วกดชื่อหลักฐานเพื่อดูข้อความและเวลาที่รองรับแต่ละข้อ ใช้ลิงก์ใต้เอกสารกลับถึงประเด็นเดิม</p>
-        <a href="output/customer.html">เปิดคำตอบสำหรับลูกค้า</a>
+        <a href="output/customer.html">เปิดคำตอบสำหรับลูกค้า <span aria-hidden="true">↗</span></a>
       </section>
       <section>
         <h2>เจ้าหน้าที่ต้องตรวจอะไรต่อ</h2>
         <p>ดูเหตุผลที่โปรแกรมใช้หรือคัดเอกสารออก และประเด็นที่ต้องยืนยันก่อนให้คำตอบต่อไป หน้านี้เปิดให้ตรวจได้เพราะใช้ข้อมูลสมมติ</p>
-        <a href="output/review.html">เปิด Decision Trace สำหรับทีม</a>
+        <a href="output/review.html">เปิด Decision Trace สำหรับทีม <span aria-hidden="true">↗</span></a>
       </section>
     </div>
     <p class="replay">สำหรับทีมที่นำไปใช้ซ้ำ <a href="../decision_review/README.md">เปิดวิธีเปลี่ยนเอกสารและรันบนเครื่อง</a></p>

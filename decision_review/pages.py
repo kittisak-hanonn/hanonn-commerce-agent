@@ -1,5 +1,6 @@
 """Render offline customer and staff views from the same evaluated decision."""
 from html import escape
+from importlib.resources import files
 
 
 LABEL = {"supported": "หลักฐานตรงกัน", "missing": "ยังขาดหลักฐาน", "conflict": "หลักฐานขัดกัน",
@@ -14,10 +15,26 @@ def _e(value):
     return escape(str(value), quote=True)
 
 
-def _page(title, body):
-    return f"""<!doctype html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{title}</title><style>body{{font:1rem/1.65 system-ui,sans-serif;color:#193a40;background:#fbfcfa;max-width:54rem;margin:auto;padding:1.3rem}}section,article{{border-top:1px solid #bdcec8;padding:.7rem 0}}a{{color:#005956}}a:focus-visible,:target{{outline:3px solid #a65200;outline-offset:3px}}h1,h2,h3{{line-height:1.35}}blockquote{{margin:.4rem 0;padding-left:1rem;border-left:3px solid #8ca99c}}code{{overflow-wrap:anywhere}}</style>
-<main><h1>{title}</h1>{''.join(body)}</main></html>"""
+def _page(title, content):
+    style = files(__package__).joinpath("report.css").read_text(encoding="utf-8")
+    body = "\n".join(content)
+    return f"""<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<style>
+{style}</style>
+</head>
+<body>
+<header class="masthead"><div class="masthead-inner"><strong>HaNonn Commerce Agent</strong></div></header>
+<main>
+{body}
+</main>
+</body>
+</html>
+"""
 
 
 def _highlight(text, intervals):
@@ -35,13 +52,15 @@ def _highlight(text, intervals):
 
 def render(trace, tickets, *, staff=False):
     """Customer view never traverses retrospective facts or exposes internal task notes."""
-    body = [f"<p>เรื่อง {_e(trace['case_id'])} · ข้อมูลตอนตอบ {_e(trace['as_of'])}</p>",
-            f"<blockquote>{_e(trace['question'])}</blockquote>",
-            "<p>ผลครอบคลุมเฉพาะประเด็นที่เสนอหรือที่ทีมกำกับไว้ด้านล่าง คำถามเดียวอาจมีประเด็นอื่นที่ยังไม่ได้ตรวจ</p>"]
+    title = "บันทึกตรวจของทีม" if staff else "คำตอบตามหลักฐานในเวลาที่ถาม"
     origins = {"synthetic": "ที่มาของข้อมูล · ตัวอย่างร้านจำลอง เลขงานในหน้านี้ใช้กับคิวทดสอบในเครื่อง",
                "unspecified": "ที่มาของข้อมูล · ไม่ได้ระบุ",
                "operational": "ที่มาของข้อมูล · ผู้จัดชุดระบุว่าเป็นข้อมูลจากการทำงาน"}
-    body.insert(0, "<p>" + origins[trace["data_origin"]] + "</p>")
+    body = [f'<section class="hero-card"><h1>{title}</h1>',
+            f"<p>{origins[trace['data_origin']]}</p>",
+            f"<p>เรื่อง {_e(trace['case_id'])} · ข้อมูลตอนตอบ {_e(trace['as_of'])}</p>",
+            f"<blockquote>{_e(trace['question'])}</blockquote>",
+            "<p>ผลครอบคลุมเฉพาะประเด็นที่เสนอหรือที่ทีมกำกับไว้ด้านล่าง คำถามเดียวอาจมีประเด็นอื่นที่ยังไม่ได้ตรวจ</p>"]
     docs = {doc["id"]: doc for doc in trace["documents"]}
     # Anchor numbers are local and do not disclose the count of hidden documents.
     visible = list(docs) if staff else list(dict.fromkeys(
@@ -54,10 +73,16 @@ def render(trace, tickets, *, staff=False):
         origin = "ทีมระบุ" if by["by"] == "human" else "ระบบภายนอกเสนอ"
         body.append(f"<p>ผู้เสนอประเด็น · {origin} · {_e(by['name'])} ระบบตรวจตามประเด็นที่เสนอและช่วงข้อความที่ทีมกำกับ</p>")
         body.append(f"<p>ทวนย้อนหลังด้วยเอกสารที่ได้รับถึง {_e(trace['review_at'])} โดยยังใช้เวลามีผล ณ เวลาตอบเดิม</p>")
+    body.append('</section>')
+    if visible:
+        body.append('<div class="split-grid"><div>')
     for i, need in enumerate(trace["needs"], 1):
         result = need["at_answer"]
-        body.append(f"<section id='need-{i}' tabindex='-1'><h2>{_e(need['label'])}</h2><p>คำของลูกค้า “{_e(need['phrase'])}”</p>")
-        body.append(f"<p>{LABEL[result['status']]}</p>")
+        supported = result["status"] == "supported"
+        card = "need-card" if supported else "need-card need-card-warn"
+        badge = "badge" if supported else "badge badge-warn"
+        body.append(f"<section class='{card}' id='need-{i}' tabindex='-1'><h2>{_e(need['label'])}</h2><p>คำของลูกค้า “{_e(need['phrase'])}”</p>")
+        body.append(f"<p><span class='{badge}'>{LABEL[result['status']]}</span></p>")
         if result["value"] is not None:
             body.append(f"<p><strong>{_e(result['value'])}</strong></p>")
         elif result["status"] == "conflict":
@@ -66,11 +91,15 @@ def render(trace, tickets, *, staff=False):
             body.append("<p>ประเด็นนี้ไม่มีในข้อเสนอเริ่มต้น ทีมต้องตรวจให้ครบก่อนใช้ข้อสรุปนี้</p>")
         else:
             body.append("<p>ยังยืนยันข้อนี้ไม่ได้จากหลักฐานที่มีตอนถาม</p>")
+        if result["sources"]:
+            body.append('<div class="chip-links">')
         for ref in result["sources"]:
             key = ref["document"]
-            body.append(f"<a href='#{anchors[key]}'>{_e(docs[key]['source'])} · {_e(ref['quote'])}</a> ")
+            body.append(f"<a href='#{anchors[key]}'>{_e(docs[key]['source'])} · {_e(ref['quote'])}</a>")
             backs[key].append(i)
             spans[key].append((ref["start"], ref["end"]))
+        if result["sources"]:
+            body.append('</div>')
         if i in tickets:
             ticket = tickets[i]
             body.append(f"<p>เลขงานตรวจในเครื่อง {_e(ticket['ticket'])}</p>")
@@ -81,28 +110,36 @@ def render(trace, tickets, *, staff=False):
         if staff:
             after = need["retrospective"]
             value = f" · {_e(after['value'])}" if after["value"] is not None else ""
-            body.append(f"<h3>สิ่งที่พิสูจน์ได้ย้อนหลัง</h3><p>{LABEL[after['status']]}{value}</p>")
+            body.append(f'<div class="retro-box"><h3>สิ่งที่พิสูจน์ได้ย้อนหลัง</h3><p>{LABEL[after["status"]]}{value}</p>')
             for ref in after["sources"]:
                 spans[ref["document"]].append((ref["start"], ref["end"]))
                 if result["status"] == "omitted":
                     key = ref["document"]
-                    body.append(f"<a href='#{anchors[key]}'>{_e(key)} · {_e(ref['quote'])}</a> ")
+                    body.append(f"<a href='#{anchors[key]}'>{_e(key)} · {_e(ref['quote'])}</a>")
                     backs[key].append(i)
             for key, reason in result["document_checks"].items():
                 body.append(f"<p><a href='#{anchors[key]}'>{_e(key)}</a> · ตอนตอบ {WHY[reason]} · เมื่อทวน {WHY[after['document_checks'][key]]}</p>")
                 if i not in backs[key]:
                     backs[key].append(i)
+            body.append('</div>')
         body.append("</section>")
     if visible:
-        body.append("<h2>เอกสารต้นทาง</h2>")
+        body.append('</div><section class="panel"><div class="scroll-head"><h2 id="sources">เอกสารต้นทาง</h2>'
+                    f'<span class="scroll-hint">{len(visible)} เอกสาร</span></div>'
+                    '<div class="scroll-box" tabindex="0" role="region" aria-labelledby="sources">')
     for key in visible:
         doc = docs[key]
-        body.append(f"<article id='{anchors[key]}' tabindex='-1'><h3>{_e(doc['source'])}</h3>"
+        body.append(f"<article class='source-card' id='{anchors[key]}' tabindex='-1'><h3>{_e(doc['source'])}</h3>"
                     f"<p>{_e(key)} · มีผล {_e(doc['effective_from'])} · ได้รับ {_e(doc['received_at'])}</p>")
         if doc.get("effective_until"):
             body.append(f"<p>สิ้นสุดช่วงที่มีผล {_e(doc['effective_until'])}</p>")
         body.append(f"<blockquote>{_highlight(doc['text'], spans[key])}</blockquote>")
-        for n in backs[key]:
-            body.append(f"<a href='#need-{n}'>กลับข้อ {_e(trace['needs'][n-1]['label'])}</a> ")
+        if backs[key]:
+            body.append('<div class="chip-links">')
+            for n in dict.fromkeys(backs[key]):
+                body.append(f"<a href='#need-{n}'>กลับข้อ {_e(trace['needs'][n-1]['label'])}</a>")
+            body.append('</div>')
         body.append("</article>")
-    return _page("บันทึกตรวจของทีม" if staff else "คำตอบตามหลักฐานในเวลาที่ถาม", body)
+    if visible:
+        body.append('</div></section></div>')
+    return _page(title, body)

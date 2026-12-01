@@ -14,7 +14,7 @@ from urllib.parse import unquote, urlsplit
 from zipfile import BadZipFile, ZipFile, ZipInfo, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parent
-VERSION = "1.2.0"
+VERSION = "1.2.1"
 RELEASE_URL = "https://github.com/kittisak-hanonn/hanonn-commerce-agent/releases/tag/v" + VERSION
 STAMP = "EDIT_BASE.json"
 PAGES = (
@@ -24,11 +24,11 @@ PAGES = (
     "examples/customer/M1-v2.html", "pilot/demo/index.html", "pilot/demo/registration.html",
     "pilot/demo/review.html", "pilot/demo/deposit.html", "pilot/demo/warranty.html",
 )
-STYLES = ("dashboard/style.css", "pilot/style.css", "pilot/tree.css", "decision-demo/guide.css")
+STYLES = ("dashboard/style.css", "pilot/style.css", "pilot/tree.css", "decision-demo/guide.css", "trace_ui/trace.css")
 SUPPORT = (
     "README.md", "EDIT_HTML_TH.md", "REUSE_TH.md", "LICENSE-MIT.txt",
     "decision_review/README.md", "decision_review/example.json", "decision-demo/output/trace.json",
-    "dashboard/filter.js", "pilot/tree-navigation.js", "data/m1-results.json",
+    "dashboard/filter.js", "pilot/tree-navigation.js", "trace_ui/navigation.js", "data/m1-results.json",
     "data/parcel-events.json", "examples/customer/M1-v2.pdf", "examples/customer/Q7-v2.pdf",
 )
 BASE = set(PAGES + STYLES + SUPPORT)
@@ -231,6 +231,30 @@ def sync_dashboard(base, files):
         files[style] = chosen.encode()
 
 
+def sync_trace_theme(base, files):
+    """Keep the shared trace theme editable while preserving portable CLI reports."""
+    style = "trace_ui/trace.css"
+    original = base[style].decode()
+    themes = {files[style].decode()}
+    embedded = {}
+    for name in ("m1-trace.html", "parcel-trace.html"):
+        html = files[name].decode()
+        blocks = list(re.finditer(r"<style data-trace-theme>(.*?)</style>", html, re.S))
+        if len(blocks) != 1:
+            raise ValueError(f"{name}: expected one embedded trace theme")
+        match = blocks[0]
+        embedded[name] = (html, match)
+        themes.add(match.group(1))
+    themes.discard(original)
+    if len(themes) > 1:
+        raise ValueError("Conflicting edits to the shared trace theme")
+    if themes:
+        chosen = themes.pop()
+        files[style] = chosen.encode()
+        for name, (html, match) in embedded.items():
+            files[name] = (html[:match.start(1)] + chosen + html[match.end(1):]).encode()
+
+
 def check_link(source, target, files, pages):
     url = urlsplit(target)
     if url.scheme in {"https", "http", "mailto", "tel"}:
@@ -255,6 +279,7 @@ def validate(base, submitted):
         if files[name] != base[name]:
             raise ValueError(f"Reference data or support file was edited: {name}")
     sync_dashboard(base, files)
+    sync_trace_theme(base, files)
     old_pages = {name: Page(base[name].decode()) for name in PAGES}
     pages = {name: Page(files[name].decode()) for name in PAGES}
     warnings = []

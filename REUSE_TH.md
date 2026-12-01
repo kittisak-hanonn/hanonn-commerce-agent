@@ -58,12 +58,18 @@
 | `decision_review/__main__.py` | MIT สำหรับโค้ด Commerce ที่นำไปปรับและเรียกใช้ได้ |
 | `decision_review/engine.py` | MIT สำหรับโค้ด Commerce ที่นำไปปรับและเรียกใช้ได้ |
 | `decision_review/pages.py` | MIT สำหรับโค้ด Commerce ที่นำไปปรับและเรียกใช้ได้ |
+| `decision_review/report.css` | MIT สำหรับสไตล์ของเอกสารส่งออกของ Commerce |
+| `tests/test_portable_reports.py` | MIT สำหรับการทดสอบเอกสารส่งออกแบบไฟล์เดี่ยว |
+| `trace_ui/trace.css` | ใช้อ่าน ตรวจ และแสดงหน้าสาธิต Decision Trace ตามรูปแบบที่จัดไว้ |
+| `trace_ui/navigation.js` | MIT สำหรับโค้ดส่วนติดต่อเพื่อนำทางระหว่างคำกล่าว คำตัดสิน และเอกสารในรายงาน Commerce |
 | `decision_review/store.py` | MIT สำหรับโค้ด Commerce ที่นำไปปรับและเรียกใช้ได้ |
 | `tests/test_decision_review.py` | MIT สำหรับโค้ด Commerce ที่นำไปปรับและเรียกใช้ได้ |
 | `release.py` | MIT สำหรับโค้ด Commerce ที่นำไปปรับและเรียกใช้ได้ |
 | `html_edit.py` | MIT สำหรับโค้ด Commerce ที่นำไปปรับและเรียกใช้ได้ |
 | `tests/test_html_edit.py` | MIT สำหรับโค้ด Commerce ที่นำไปปรับและเรียกใช้ได้ |
 | `tests/browser_static.cjs` | MIT สำหรับสคริปต์ทวนหน้าเว็บ Commerce |
+| `tests/browser_dashboard.cjs` | MIT สำหรับสคริปต์ทดสอบตัวกรอง การนำทาง และคีย์บอร์ดของ Dashboard |
+| `tests/browser_traces.cjs` | MIT สำหรับสคริปต์ทดสอบการเปิดหลักฐานและประวัติการนำทางในรายงาน Commerce |
 | `pyproject.toml` | MIT สำหรับโค้ด Commerce ที่นำไปปรับและเรียกใช้ได้ |
 | `.gitattributes` | MIT สำหรับโค้ด Commerce ที่นำไปปรับและเรียกใช้ได้ |
 | `decision-demo/guide.css` | MIT สำหรับโค้ด Commerce ที่นำไปปรับและเรียกใช้ได้ |

@@ -1,6 +1,6 @@
 # HaNonn Commerce Agent — Dashboard และ Decision Trace สำหรับทีมบริการ
 
-**รุ่น v1.2.0** เมื่อลูกค้าถามทั้งราคาและผลอนุมัติ ทีมต้องหาหลักฐานคนละฉบับมารองรับคำตอบแต่ละข้อ รุ่นนี้เพิ่มตัวตรวจ Decision Need ที่รันบนเครื่องตนเองได้ พร้อมหน้าสำหรับลูกค้าและทีมตรวจ [ดูตัวอย่างถุงผ้าปักชื่อ](decision-demo/index.html) · [เปิดเว็บสาธิต](https://kittisak-hanonn.github.io/hanonn-commerce-agent/) · [ดาวน์โหลดโครงการและชุดแก้ HTML](https://github.com/kittisak-hanonn/hanonn-commerce-agent/releases/tag/v1.2.0)
+**รุ่น v1.2.1** เมื่อลูกค้าถามทั้งราคาและผลอนุมัติ ทีมต้องหาหลักฐานคนละฉบับมารองรับคำตอบแต่ละข้อ รุ่นนี้ปรับหน้าตา Dashboard และ Decision Trace ให้เลือกเคสและย้อนกลับไปยังคำกล่าวหรือเอกสารได้ ไฟล์สำหรับลูกค้าเปิดเดี่ยวได้แบบออฟไลน์ [ดูตัวอย่างถุงผ้าปักชื่อ](decision-demo/index.html) · [เปิดเว็บสาธิต](https://kittisak-hanonn.github.io/hanonn-commerce-agent/) · [ดาวน์โหลดโครงการและชุดแก้ HTML](https://github.com/kittisak-hanonn/hanonn-commerce-agent/releases/tag/v1.2.1)
 
 | ต้องการทำอะไร | เริ่มที่ไหน |
 |---|---|
@@ -43,7 +43,7 @@ HaNonn ใช้ Intent-to-Income™ เพื่อระบุ Decision Need �
 
 ตรวจตัวเลขการทดลอง W2 รอบ 12 คำตอบและการซ้อม AI 32 การตรวจจาก [ตารางผลที่นับซ้ำได้](RESULTS_TH.md) เปิดหลักฐานประกันที่ [P02 ขัดกัน](dashboard/index.html#case-6-decisions), [P08 เอกสารผิดรุ่น](dashboard/index.html#case-5-decisions) และ [P06 หลักฐานตรงรุ่น](dashboard/index.html#case-4-decisions) ขอบเขตไฟล์และสิทธิ์อยู่ใน [เงื่อนไขใช้ซ้ำรายไฟล์](REUSE_TH.md)
 
-ดาวน์โหลด `hanonn-commerce-agent-v1.2.0.zip` จาก Release แตก ZIP แล้วเปิด `index.html` ที่รากของชุดด้วยเบราว์เซอร์ หน้าเริ่มต้นพาไปยัง Decision Tree เอกสารลูกค้า Dashboard และ W2 ผ่านลิงก์ในโฟลเดอร์เดียวกัน [ดาวน์โหลดชุด v1.2.0](https://github.com/kittisak-hanonn/hanonn-commerce-agent/releases/tag/v1.2.0)
+ดาวน์โหลด `hanonn-commerce-agent-v1.2.1.zip` จาก Release แตก ZIP แล้วเปิด `index.html` ที่รากของชุดด้วยเบราว์เซอร์ หน้าเริ่มต้นพาไปยัง Decision Tree เอกสารลูกค้า Dashboard และ W2 ผ่านลิงก์ในโฟลเดอร์เดียวกัน [ดาวน์โหลดชุด v1.2.1](https://github.com/kittisak-hanonn/hanonn-commerce-agent/releases/tag/v1.2.1)
 
 สำหรับการรันผลทดสอบซ้ำ ให้ใช้ Python 3.11 ขึ้นไปจากรากโฟลเดอร์ที่แตก ZIP ใช้ชื่อผลใหม่ถ้าเคยรันแล้ว ชุดนี้ใช้ standard library และไฟล์ในโฟลเดอร์เดียวกัน
 
@@ -64,7 +64,7 @@ python -m unittest discover -s tests -v
 python -m http.server 8768 --bind 127.0.0.1
 ```
 
-เปิด `http://127.0.0.1:8768/index.html` ตรวจชื่อ **HaNonn Commerce Agent** และข้อความ **ร้านจำลอง · รุ่น 1.2.0** ก่อนเลือก **เปิด Dashboard** ที่ `dashboard/index.html` ตรวจชื่อแท็บ **HaNonn · ตรวจ Agent ก่อนเปิดใช้** ตัวตรวจรุ่น `1.1` รุ่นข้อมูล `issue3-synthetic-pairs-1` และ 13 คู่สำหรับชุดนี้ เปิด “รหัสยืนยันชุดข้อมูล” แล้วเทียบกับ `input_sha256` ใน `gate-report.json` หากรันกับข้อมูลใหม่ให้เปิด `dashboard/replay.html` และตรวจรหัสของผลรอบนั้น หยุดเซิร์ฟเวอร์ด้วย Ctrl+C เมื่อจบการตรวจ
+เปิด `http://127.0.0.1:8768/index.html` ตรวจชื่อ **HaNonn Commerce Agent** และข้อความ **ร้านจำลอง v1.2.1** ก่อนเลือก **เปิด Dashboard** ที่ `dashboard/index.html` ตรวจชื่อแท็บ **HaNonn · ตรวจ Agent ก่อนเปิดใช้** ตัวตรวจรุ่น `1.1` รุ่นข้อมูล `issue3-synthetic-pairs-1` และ 13 คู่สำหรับชุดนี้ เปิด “รหัสยืนยันชุดข้อมูล” แล้วเทียบกับ `input_sha256` ใน `gate-report.json` หากรันกับข้อมูลใหม่ให้เปิด `dashboard/replay.html` และตรวจรหัสของผลรอบนั้น หยุดเซิร์ฟเวอร์ด้วย Ctrl+C เมื่อจบการตรวจ
 
 คำสั่งแรกคำนวณจำนวนและผลเทียบใหม่จากคะแนนที่เก็บไว้ และตรวจช่วงข้อความตรงกับคำตอบและเอกสารเดิม คำสั่งที่สองและสามรันกฎจากคู่คำตอบที่แต่งขึ้นสำหรับสาธิตทางเข้าและการใช้ข้ามงาน การสร้างคำตอบใหม่ของ M1 ต้องใช้ Agent รุ่นและการตั้งค่าตามงานทดลอง ส่วนการสร้าง Blueprint ใหม่ต้องใช้ Composer รุ่นต้นแบบที่ล็อกไว้ การตรวจไฟล์ที่เก็บไว้ทำได้จากชุดนี้
 
@@ -78,7 +78,7 @@ python -B release.py build ../commerce-local.zip
 python -B release.py verify ../commerce-local.zip
 ```
 
-ดาวน์โหลด ZIP และค่า SHA-256 จาก [Release v1.2.0](https://github.com/kittisak-hanonn/hanonn-commerce-agent/releases/tag/v1.2.0) ก่อนแตกไฟล์ ให้ใช้ `Get-FileHash -Algorithm SHA256 -LiteralPath .\hanonn-commerce-agent-v1.2.0.zip` แล้วเทียบกับค่าของรุ่นนั้น เมื่อสร้าง ZIP ใหม่บนระบบอื่น ให้เทียบรายชื่อและ SHA-256 รายไฟล์กับ `FILE_MANIFEST.json` ของชุดอ้างอิง ไลบรารีบีบอัดและ metadata อาจทำให้ SHA-256 ของ ZIP ต่างกันแม้เนื้อหาหลังแตกไฟล์ตรงกัน ผู้ที่ต้องตรวจหลักฐานการส่งมอบครั้งแรกเปิด [Release v1.0.0](https://github.com/kittisak-hanonn/hanonn-commerce-agent/releases/tag/v1.0.0)
+ดาวน์โหลด ZIP และค่า SHA-256 จาก [Release v1.2.1](https://github.com/kittisak-hanonn/hanonn-commerce-agent/releases/tag/v1.2.1) ก่อนแตกไฟล์ ให้ใช้ `Get-FileHash -Algorithm SHA256 -LiteralPath .\hanonn-commerce-agent-v1.2.1.zip` แล้วเทียบกับค่าของรุ่นนั้น เมื่อสร้าง ZIP ใหม่บนระบบอื่น ให้เทียบรายชื่อและ SHA-256 รายไฟล์กับ `FILE_MANIFEST.json` ของชุดอ้างอิง ไลบรารีบีบอัดและ metadata อาจทำให้ SHA-256 ของ ZIP ต่างกันแม้เนื้อหาหลังแตกไฟล์ตรงกัน ผู้ที่ต้องตรวจหลักฐานการส่งมอบครั้งแรกเปิด [Release v1.0.0](https://github.com/kittisak-hanonn/hanonn-commerce-agent/releases/tag/v1.0.0)
 
 ## อ่านผล M1
 

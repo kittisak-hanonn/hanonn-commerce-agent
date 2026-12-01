@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "hanonn-commerce-decision-review"
-version = "1.2.0"
+version = "1.2.1"
 description = "Check proposed customer decisions against dated, scoped evidence and export an offline trace."
 readme = "decision_review/README.md"
 requires-python = ">=3.11"
@@ -24,4 +24,4 @@ packages = ["decision_review"]
 include-package-data = false
 
 [tool.setuptools.package-data]
-decision_review = ["example.json"]
+decision_review = ["example.json", "report.css"]

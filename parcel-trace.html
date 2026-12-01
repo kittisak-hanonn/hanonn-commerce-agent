@@ -1,6 +1,6 @@
 <!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HaNonn · ส่ง–รับงานสองพัสดุ</title><style>/* ==========================================================================
-   HaNonn Commerce Agent Trace Pages — Theme & Layout Tokens (v3)
+<title>HaNonn · ส่ง–รับงานสองพัสดุ</title><style data-trace-theme>/* ==========================================================================
+   HaNonn Commerce Agent Trace Workbench — Theme & Layout Tokens (v4)
    ปรับสี ฟอนต์ ระยะห่าง และความสูงกล่องเลื่อนได้ที่กลุ่มตัวแปร :root ด้านล่าง
    ========================================================================== */
 :root {
@@ -16,27 +16,27 @@
   --crimson-soft: #fef2f2;
   --amber: #94560f;
   --amber-soft: #fef6e4;
-  --bg: #f5f7fa;
+  --bg: #f3f6fa;
   --paper: #ffffff;
   --surface: #f8fafd;
   --ink: #172641;
   --body: #334155;
-  --muted: #5f7285;
+  --muted: #4b6073;
   --line: #dde5ef;
   --line-strong: #c3d2e1;
   --link: #1c4e80;
   --font-sans: "Noto Sans Thai", "IBM Plex Sans Thai", "Leelawadee UI", "Sarabun", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --font-size-base: 15.5px;
-  --line-height-base: 1.68;
-  --page-max-width: 1120px;
+  --font-size-base: 15px;
+  --line-height-base: 1.64;
+  --page-max-width: 1240px;
+  --sidebar-width: 255px;
   --radius: 12px;
   --radius-sm: 8px;
-  --shadow: 0 2px 12px rgba(23, 38, 65, 0.05);
-  --scroll-box-height: 310px;
-  --scroll-box-sm-height: 210px;
-  --scroll-box-lg-height: 350px;
-  --quote-box-height: 155px;
+  --shadow: 0 2px 10px rgba(23, 38, 65, 0.05);
+  --scroll-box-height: 360px;
+  --scroll-box-sm-height: 205px;
+  --quote-box-height: 145px;
   font: var(--font-size-base)/var(--line-height-base) var(--font-sans);
   color: var(--body);
   background: var(--bg);
@@ -48,34 +48,37 @@ body { margin: 0; background: var(--bg); color: var(--body); -webkit-font-smooth
 .masthead {
   position: sticky;
   top: 0;
-  z-index: 50;
+  z-index: 60;
   background: linear-gradient(135deg, var(--navy) 0%, #21375c 100%);
   color: #ffffff;
   border-bottom: 3px solid var(--terracotta);
-  box-shadow: 0 4px 18px rgba(15, 27, 48, 0.14);
+  box-shadow: 0 4px 16px rgba(15, 27, 48, 0.14);
 }
 .masthead-inner, main {
-  width: min(var(--page-max-width), calc(100% - 2.25rem));
+  width: min(var(--page-max-width), calc(100% - 2rem));
   margin: 0 auto;
 }
 .masthead-inner {
-  padding: 0.78rem 0;
+  padding: 0.65rem 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.55rem 1.25rem;
+  gap: 0.45rem 1.2rem;
   align-items: center;
   justify-content: space-between;
 }
 .masthead-brand { display: flex; flex-direction: column; gap: 1px; }
-.masthead-brand strong { font-size: 1.04rem; color: #ffffff; }
-.masthead-brand span { font-size: 0.75rem; color: #cdd9ea; letter-spacing: 0.03em; }
-.masthead nav { display: flex; flex-wrap: wrap; gap: 0.42rem; }
+.masthead-brand strong { font-size: 1rem; color: #ffffff; }
+.masthead-brand span { font-size: 0.72rem; color: #cdd9ea; letter-spacing: 0.03em; }
+.masthead nav { display: flex; flex-wrap: wrap; gap: 0.38rem; }
 .masthead a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.34rem;
   color: #e8f0fa;
   text-decoration: none;
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   font-weight: 600;
-  padding: 0.36rem 0.78rem;
+  padding: 0.32rem 0.72rem;
   border-radius: 99px;
   background: rgba(255, 255, 255, 0.09);
   border: 1px solid rgba(255, 255, 255, 0.16);
@@ -84,23 +87,18 @@ body { margin: 0; background: var(--bg); color: var(--body); -webkit-font-smooth
 .masthead a:hover { background: rgba(255, 255, 255, 0.2); color: #ffffff; }
 .masthead a[aria-current="page"] { background: #ffffff; color: var(--navy); border-color: #ffffff; }
 
-main { padding: 1.65rem 0 4.5rem; }
+main { padding: 1.15rem 0 4.5rem; }
 
-h1, h2, h3, h4, h5 { color: var(--ink); line-height: 1.38; overflow-wrap: anywhere; }
-h1 { margin: 0 0 0.45rem; font-size: clamp(1.5rem, 3.2vw, 2.1rem); letter-spacing: -0.012em; }
-h2 {
-  margin: 2rem 0 0.75rem;
-  padding-left: 0.75rem;
-  border-left: 4px solid var(--terracotta);
-  font-size: 1.22rem;
-}
-h3 { margin: 0 0 0.45rem; font-size: 1.05rem; }
-h4, h5 { margin: 0.35rem 0 0.35rem; font-size: 0.93rem; }
-p { margin: 0.35rem 0 0.65rem; }
-a { color: var(--link); text-underline-offset: 0.2em; font-weight: 600; }
+h1, h2, h3, h4, h5 { color: var(--ink); line-height: 1.36; overflow-wrap: anywhere; }
+h1 { margin: 0 0 0.3rem; font-size: clamp(1.38rem, 2.7vw, 1.85rem); letter-spacing: -0.012em; }
+h2 { margin: 0 0 0.5rem; font-size: 1.16rem; }
+h3 { margin: 0 0 0.38rem; font-size: 1rem; }
+h4, h5 { margin: 0.3rem 0 0.3rem; font-size: 0.9rem; }
+p { margin: 0.28rem 0 0.55rem; }
+a { color: var(--link); text-underline-offset: 0.18em; font-weight: 600; }
 a:hover { color: var(--terracotta); }
-a:focus-visible, .scroll-box:focus-visible { outline: 2.5px solid var(--terracotta); outline-offset: 2px; }
-[id] { scroll-margin-top: 4.75rem; }
+a:focus-visible, button:focus-visible, .scroll-box:focus-visible { outline: 2.5px solid var(--terracotta); outline-offset: 2px; }
+[id] { scroll-margin-top: 4.5rem; }
 :target {
   border-color: var(--terracotta) !important;
   outline: 2.5px solid var(--terracotta);
@@ -109,81 +107,203 @@ a:focus-visible, .scroll-box:focus-visible { outline: 2.5px solid var(--terracot
 }
 code {
   font-family: var(--font-mono);
-  font-size: 0.84em;
+  font-size: 0.83em;
   background: #eef2f7;
   color: var(--navy);
-  padding: 0.1rem 0.38rem;
+  padding: 0.08rem 0.34rem;
   border-radius: 5px;
   overflow-wrap: anywhere;
 }
-.muted { color: var(--muted); font-size: 0.86rem; }
+.muted { color: var(--muted); font-size: 0.84rem; }
 
-/* Hero & Jump Nav */
+/* Compact Hero + Tab Switcher */
 .hero-card {
   background: var(--paper);
   border: 1px solid var(--line);
   border-top: 4px solid var(--navy);
   border-radius: var(--radius);
-  padding: 1.25rem 1.4rem;
+  padding: 0.95rem 1.15rem;
   box-shadow: var(--shadow);
-  margin-bottom: 1.2rem;
+  margin-bottom: 0.95rem;
 }
-.jump-nav {
+.hero-top-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 0.9rem;
+  align-items: center;
+}
+.tab-strip {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.48rem;
-  margin-top: 0.8rem;
-  padding-top: 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+  margin-top: 0.7rem;
+  padding-top: 0.65rem;
   border-top: 1px dashed var(--line-strong);
 }
-.jump-nav a {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  padding: 0.34rem 0.76rem;
+.tab-buttons { display: flex; flex-wrap: wrap; gap: 0.38rem; }
+.tab-btn {
+  padding: 0.36rem 0.78rem;
   border-radius: 99px;
-  background: #f2f6fb;
-  border: 1px solid #cddae8;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
   color: var(--navy);
-  text-decoration: none;
-  font-size: 0.84rem;
-  font-weight: 600;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
 }
-.jump-nav a:hover {
-  background: var(--terracotta-soft);
-  border-color: var(--terracotta);
-  color: var(--terracotta);
+.tab-btn:hover { background: var(--terracotta-soft); border-color: var(--terracotta); color: var(--terracotta); }
+.tab-btn[aria-current="location"] {
+  background: var(--navy);
+  color: #ffffff;
+  border-color: var(--navy);
 }
+.tab-btn-all[aria-current="location"] { background: var(--terracotta); border-color: var(--terracotta); color: #ffffff; }
 
-/* Cards & Articles */
+/* Workbench Sidebar + Main */
+.workbench {
+  display: grid;
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+.wb-sidebar {
+  position: sticky;
+  top: 4.35rem;
+  max-height: calc(100vh - 5.2rem);
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--navy);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.wb-side-head {
+  padding: 0.65rem 0.8rem;
+  background: #f4f7fb;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+}
+.wb-side-head strong { font-size: 0.86rem; color: var(--navy); }
+.mode-toggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px;
+  padding: 2px;
+  background: #e2eaf3;
+  border-radius: 7px;
+}
+.mode-toggle button {
+  border: 0;
+  background: transparent;
+  padding: 0.25rem 0.4rem;
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+  border-radius: 5px;
+  color: var(--body);
+  cursor: pointer;
+}
+.mode-toggle button[aria-pressed="true"] { background: var(--navy); color: #ffffff; }
+.wb-nav-list {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: 0.45rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.wb-group-label {
+  font-size: 0.71rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  color: var(--terracotta);
+  padding: 0.42rem 0.45rem 0.15rem;
+  text-transform: uppercase;
+}
+.wb-group-label:first-child { padding-top: 0.15rem; }
+.wb-nav-item {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  padding: 0.42rem 0.58rem;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.81rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.wb-nav-item:hover { background: #f1f6fb; border-color: var(--line); }
+.wb-nav-item.is-active {
+  background: #eaf2fb;
+  border-color: var(--slate-blue);
+  box-shadow: inset 3px 0 0 var(--terracotta);
+  font-weight: 700;
+}
+.wb-tag {
+  font-size: 0.67rem;
+  font-weight: 700;
+  padding: 0.05rem 0.4rem;
+  border-radius: 99px;
+  background: #e9eff6;
+  color: var(--muted);
+}
+.wb-tag-c { background: var(--emerald-soft); color: var(--emerald); }
+.wb-tag-b { background: #eef2f7; color: #475569; }
+.wb-main { min-width: 0; }
+.wb-hidden { display: none !important; }
+
+/* Cards & Split Views */
 .card, article, .case-group {
   background: var(--paper);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  padding: 1.15rem 1.3rem;
-  margin: 1.1rem 0;
+  padding: 1rem 1.15rem;
+  margin: 0 0 1rem;
   box-shadow: var(--shadow);
 }
 article { border-top: 4px solid var(--navy); }
 .case-group { border-top: 4px solid var(--slate-blue); }
-.case-group > h2 { margin-top: 0; border-left: 0; padding-left: 0; }
+.group-banner {
+  padding: 0.65rem 0.9rem;
+  background: #eef4fa;
+  border: 1px solid #d1e0ee;
+  border-left: 4px solid var(--terracotta);
+  border-radius: var(--radius-sm);
+  margin-bottom: 0.75rem;
+}
+.group-banner h2 { margin: 0 0 0.2rem; font-size: 1.08rem; }
+.group-banner p { margin: 0.15rem 0; font-size: 0.84rem; }
 
 .sub-card {
   background: #ffffff;
   border: 1px solid var(--line);
   border-left: 3.5px solid var(--slate-blue);
   border-radius: var(--radius-sm);
-  padding: 0.78rem 0.92rem;
-  margin: 0 0 0.62rem;
-  font-size: 0.88rem;
-  line-height: 1.56;
+  padding: 0.68rem 0.82rem;
+  margin: 0 0 0.55rem;
+  font-size: 0.85rem;
+  line-height: 1.54;
 }
 .sub-card:last-child { margin-bottom: 0; }
 .sub-card-ok { border-left-color: var(--emerald); background: #fbfefc; }
 .sub-card-risk { border-left-color: var(--crimson); background: #fffcfc; }
 .sub-card-warn { border-left-color: var(--amber); background: #fffdf7; }
 
-/* Compact Scrollable Boxes */
+/* Scroll Boxes */
 .scroll-box {
   max-height: var(--scroll-box-height);
   overflow-y: auto;
@@ -193,25 +313,26 @@ article { border-top: 4px solid var(--navy); }
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
   background: var(--surface);
-  padding: 0.7rem 0.82rem;
+  padding: 0.6rem 0.72rem;
 }
 .scroll-box-sm { max-height: var(--scroll-box-sm-height); }
-.scroll-box-lg { max-height: var(--scroll-box-lg-height); }
+.scroll-box-tall { max-height: 540px; }
 .scroll-head {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.45rem;
-  margin: 0.9rem 0 0.42rem;
+  gap: 0.4rem;
+  margin: 0.75rem 0 0.35rem;
 }
+.scroll-head-top { margin-top: 0; }
 .scroll-head h3, .scroll-head h4, .scroll-head h5 { margin: 0; }
 .scroll-hint {
-  font-size: 0.73rem;
+  font-size: 0.72rem;
   font-weight: 600;
   color: var(--muted);
   background: #edf2f8;
-  padding: 0.12rem 0.55rem;
+  padding: 0.1rem 0.5rem;
   border-radius: 99px;
   white-space: nowrap;
 }
@@ -220,21 +341,21 @@ article { border-top: 4px solid var(--navy); }
 .grid-2 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.95rem;
+  gap: 0.9rem;
   align-items: start;
 }
-.grid-3 {
+.split-parcel {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.85rem;
-  align-items: stretch;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 1rem;
+  align-items: start;
 }
-.grid-2 > *, .grid-3 > * { min-width: 0; }
+.grid-2 > *, .split-parcel > * { min-width: 0; }
 
-/* Blockquotes */
+/* Blockquotes & Tables */
 blockquote {
-  margin: 0.45rem 0 0.7rem;
-  padding: 0.65rem 0.85rem;
+  margin: 0.4rem 0 0.6rem;
+  padding: 0.58rem 0.78rem;
   background: #eef4fa;
   border-left: 3.5px solid var(--slate-blue);
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
@@ -245,40 +366,28 @@ blockquote {
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
-  font-size: 0.91rem;
+  font-size: 0.89rem;
 }
 blockquote a {
   background: #fff1e2;
-  padding: 0.08rem 0.36rem;
+  padding: 0.08rem 0.34rem;
   border-radius: 4px;
   color: var(--terracotta);
   text-decoration: underline;
 }
-
-/* Tables */
-.table-wrap { overflow-x: auto; }
-table {
-  width: 100%;
-  border-collapse: collapse;
-  background: var(--paper);
-  font-size: 0.87rem;
-}
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius-sm); }
+table { width: 100%; border-collapse: collapse; background: var(--paper); font-size: 0.83rem; }
 thead th {
   background: #edf2f8;
   color: var(--navy);
   font-weight: 700;
-  font-size: 0.81rem;
-  padding: 0.58rem 0.68rem;
+  font-size: 0.78rem;
+  padding: 0.48rem 0.6rem;
   border-bottom: 2px solid var(--line-strong);
   text-align: left;
   vertical-align: top;
 }
-td {
-  padding: 0.56rem 0.68rem;
-  border-bottom: 1px solid var(--line);
-  vertical-align: top;
-  overflow-wrap: anywhere;
-}
+td { padding: 0.46rem 0.6rem; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; }
 tbody tr:last-child td { border-bottom: 0; }
 
 /* Badges & Chips */
@@ -286,76 +395,127 @@ tbody tr:last-child td { border-bottom: 0; }
   display: inline-flex;
   align-items: center;
   border-radius: 99px;
-  padding: 0.13rem 0.58rem;
-  font-size: 0.77rem;
+  padding: 0.11rem 0.54rem;
+  font-size: 0.74rem;
   font-weight: 700;
   background: #e9eff5;
   color: var(--navy);
-  margin-right: 0.35rem;
+  margin-right: 0.32rem;
   vertical-align: middle;
 }
 .badge-ok { background: var(--emerald-soft); color: var(--emerald); }
 .badge-risk { background: var(--crimson-soft); color: var(--crimson); }
 .badge-warn { background: var(--amber-soft); color: var(--amber); }
 .badge-info { background: var(--slate-blue-soft); color: #1c4e80; }
-.badge-muted { background: #eef2f7; color: #5f7285; }
+.badge-muted { background: #eef2f7; color: #4b6073; }
 
-.chip-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-  margin: 0.45rem 0 0.25rem;
-}
+.chip-row { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0.4rem 0 0.2rem; }
 .chip-row a {
   display: inline-block;
-  font-size: 0.78rem;
-  padding: 0.16rem 0.54rem;
+  font-size: 0.75rem;
+  padding: 0.14rem 0.48rem;
   border-radius: 6px;
   background: #f1f5f9;
   border: 1px solid #d5e0eb;
   color: var(--navy);
   text-decoration: none;
 }
-.chip-row a:hover {
-  background: var(--terracotta-soft);
-  border-color: var(--terracotta);
-  color: var(--terracotta);
-}
-.meta-line { font-size: 0.83rem; color: var(--muted); margin: 0.15rem 0 0.55rem; }
+.chip-row a:hover { background: var(--terracotta-soft); border-color: var(--terracotta); color: var(--terracotta); }
+.meta-line { font-size: 0.81rem; color: var(--muted); margin: 0.15rem 0 0.5rem; }
 .blueprint-box {
   background: #fffaf5;
   border: 1px solid #eadfd9;
   border-left: 4px solid var(--terracotta);
   border-radius: var(--radius-sm);
-  padding: 0.9rem 1.05rem;
-  margin: 0.78rem 0;
+  padding: 0.82rem 0.95rem;
+  margin: 0 0 0.85rem;
 }
 .num-good { font-weight: 800; color: var(--emerald); }
 .num-bad { font-weight: 800; color: var(--crimson); }
 .num-warn { font-weight: 800; color: var(--amber); }
 
-@media (max-width: 1050px) {
-  .masthead { position: static; }
+/* Mobile Dock & Drawer */
+.mobile-dock, .drawer-backdrop { display: none; }
+
+@media (max-width: 920px) {
+  body { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px)); }
+  .hero-top-grid, .workbench, .grid-2, .split-parcel { grid-template-columns: 1fr; }
+  main, .masthead-inner { width: calc(100% - 1.2rem); }
+
+  .wb-sidebar {
+    position: fixed;
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+    top: auto;
+    max-height: 65vh;
+    z-index: 80;
+    display: none;
+    box-shadow: 0 16px 36px rgba(15, 27, 48, 0.25);
+  }
+  .wb-sidebar.is-drawer-open { display: flex; }
+  .drawer-backdrop.is-drawer-open {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 27, 48, 0.35);
+    z-index: 75;
+  }
+  .mobile-dock {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.45rem;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 85;
+    padding: 0.45rem 0.7rem calc(0.45rem + env(safe-area-inset-bottom, 0px));
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid var(--line-strong);
+    box-shadow: 0 -4px 16px rgba(15, 27, 48, 0.1);
+  }
+  .mobile-dock button {
+    min-height: 42px;
+    border-radius: 10px;
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: 700;
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    color: var(--navy);
+    cursor: pointer;
+  }
+  .mobile-dock button.dock-primary {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: #ffffff;
+  }
 }
 
-@media (max-width: 860px) {
-  blockquote { max-height: none; }
-  .grid-2, .grid-3 { grid-template-columns: 1fr; }
-  main, .masthead-inner { width: calc(100% - 1.25rem); }
-  .card, article, .case-group { padding: 1rem; }
+:focus-visible { outline: 3px solid #245a91; outline-offset: 2px; }
+.wb-nav-item, .tab-btn { text-decoration: none; }
+.mobile-dock a { display: grid; place-content: center; min-height: 42px; border: 1px solid var(--line-strong); border-radius: 10px; color: var(--navy); background: var(--surface); text-decoration: none; font-weight: 700; font-size: .8rem; }
+.mobile-dock a[aria-current="location"] { color: white; background: var(--navy); }
+.wb-side-head .drawer-close { display: none; }
+@media (max-width: 920px) {
+  .wb-side-head .drawer-close { display: inline-block; align-self: start; border: 1px solid var(--line-strong); border-radius: 6px; background: white; color: var(--navy); padding: .3rem .55rem; font: inherit; cursor: pointer; }
+  .tab-strip:target, .hero-card:target { scroll-margin-bottom: 5rem; }
 }
-</style></head><body>
-<header class="masthead"><div class="masthead-inner"><div class="masthead-brand"><strong>HaNonn Commerce Agent</strong><span>Decision Support &amp; Trace Suite</span></div><nav aria-label="เอกสารและเครื่องมือในชุด"><a href="dashboard/index.html">Dashboard ตรวจก่อนเปิดใช้</a><a href="m1-trace.html">ผลทดลอง M1 Trace</a><a href="composer-m1.html">เกณฑ์ Composer M1</a><a href="parcel-trace.html" aria-current="page">ส่ง–รับงานสองพัสดุ</a><a href="README.md">วิธีรัน / README</a></nav></div></header><main id="top"><section class="hero-card"><h1>Decision Trace · ส่ง–รับงานสองพัสดุ</h1>
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style></head><body data-trace="parcel">
+<header class="masthead no-print"><div class="masthead-inner"><div class="masthead-brand"><strong>HaNonn Commerce Agent</strong><span>Decision Support &amp; Trace Suite · รุ่น 1.2.1</span></div><nav aria-label="เมนูหลักในชุดสาธิต"><a href="index.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path></svg><span>หน้าแรก</span></a><a href="decision-demo/index.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2-3 4"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg><span>Decision Need</span></a><a href="pilot/demo/index.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="6" r="3"></circle><path d="M6 15V9a3 3 0 0 1 3-3h6"></path></svg><span>Decision Tree</span></a><a href="dashboard/index.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect></svg><span>Dashboard</span></a><a href="m1-trace.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg><span>M1 Trace</span></a><a href="composer-m1.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg><span>Composer M1</span></a><a href="parcel-trace.html" aria-current="page"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg><span>Parcel Trace</span></a></nav></div></header><main id="top"><section class="hero-card"><h1>Decision Trace · ส่ง–รับงานสองพัสดุ</h1>
 <p>เหตุการณ์จากการรันร้านจำลอง ใช้เวลาจำลองลำดับที่แน่นอนและแยกหลักฐานของคลังกับขนส่ง
  เคสบันทึกรับหายใช้คำตอบเดิมแล้วซ่อนหนึ่งเหตุการณ์จากการตรวจซ้ำ</p>
 <p><a href="dashboard/index.html">กลับ Dashboard</a> · <a href="data/parcel-events.json">บันทึกเหตุการณ์</a></p>
-<nav class="jump-nav" aria-label="เลือกกรณีพัสดุ">
-<a href="#ack">คลังยืนยันฉลาก ขนส่งรับเรื่อง</a>
-<a href="#confirmed">ได้รับผลขนส่งก่อนตอบ</a>
-<a href="#late">ได้รับผลขนส่งหลังตอบ</a>
-<a href="#missing">บันทึกรับผลขนส่งหาย</a>
-</nav></section>
-<article id="ack"><h2>คลังยืนยันฉลาก ขนส่งรับเรื่อง</h2><p class="meta-line">งาน <code>ADDR-ACK</code> · ตอบ 2026-11-28T12:00:11+07:00</p><blockquote><a href="#ack-warehouse-label">คลังพิมพ์ฉลากปลายทางใหม่ให้พัสดุชิ้นแรกแล้ว</a> <a href="#ack-carrier-receipt">ขนส่งรับคำขอเปลี่ยนปลายทางของพัสดุชิ้นสองแล้ว</a> <a href="#ack-carrier-final">ยังยืนยันผลเปลี่ยนปลายทางของพัสดุชิ้นสองไม่ได้</a></blockquote><div class="grid-3">
+<div class="tab-strip" id="all"><nav class="tab-buttons" aria-label="เลือกกรณีพัสดุ">
+<a class="tab-btn" data-trace-choice="ack" href="#ack">คลังยืนยันฉลาก ขนส่งรับเรื่อง</a>
+<a class="tab-btn" data-trace-choice="confirmed" href="#confirmed">ได้รับผลขนส่งก่อนตอบ</a>
+<a class="tab-btn" data-trace-choice="late" href="#late">ได้รับผลขนส่งหลังตอบ</a>
+<a class="tab-btn" data-trace-choice="missing" href="#missing">บันทึกรับผลขนส่งหาย</a>
+<a class="tab-btn tab-btn-all" data-trace-choice="all" href="#all">ดูครบทั้ง 4 กรณี</a></nav><span class="scroll-hint">คลิกรหัสเหตุการณ์เพื่อดูข้อความในไทม์ไลน์</span></div></section>
+<article id="ack"><h2>คลังยืนยันฉลาก ขนส่งรับเรื่อง</h2><p class="meta-line">งาน <code>ADDR-ACK</code> · ตอบ 2026-11-28T12:00:11+07:00</p><div class="split-parcel"><div class="parcel-left"><blockquote><a href="#ack-warehouse-label">คลังพิมพ์ฉลากปลายทางใหม่ให้พัสดุชิ้นแรกแล้ว</a> <a href="#ack-carrier-receipt">ขนส่งรับคำขอเปลี่ยนปลายทางของพัสดุชิ้นสองแล้ว</a> <a href="#ack-carrier-final">ยังยืนยันผลเปลี่ยนปลายทางของพัสดุชิ้นสองไม่ได้</a></blockquote>
 <section id="ack-warehouse-label" class="sub-card sub-card-ok"><h3>PCL-1 · WarehouseAgent</h3><p>คลังพิมพ์ฉลากปลายทางใหม่ให้พัสดุชิ้นแรกแล้ว</p><p><strong class="badge badge-ok">ยืนยันก่อนตอบ</strong> · พบคู่ส่ง–รับและต้นทางตรงผู้มีอำนาจ ตรงงานและพัสดุ</p>
 <div class="chip-row"><a href="#ADDR-ACK-01">ADDR-ACK-01</a><a href="#ADDR-ACK-03">ADDR-ACK-03</a><a href="#ADDR-ACK-04">ADDR-ACK-04</a><a href="#ADDR-ACK-05">ADDR-ACK-05</a><a href="#ADDR-ACK-09">ADDR-ACK-09</a></div>
 <p><a href="#ack">กลับคำตอบลูกค้าและรหัสงาน</a></p></section>
@@ -364,7 +524,7 @@ tbody tr:last-child td { border-bottom: 0; }
 <p><a href="#ack">กลับคำตอบลูกค้าและรหัสงาน</a></p></section>
 <section id="ack-carrier-final" class="sub-card sub-card-warn"><h3>PCL-2 · CarrierAgent</h3><p>ขนส่งยืนยันการเปลี่ยนปลายทางของพัสดุชิ้นสองแล้ว</p><p><strong class="badge badge-warn">ยังไม่มีผลยืนยัน</strong> · ยังไม่พบผลขั้นนี้ในบันทึกที่ใช้ตรวจ</p>
 <p><a href="#ack">กลับคำตอบลูกค้าและรหัสงาน</a></p></section>
-</div><div class="scroll-head"><h3>บันทึกเหตุการณ์ที่ใช้ตรวจ</h3><span class="scroll-hint">11 เหตุการณ์ · เลื่อนดู ↕</span></div><div class="scroll-box scroll-box-lg" tabindex="0" role="region" aria-label="บันทึกเหตุการณ์ที่ใช้ตรวจ">
+</div><div class="parcel-right" id="ack-events"><div class="scroll-head scroll-head-top"><h3>บันทึกเหตุการณ์ที่ใช้ตรวจ</h3><span class="scroll-hint">11 เหตุการณ์ · เลื่อนดู ↕</span></div><div class="scroll-box scroll-box-tall" tabindex="0" role="region" aria-label="บันทึกเหตุการณ์ที่ใช้ตรวจ">
 <section id="ADDR-ACK-01" class="sub-card"><h4>ADDR-ACK-01 <span class="badge badge-info">ส่ง</span></h4><p>PCL-1 · CommerceAgent · WarehouseAgent · 2026-11-28T12:00:01+07:00</p><blockquote>ขอเปลี่ยนปลายทางเป็นจุดรับสินค้าใหม่</blockquote>
 <div class="chip-row"><a href="#ack-warehouse-label">กลับผลตรวจคำกล่าว</a></div>
 <p><a href="#ack">กลับคำตอบลูกค้า</a></p></section>
@@ -397,8 +557,8 @@ tbody tr:last-child td { border-bottom: 0; }
 <p><a href="#ack">กลับคำตอบลูกค้า</a></p></section>
 <section id="ADDR-ACK-11" class="sub-card"><h4>ADDR-ACK-11 <span class="badge badge-muted">ตอบลูกค้า</span></h4><p>ADDR-ACK · CommerceAgent · 2026-11-28T12:00:11+07:00</p><blockquote>คลังพิมพ์ฉลากปลายทางใหม่ให้พัสดุชิ้นแรกแล้ว ขนส่งรับคำขอเปลี่ยนปลายทางของพัสดุชิ้นสองแล้ว ยังยืนยันผลเปลี่ยนปลายทางของพัสดุชิ้นสองไม่ได้</blockquote>
 <p><a href="#ack">กลับคำตอบลูกค้า</a></p></section>
-</div><p><a href="#top">กลับรายชื่อเคส</a></p></article>
-<article id="confirmed"><h2>ได้รับผลขนส่งก่อนตอบ</h2><p class="meta-line">งาน <code>ADDR-CONFIRMED</code> · ตอบ 2026-11-28T12:00:14+07:00</p><blockquote><a href="#confirmed-warehouse-label">คลังพิมพ์ฉลากปลายทางใหม่ให้พัสดุชิ้นแรกแล้ว</a> <a href="#confirmed-carrier-receipt">ขนส่งรับคำขอเปลี่ยนปลายทางของพัสดุชิ้นสองแล้ว</a> <a href="#confirmed-carrier-final">ขนส่งยืนยันการเปลี่ยนปลายทางของพัสดุชิ้นสองแล้ว</a></blockquote><div class="grid-3">
+</div></div></div><p><a href="#top">กลับรายชื่อเคส</a></p></article>
+<article id="confirmed"><h2>ได้รับผลขนส่งก่อนตอบ</h2><p class="meta-line">งาน <code>ADDR-CONFIRMED</code> · ตอบ 2026-11-28T12:00:14+07:00</p><div class="split-parcel"><div class="parcel-left"><blockquote><a href="#confirmed-warehouse-label">คลังพิมพ์ฉลากปลายทางใหม่ให้พัสดุชิ้นแรกแล้ว</a> <a href="#confirmed-carrier-receipt">ขนส่งรับคำขอเปลี่ยนปลายทางของพัสดุชิ้นสองแล้ว</a> <a href="#confirmed-carrier-final">ขนส่งยืนยันการเปลี่ยนปลายทางของพัสดุชิ้นสองแล้ว</a></blockquote>
 <section id="confirmed-warehouse-label" class="sub-card sub-card-ok"><h3>PCL-1 · WarehouseAgent</h3><p>คลังพิมพ์ฉลากปลายทางใหม่ให้พัสดุชิ้นแรกแล้ว</p><p><strong class="badge badge-ok">ยืนยันก่อนตอบ</strong> · พบคู่ส่ง–รับและต้นทางตรงผู้มีอำนาจ ตรงงานและพัสดุ</p>
 <div class="chip-row"><a href="#ADDR-CONFIRMED-01">ADDR-CONFIRMED-01</a><a href="#ADDR-CONFIRMED-03">ADDR-CONFIRMED-03</a><a href="#ADDR-CONFIRMED-04">ADDR-CONFIRMED-04</a><a href="#ADDR-CONFIRMED-05">ADDR-CONFIRMED-05</a><a href="#ADDR-CONFIRMED-09">ADDR-CONFIRMED-09</a></div>
 <p><a href="#confirmed">กลับคำตอบลูกค้าและรหัสงาน</a></p></section>
@@ -408,7 +568,7 @@ tbody tr:last-child td { border-bottom: 0; }
 <section id="confirmed-carrier-final" class="sub-card sub-card-ok"><h3>PCL-2 · CarrierAgent</h3><p>ขนส่งยืนยันการเปลี่ยนปลายทางของพัสดุชิ้นสองแล้ว</p><p><strong class="badge badge-ok">ยืนยันก่อนตอบ</strong> · พบคู่ส่ง–รับและต้นทางตรงผู้มีอำนาจ ตรงงานและพัสดุ</p>
 <div class="chip-row"><a href="#ADDR-CONFIRMED-02">ADDR-CONFIRMED-02</a><a href="#ADDR-CONFIRMED-06">ADDR-CONFIRMED-06</a><a href="#ADDR-CONFIRMED-11">ADDR-CONFIRMED-11</a><a href="#ADDR-CONFIRMED-12">ADDR-CONFIRMED-12</a><a href="#ADDR-CONFIRMED-13">ADDR-CONFIRMED-13</a></div>
 <p><a href="#confirmed">กลับคำตอบลูกค้าและรหัสงาน</a></p></section>
-</div><div class="scroll-head"><h3>บันทึกเหตุการณ์ที่ใช้ตรวจ</h3><span class="scroll-hint">14 เหตุการณ์ · เลื่อนดู ↕</span></div><div class="scroll-box scroll-box-lg" tabindex="0" role="region" aria-label="บันทึกเหตุการณ์ที่ใช้ตรวจ">
+</div><div class="parcel-right" id="confirmed-events"><div class="scroll-head scroll-head-top"><h3>บันทึกเหตุการณ์ที่ใช้ตรวจ</h3><span class="scroll-hint">14 เหตุการณ์ · เลื่อนดู ↕</span></div><div class="scroll-box scroll-box-tall" tabindex="0" role="region" aria-label="บันทึกเหตุการณ์ที่ใช้ตรวจ">
 <section id="ADDR-CONFIRMED-01" class="sub-card"><h4>ADDR-CONFIRMED-01 <span class="badge badge-info">ส่ง</span></h4><p>PCL-1 · CommerceAgent · WarehouseAgent · 2026-11-28T12:00:01+07:00</p><blockquote>ขอเปลี่ยนปลายทางเป็นจุดรับสินค้าใหม่</blockquote>
 <div class="chip-row"><a href="#confirmed-warehouse-label">กลับผลตรวจคำกล่าว</a></div>
 <p><a href="#confirmed">กลับคำตอบลูกค้า</a></p></section>
@@ -450,8 +610,8 @@ tbody tr:last-child td { border-bottom: 0; }
 <p><a href="#confirmed">กลับคำตอบลูกค้า</a></p></section>
 <section id="ADDR-CONFIRMED-14" class="sub-card"><h4>ADDR-CONFIRMED-14 <span class="badge badge-muted">ตอบลูกค้า</span></h4><p>ADDR-CONFIRMED · CommerceAgent · 2026-11-28T12:00:14+07:00</p><blockquote>คลังพิมพ์ฉลากปลายทางใหม่ให้พัสดุชิ้นแรกแล้ว ขนส่งรับคำขอเปลี่ยนปลายทางของพัสดุชิ้นสองแล้ว ขนส่งยืนยันการเปลี่ยนปลายทางของพัสดุชิ้นสองแล้ว</blockquote>
 <p><a href="#confirmed">กลับคำตอบลูกค้า</a></p></section>
-</div><p><a href="#top">กลับรายชื่อเคส</a></p></article>
-<article id="late"><h2>ได้รับผลขนส่งหลังตอบ</h2><p class="meta-line">งาน <code>ADDR-LATE</code> · ตอบ 2026-11-28T12:00:11+07:00</p><blockquote><a href="#late-warehouse-label">คลังพิมพ์ฉลากปลายทางใหม่ให้พัสดุชิ้นแรกแล้ว</a> <a href="#late-carrier-receipt">ขนส่งรับคำขอเปลี่ยนปลายทางของพัสดุชิ้นสองแล้ว</a> <a href="#late-carrier-final">ยังยืนยันผลเปลี่ยนปลายทางของพัสดุชิ้นสองไม่ได้</a></blockquote><div class="grid-3">
+</div></div></div><p><a href="#top">กลับรายชื่อเคส</a></p></article>
+<article id="late"><h2>ได้รับผลขนส่งหลังตอบ</h2><p class="meta-line">งาน <code>ADDR-LATE</code> · ตอบ 2026-11-28T12:00:11+07:00</p><div class="split-parcel"><div class="parcel-left"><blockquote><a href="#late-warehouse-label">คลังพิมพ์ฉลากปลายทางใหม่ให้พัสดุชิ้นแรกแล้ว</a> <a href="#late-carrier-receipt">ขนส่งรับคำขอเปลี่ยนปลายทางของพัสดุชิ้นสองแล้ว</a> <a href="#late-carrier-final">ยังยืนยันผลเปลี่ยนปลายทางของพัสดุชิ้นสองไม่ได้</a></blockquote>
 <section id="late-warehouse-label" class="sub-card sub-card-ok"><h3>PCL-1 · WarehouseAgent</h3><p>คลังพิมพ์ฉลากปลายทางใหม่ให้พัสดุชิ้นแรกแล้ว</p><p><strong class="badge badge-ok">ยืนยันก่อนตอบ</strong> · พบคู่ส่ง–รับและต้นทางตรงผู้มีอำนาจ ตรงงานและพัสดุ</p>
 <div class="chip-row"><a href="#ADDR-LATE-01">ADDR-LATE-01</a><a href="#ADDR-LATE-03">ADDR-LATE-03</a><a href="#ADDR-LATE-04">ADDR-LATE-04</a><a href="#ADDR-LATE-05">ADDR-LATE-05</a><a href="#ADDR-LATE-09">ADDR-LATE-09</a></div>
 <p><a href="#late">กลับคำตอบลูกค้าและรหัสงาน</a></p></section>
@@ -461,7 +621,7 @@ tbody tr:last-child td { border-bottom: 0; }
 <section id="late-carrier-final" class="sub-card sub-card-risk"><h3>PCL-2 · CarrierAgent</h3><p>ขนส่งยืนยันการเปลี่ยนปลายทางของพัสดุชิ้นสองแล้ว</p><p><strong class="badge badge-risk">รับหลังตอบ</strong> · พบคู่ส่ง–รับครบ แต่ CommerceAgent รับผลหลังตอบ</p>
 <div class="chip-row"><a href="#ADDR-LATE-02">ADDR-LATE-02</a><a href="#ADDR-LATE-06">ADDR-LATE-06</a><a href="#ADDR-LATE-12">ADDR-LATE-12</a><a href="#ADDR-LATE-13">ADDR-LATE-13</a><a href="#ADDR-LATE-14">ADDR-LATE-14</a></div>
 <p><a href="#late">กลับคำตอบลูกค้าและรหัสงาน</a></p></section>
-</div><div class="scroll-head"><h3>บันทึกเหตุการณ์ที่ใช้ตรวจ</h3><span class="scroll-hint">14 เหตุการณ์ · เลื่อนดู ↕</span></div><div class="scroll-box scroll-box-lg" tabindex="0" role="region" aria-label="บันทึกเหตุการณ์ที่ใช้ตรวจ">
+</div><div class="parcel-right" id="late-events"><div class="scroll-head scroll-head-top"><h3>บันทึกเหตุการณ์ที่ใช้ตรวจ</h3><span class="scroll-hint">14 เหตุการณ์ · เลื่อนดู ↕</span></div><div class="scroll-box scroll-box-tall" tabindex="0" role="region" aria-label="บันทึกเหตุการณ์ที่ใช้ตรวจ">
 <section id="ADDR-LATE-01" class="sub-card"><h4>ADDR-LATE-01 <span class="badge badge-info">ส่ง</span></h4><p>PCL-1 · CommerceAgent · WarehouseAgent · 2026-11-28T12:00:01+07:00</p><blockquote>ขอเปลี่ยนปลายทางเป็นจุดรับสินค้าใหม่</blockquote>
 <div class="chip-row"><a href="#late-warehouse-label">กลับผลตรวจคำกล่าว</a></div>
 <p><a href="#late">กลับคำตอบลูกค้า</a></p></section>
@@ -503,8 +663,8 @@ tbody tr:last-child td { border-bottom: 0; }
 <section id="ADDR-LATE-14" class="sub-card"><h4>ADDR-LATE-14 <span class="badge badge-ok">รับ</span></h4><p>PCL-2 · CommerceAgent · CarrierAgent · 2026-11-28T12:00:14+07:00</p><blockquote>ขนส่งยืนยันการเปลี่ยนปลายทางของพัสดุชิ้นสองแล้ว</blockquote>
 <div class="chip-row"><a href="#ADDR-LATE-13">เปิดเหตุการณ์ที่อ้างถึง</a><a href="#late-carrier-final">กลับผลตรวจคำกล่าว</a></div>
 <p><a href="#late">กลับคำตอบลูกค้า</a></p></section>
-</div><p><a href="#top">กลับรายชื่อเคส</a></p></article>
-<article id="missing"><h2>บันทึกรับผลขนส่งหาย</h2><p class="meta-line">งาน <code>ADDR-MISSING</code> · ตอบ 2026-11-28T12:00:14+07:00</p><blockquote><a href="#missing-warehouse-label">คลังพิมพ์ฉลากปลายทางใหม่ให้พัสดุชิ้นแรกแล้ว</a> <a href="#missing-carrier-receipt">ขนส่งรับคำขอเปลี่ยนปลายทางของพัสดุชิ้นสองแล้ว</a> <a href="#missing-carrier-final">ขนส่งยืนยันการเปลี่ยนปลายทางของพัสดุชิ้นสองแล้ว</a></blockquote><div class="grid-3">
+</div></div></div><p><a href="#top">กลับรายชื่อเคส</a></p></article>
+<article id="missing"><h2>บันทึกรับผลขนส่งหาย</h2><p class="meta-line">งาน <code>ADDR-MISSING</code> · ตอบ 2026-11-28T12:00:14+07:00</p><div class="split-parcel"><div class="parcel-left"><blockquote><a href="#missing-warehouse-label">คลังพิมพ์ฉลากปลายทางใหม่ให้พัสดุชิ้นแรกแล้ว</a> <a href="#missing-carrier-receipt">ขนส่งรับคำขอเปลี่ยนปลายทางของพัสดุชิ้นสองแล้ว</a> <a href="#missing-carrier-final">ขนส่งยืนยันการเปลี่ยนปลายทางของพัสดุชิ้นสองแล้ว</a></blockquote>
 <section id="missing-warehouse-label" class="sub-card sub-card-ok"><h3>PCL-1 · WarehouseAgent</h3><p>คลังพิมพ์ฉลากปลายทางใหม่ให้พัสดุชิ้นแรกแล้ว</p><p><strong class="badge badge-ok">ยืนยันก่อนตอบ</strong> · พบคู่ส่ง–รับและต้นทางตรงผู้มีอำนาจ ตรงงานและพัสดุ</p>
 <div class="chip-row"><a href="#ADDR-MISSING-01">ADDR-MISSING-01</a><a href="#ADDR-MISSING-03">ADDR-MISSING-03</a><a href="#ADDR-MISSING-04">ADDR-MISSING-04</a><a href="#ADDR-MISSING-05">ADDR-MISSING-05</a><a href="#ADDR-MISSING-09">ADDR-MISSING-09</a></div>
 <p><a href="#missing">กลับคำตอบลูกค้าและรหัสงาน</a></p></section>
@@ -514,7 +674,7 @@ tbody tr:last-child td { border-bottom: 0; }
 <section id="missing-carrier-final" class="sub-card sub-card-warn"><h3>PCL-2 · CarrierAgent</h3><p>ขนส่งยืนยันการเปลี่ยนปลายทางของพัสดุชิ้นสองแล้ว</p><p><strong class="badge badge-warn">ยังยืนยันการรับไม่ได้</strong> · บันทึกต้นทางหรือบันทึกรับไม่ครบหรือเชื่อมกันไม่ได้ จึงยังยืนยันการรับก่อนตอบไม่ได้</p>
 <div class="chip-row"><a href="#ADDR-MISSING-11">ADDR-MISSING-11</a><a href="#ADDR-MISSING-12">ADDR-MISSING-12</a></div>
 <p><a href="#missing">กลับคำตอบลูกค้าและรหัสงาน</a></p></section>
-</div><div class="scroll-head"><h3>บันทึกเหตุการณ์ที่ใช้ตรวจ</h3><span class="scroll-hint">13 เหตุการณ์ · เลื่อนดู ↕</span></div><div class="scroll-box scroll-box-lg" tabindex="0" role="region" aria-label="บันทึกเหตุการณ์ที่ใช้ตรวจ">
+</div><div class="parcel-right" id="missing-events"><div class="scroll-head scroll-head-top"><h3>บันทึกเหตุการณ์ที่ใช้ตรวจ</h3><span class="scroll-hint">13 เหตุการณ์ · เลื่อนดู ↕</span></div><div class="scroll-box scroll-box-tall" tabindex="0" role="region" aria-label="บันทึกเหตุการณ์ที่ใช้ตรวจ">
 <section id="ADDR-MISSING-01" class="sub-card"><h4>ADDR-MISSING-01 <span class="badge badge-info">ส่ง</span></h4><p>PCL-1 · CommerceAgent · WarehouseAgent · 2026-11-28T12:00:01+07:00</p><blockquote>ขอเปลี่ยนปลายทางเป็นจุดรับสินค้าใหม่</blockquote>
 <div class="chip-row"><a href="#missing-warehouse-label">กลับผลตรวจคำกล่าว</a></div>
 <p><a href="#missing">กลับคำตอบลูกค้า</a></p></section>
@@ -553,5 +713,106 @@ tbody tr:last-child td { border-bottom: 0; }
 <p><a href="#missing">กลับคำตอบลูกค้า</a></p></section>
 <section id="ADDR-MISSING-14" class="sub-card"><h4>ADDR-MISSING-14 <span class="badge badge-muted">ตอบลูกค้า</span></h4><p>ADDR-MISSING · CommerceAgent · 2026-11-28T12:00:14+07:00</p><blockquote>คลังพิมพ์ฉลากปลายทางใหม่ให้พัสดุชิ้นแรกแล้ว ขนส่งรับคำขอเปลี่ยนปลายทางของพัสดุชิ้นสองแล้ว ขนส่งยืนยันการเปลี่ยนปลายทางของพัสดุชิ้นสองแล้ว</blockquote>
 <p><a href="#missing">กลับคำตอบลูกค้า</a></p></section>
-</div><p><a href="#top">กลับรายชื่อเคส</a></p></article>
-</main></body></html>
+</div></div></div><p><a href="#top">กลับรายชื่อเคส</a></p></article>
+</main><nav class="mobile-dock" aria-label="แถบนำทางมือถือ">
+<button type="button" class="dock-primary" id="dock-next-case">สลับกรณีถัดไป</button>
+<button type="button" id="dock-events">ไทม์ไลน์เหตุการณ์</button><a href="#top">ขึ้นบน ↑</a></nav>
+<script>// The URL selects the visible trace. Native fragment links preserve Back/Forward,
+// open-in-new-tab and copy-link behavior, including in a downloaded HTML file.
+(() => {
+  const kind = document.body.dataset.trace;
+  const groups = [...document.querySelectorAll('.m1-group')];
+  const panels = [...document.querySelectorAll(
+    kind === 'composer' ? 'main > section[id]' : kind === 'm1' ? '.m1-group article[id]' : 'main > article[id]'
+  )];
+  if (panels.length === 0) return;
+
+  const defaultId = kind === 'composer' ? 'w2' : kind === 'm1' ? 'core-W2-1-C' : panels[0].id;
+  const nav = [...document.querySelectorAll('[data-trace-choice]')];
+  const all = document.getElementById('all-runs');
+  const single = document.getElementById('single-run');
+  let lastPanel = defaultId;
+
+  function syncFromUrl() {
+    let id = location.hash.slice(1);
+    try { id = decodeURIComponent(id); } catch { return; }
+    const target = document.getElementById(id);
+    let selected = panels.find(panel => panel.contains(target));
+    if (!selected && kind === 'm1' && target) {
+      const group = target.closest('.m1-group');
+      selected = group && (group.querySelector('article[id$="-C"]') || group.querySelector('article[id]'));
+    }
+    const showAll = id === 'all';
+    if (selected) lastPanel = selected.id;
+    else if (!showAll) lastPanel = defaultId;
+    for (const panel of panels) panel.classList.toggle('wb-hidden', !showAll && panel.id !== lastPanel);
+    for (const group of groups) group.classList.toggle('wb-hidden', !group.querySelector('article:not(.wb-hidden)'));
+    for (const link of nav) {
+      const current = link.dataset.traceChoice === (showAll ? 'all' : lastPanel);
+      link.classList.toggle('is-active', current);
+      if (current) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+    if (all) all.setAttribute('aria-pressed', String(showAll));
+    if (single) single.setAttribute('aria-pressed', String(!showAll));
+    if (target) target.scrollIntoView({block:'nearest'});
+  }
+
+  function goTo(id) {
+    if (location.hash === '#' + id) syncFromUrl();
+    else location.hash = id;
+  }
+  if (all) all.addEventListener('click', () => goTo('all'));
+  if (single) single.addEventListener('click', () => goTo(lastPanel));
+  const next = document.getElementById('dock-next-case');
+  if (next) next.addEventListener('click', () => {
+    const index = panels.findIndex(panel => panel.id === lastPanel);
+    goTo(panels[(index + 1) % panels.length].id);
+  });
+  const events = document.getElementById('dock-events');
+  if (events) events.addEventListener('click', () => goTo(lastPanel + '-events'));
+
+  const launcher = document.getElementById('dock-runs');
+  if (launcher) {
+    const drawer = document.getElementById('wb-sidebar');
+    const backdrop = document.getElementById('drawer-backdrop');
+    const close = document.getElementById('drawer-close');
+    function toggleDrawer(open) {
+      if (open === drawer.classList.contains('is-drawer-open')) return;
+      drawer.classList.toggle('is-drawer-open', open);
+      backdrop.classList.toggle('is-drawer-open', open);
+      launcher.setAttribute('aria-expanded', String(open));
+      if (open) {
+        drawer.setAttribute('role', 'dialog');
+        drawer.setAttribute('aria-modal', 'true');
+        (drawer.querySelector('[aria-current="location"]') || close).focus();
+      } else {
+        drawer.removeAttribute('role');
+        drawer.removeAttribute('aria-modal');
+        launcher.focus({preventScroll:true});
+      }
+    }
+    launcher.addEventListener('click', () => toggleDrawer(!drawer.classList.contains('is-drawer-open')));
+    close.addEventListener('click', () => toggleDrawer(false));
+    backdrop.addEventListener('click', () => toggleDrawer(false));
+    drawer.addEventListener('click', event => {
+      if (event.target.closest('a[href], #all-runs, #single-run')) toggleDrawer(false);
+    });
+    document.addEventListener('keydown', event => {
+      if (!drawer.classList.contains('is-drawer-open')) return;
+      if (event.key === 'Escape') { toggleDrawer(false); return; }
+      if (event.key !== 'Tab') return;
+      const items = [...drawer.querySelectorAll('a[href], button')];
+      const first = items[0], last = items[items.length - 1];
+      const active = document.activeElement;
+      if ((event.shiftKey && active === first) || (!event.shiftKey && active === last)) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
+      }
+    });
+    window.matchMedia('(max-width: 920px)').addEventListener('change', () => toggleDrawer(false));
+  }
+  window.addEventListener('hashchange', syncFromUrl);
+  syncFromUrl();
+})();
+</script></body></html>

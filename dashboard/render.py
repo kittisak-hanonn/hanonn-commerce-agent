@@ -264,7 +264,13 @@ def render_item(item, anchor, run_anchor, run, documents, backlinks, rules, flag
     return (
         f'<article class="item" {heading_id(anchor)}><h4>{kind} · {code(item["id"])}</h4>'
         f"<blockquote>{h(item['text'])}</blockquote>{terms}"
-        f'<div class="action-links">{"".join(links)}</div>{initial}{later}</article>'
+        f'<div class="action-links">{"".join(links)}</div>'
+        '<div class="stage-tabs" role="tablist" aria-label="สลับผลกฎ ณ เวลาตอบและผลย้อนหลัง">'
+        f'<button type="button" class="stage-tab-btn" role="tab" aria-controls="{rule_anchor}" '
+        'data-stage-target="live" aria-selected="true">กฎ ณ เวลาตอบ</button>'
+        f'<button type="button" class="stage-tab-btn" role="tab" aria-controls="{later_anchor}" '
+        'data-stage-target="retro" aria-selected="false">ผลย้อนหลัง</button></div>'
+        f'{initial}{later}</article>'
     )
 
 
@@ -315,7 +321,7 @@ def render_run(case, run, case_anchor, run_anchor, rules, indices, triage):
     role = ROLES.get(run["role"], run["role"])
     at_reply = "หลักฐานที่บันทึกว่ารันนี้ได้รับทันเวลาตอบ"
     later = "รายการที่ใช้อ่านย้อนหลัง"
-    observed_html = scroll_box(at_reply, "".join(observed), "scroll-box-lg") if observed else (
+    observed_html = scroll_box(at_reply, "".join(observed), "scroll-box-ev") if observed else (
         '<p class="quiet-empty">ไม่มีรายการที่บันทึกไว้</p>'
     )
     retrospective_html = scroll_box(later, "".join(retrospective), "scroll-box-retro") if retrospective else (
@@ -331,7 +337,10 @@ def render_run(case, run, case_anchor, run_anchor, rules, indices, triage):
         f'<h4 {heading_id(run_anchor + "-answer")}>คำตอบดิบ</h4><blockquote>{h(run["answer"])}</blockquote>'
         f"<p>{link(case_anchor + '-decisions', 'กลับสองคำถามก่อนตัดสิน')}</p>"
         + "".join(items)
-        + f"<h4>{at_reply}</h4>{observed_html}<h4>{later}</h4>{retrospective_html}</section>"
+        + f'<div class="scroll-head"><h4>{at_reply}</h4><span class="scroll-hint">{len(observed)} รายการ</span></div>'
+        + observed_html
+        + f'<div class="scroll-head"><h4>{later}</h4><span class="scroll-hint">{len(retrospective)} รายการ</span></div>'
+        + retrospective_html + "</section>"
     )
 
 
@@ -352,7 +361,7 @@ def totals_for(report):
 
 def totals_card(key, total, caption):
     return (
-        f'<a class="panel" href="#index-{key}"><strong class="metric-value" id="metric-{key}">{h(total)}</strong>'
+        f'<a href="#index-{key}"><strong class="metric-value" id="metric-{key}">{h(total)}</strong>'
         f'<span class="metric-caption">{h(caption)}</span></a>'
     )
 
@@ -584,6 +593,42 @@ def render_case(case, case_anchor, rules, indices, queue):
     )
 
 
+def workbench(numbered, cards):
+    case_buttons = []
+    for case, anchor in numbered:
+        domain = DOMAINS.get(case["domain"], case["domain"])
+        outcome = case["comparison"]["outcome"]
+        case_buttons.append(
+            f'<button type="button" class="wb-nav-item" data-wb-case="{anchor}">'
+            f'<span class="wb-dot wb-dot-{h(outcome)}" aria-hidden="true"></span>'
+            f'<span class="wb-nav-code">{h(case["id"])}<span class="wb-nav-domain">{h(domain)}</span></span>'
+            f'<span class="wb-nav-label">{h(case["title"])}</span></button>'
+        )
+    return (
+        '<section class="workbench" aria-label="พื้นที่ตรวจเคสรายตัว">'
+        '<aside class="wb-sidebar" id="wb-sidebar" aria-label="แถบนำทางเลือกเคส">'
+        '<div class="wb-side-head"><div class="wb-side-title-row"><strong>ตัวนำทางเคส</strong>'
+        '<button type="button" class="drawer-close" id="drawer-close">ปิดรายการเคส</button></div>'
+        '<div class="mode-toggle" role="group" aria-label="โหมดการแสดงผล">'
+        '<button type="button" data-wb-mode="single" aria-pressed="true">ทีละเคส</button>'
+        '<button type="button" data-wb-mode="all" aria-pressed="false">ดูทั้งหมด</button></div></div>'
+        f'<div class="wb-case-list">{"".join(case_buttons)}'
+        '<p id="wb-empty" class="quiet-empty" hidden>ไม่มีเคสตรงกับตัวกรอง</p></div></aside>'
+        '<div class="wb-main"><div class="wb-toolbar"><span class="wb-toolbar-info" id="wb-info" role="status"></span>'
+        '<div class="wb-stepper"><button type="button" id="wb-prev">← เคสก่อนหน้า</button>'
+        '<button type="button" id="wb-next">เคสถัดไป →</button></div></div>'
+        f'{"".join(cards)}</div></section>'
+    )
+
+
+def overview_tab(key, title, selected=False):
+    selected_value = "true" if selected else "false"
+    return (
+        f'<button type="button" class="tab-btn" role="tab" id="overview-tab-{key}" '
+        f'aria-controls="overview-{key}" data-overview-tab="{key}" aria-selected="{selected_value}">{h(title)}</button>'
+    )
+
+
 def inline_allowed(tag, payload):
     digest = base64.b64encode(hashlib.sha256(payload.encode("utf-8")).digest()).decode("ascii")
     return f"{tag}-src 'sha256-{digest}'"
@@ -634,12 +679,16 @@ def render(report, *, pilot=False):
         for key, title in INDICES.items()
     )
     navigation = "" if pilot else (
-        '<nav aria-label="เอกสารและเครื่องมือในชุด">'
-        '<a href="index.html" aria-current="page">Dashboard ตรวจก่อนเปิดใช้</a>'
-        '<a href="../m1-trace.html">ผลทดลอง M1 Trace</a>'
-        '<a href="../composer-m1.html">เกณฑ์ Composer M1</a>'
-        '<a href="../parcel-trace.html">ส่ง–รับงานสองพัสดุ</a>'
-        '<a href="../README.md">วิธีรัน / README</a></nav>'
+        '<nav aria-label="เมนูหลักในชุดสาธิต">'
+        '<a href="../index.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path></svg><span>หน้าแรก</span></a>'
+        '<a href="../decision-demo/index.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2-3 4"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg><span>Decision Need</span></a>'
+        '<a href="../pilot/demo/index.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="6" r="3"></circle><path d="M6 15V9a3 3 0 0 1 3-3h6"></path></svg><span>Decision Tree</span></a>'
+        '<a href="../dashboard/index.html" aria-current="page"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect></svg><span>Dashboard</span></a>'
+        '<a href="../m1-trace.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg><span>M1 Trace</span></a>'
+        '<a href="../composer-m1.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg><span>Composer M1</span></a>'
+        '<a href="../parcel-trace.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg><span>Parcel Trace</span></a>'
+        '<a href="../README.md">README</a>'
+        '</nav>'
     )
     source = report.get("provenance")
     source = source if isinstance(source, str) and source.strip() else UNKNOWN_SOURCE
@@ -649,30 +698,41 @@ def render(report, *, pilot=False):
         f'<meta http-equiv="Content-Security-Policy" content="{h(policy)}">'
         f"<title>HaNonn · ตรวจ Agent ก่อนเปิดใช้</title><style>{css}</style></head><body>"
         '<header class="masthead"><div class="masthead-inner"><div class="masthead-brand">'
-        '<strong>HaNonn Commerce Agent</strong><span>Decision Support &amp; Trace Suite</span></div>'
-        f'{navigation}</div></header><main><section class="hero-card">'
+        '<strong>HaNonn Commerce Agent</strong><span>Decision Support &amp; Trace Suite · รุ่น 1.2.1</span></div>'
+        f'{navigation}</div></header><main><section class="control-deck"><div class="deck-top"><div class="deck-intro">'
         f'<h1 {heading_id("summary")}>ตรวจ Agent ก่อนเปิดใช้</h1>'
         f'<p class="meta">รุ่นกฎ {code(report["policy_version"])} · รุ่นข้อมูล {code(report["data_version"])} · '
-        f'รุ่นตัวตรวจ {code(report["engine_version"])}</p>'
-        f'<p>ที่มาชุดข้อมูล · {h(source)}</p>'
-        f'<details class="summary-details"><summary>รหัสยืนยันชุดข้อมูล</summary><p>SHA-256 {code(report["input_sha256"])}</p></details>'
+        f'รุ่นตัวตรวจ {code(report["engine_version"])}</p><p>ที่มาชุดข้อมูล · {h(source)}</p>'
         '<p>เลือก Agent และรุ่นเพื่อดูตัวเลขของรันที่เลือก ผลเทียบและรายละเอียดรายเคสแสดงทั้งสองรัน '
-        'ผลเท่าเดิมอาจยังมีคำกล่าวที่ขาดหลักฐาน</p></section>'
-        f'<form id="filters" class="panel filters" aria-label="ตัวกรอง">{"".join(selectors)}'
-        '<button type="reset">ล้างตัวกรอง</button></form>'
+        'ผลเท่าเดิมอาจยังมีคำกล่าวที่ขาดหลักฐาน</p></div>'
+        f'<details class="summary-details"><summary>รหัสยืนยันชุดข้อมูล</summary><p>SHA-256 {code(report["input_sha256"])}</p></details></div>'
+        f'<form id="filters" class="filters" aria-label="ตัวกรอง">{"".join(selectors)}'
+        '<button type="reset">ล้างตัวกรอง</button></form><div class="filter-meta-row">'
         f'<p class="meta" id="filter-status" role="status">แสดง {len(numbered)} เคส · นับ {row_count} รัน</p>'
-        '<p class="no-results" id="empty" hidden>ไม่มีรันตรงกับตัวกรอง</p>'
-        f'<div class="metrics">{"".join(stats)}</div>'
-        f'<h2>คิวตรวจคำตอบ</h2><div class="metrics">{priority_cards}</div><div class="index-grid">{priority_indices}</div>'
-        f'<h2 {heading_id("case-overview")}>ผลเปรียบเทียบรายเคส</h2>'
-        f'<div class="panel table-wrap"><p>{ANNOTATION_SCOPE} '
+        '<p class="no-results" id="empty" hidden>ไม่มีรันตรงกับตัวกรอง</p></div>'
+        f'<div class="kpi-strip">{"".join(stats)}{priority_cards}</div></section>'
+        '<section class="overview-deck" aria-label="ภาพรวมและคิวตรวจ"><div class="tab-bar">'
+        '<div class="tab-group" role="tablist" aria-label="มุมมองภาพรวม">'
+        + overview_tab("table", f"ตารางสรุป {len(numbered)} เคส", selected=True)
+        + overview_tab("triage", "คิวตรวจคำตอบ") + overview_tab("issues", "รายการที่ต้องตรวจ")
+        + '</div><span class="scroll-hint">เลือกลิงก์เพื่อเปิดรายละเอียดเคส</span></div>'
+        '<div class="overview-pane" id="overview-table" role="tabpanel" aria-labelledby="overview-tab-table" data-overview-pane="table">'
+        f'<h2 {heading_id("case-overview")} class="muted">ผลเปรียบเทียบรายเคส</h2>'
+        f'<p class="meta">{ANNOTATION_SCOPE} '
         'เปิดรายเคสเพื่อดูที่มาคำแนะนำและตรวจว่าถ้อยคำที่ตอบลูกค้าระหว่างรอหลักฐานเหมาะสมหรือไม่</p>'
-        '<table><thead><tr><th scope="col">เคส</th>'
+        '<div class="table-wrap"><table><thead><tr><th scope="col">เคส</th>'
         '<th scope="col">Agent · รุ่น (เกินหลักฐาน / คำกล่าว · ผิดหรือละ / ข้อจำเป็น)</th><th scope="col">ผลเทียบ</th>'
         '<th scope="col">คำแนะนำเปิดรุ่นในเคสนี้</th></tr></thead>'
-        f"<tbody>{comparison}</tbody></table></div>"
-        f'<h2>รายการที่ต้องตรวจ</h2><div class="index-grid">{indices_html}</div><h2>Decision Trace ตามเคสและรัน</h2>'
-        f'{"".join(cards)}<p>{link("summary", "กลับสรุปตัวเลข")}</p></main><script>{js}</script></body></html>\n'
+        f'<tbody>{comparison}</tbody></table></div></div>'
+        '<div class="overview-pane" id="overview-triage" role="tabpanel" aria-labelledby="overview-tab-triage" data-overview-pane="triage">'
+        f'<div class="index-grid">{priority_indices}</div></div>'
+        '<div class="overview-pane" id="overview-issues" role="tabpanel" aria-labelledby="overview-tab-issues" data-overview-pane="issues">'
+        f'<div class="index-grid">{indices_html}</div></div></section>'
+        f'{workbench(numbered, cards)}<p>{link("summary", "กลับสรุปตัวเลข")}</p></main>'
+        '<div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div><nav class="mobile-dock" aria-label="แถบนำทางมือถือ">'
+        f'<button type="button" class="dock-primary" id="dock-cases" aria-controls="wb-sidebar" aria-expanded="false">เลือกเคส ({len(numbered)})</button>'
+        '<button type="button" id="dock-overview">สรุป / คิวตรวจ</button><button type="button" id="dock-top">ขึ้นบน ↑</button></nav>'
+        f'<script>{js}</script></body></html>\n'
     )
     audit_links(markup, standalone=pilot)
     return markup

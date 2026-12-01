@@ -9,97 +9,251 @@
     :root {
       color-scheme: light;
       --navy: #172641;
-      --ink: #273a52;
-      --muted: #475c71;
-      --link: #184d7e;
-      --line: #c6d4e0;
-      --warm: #993300;
-      font: 100%/1.65 "Noto Sans Thai", "IBM Plex Sans Thai", "Leelawadee UI", "Sarabun", system-ui, sans-serif;
-      color: var(--ink);
-      background: #f5f7fa;
+      --terracotta: #993300;
+      --terracotta-soft: #fdf3eb;
+      --slate-blue: #3b6b94;
+      --slate-blue-soft: #edf4fa;
+      --emerald: #1b6a4f;
+      --emerald-soft: #e8f6ef;
+      --ink: #172641;
+      --body: #334155;
+      --muted: #5f7285;
+      --line: #dce5ef;
+      --line-strong: #c2d1e0;
+      --bg: #f3f6fa;
+      --paper: #ffffff;
+      --link: #1c4e80;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 2px 12px rgba(23, 38, 65, 0.05);
+      font: 15.5px/1.66 "Noto Sans Thai", "IBM Plex Sans Thai", "Leelawadee UI", "Sarabun", system-ui, sans-serif;
+      color: var(--body);
+      background: var(--bg);
     }
     * { box-sizing: border-box; }
-    body { margin: 0; }
+    body { margin: 0; background: var(--bg); color: var(--body); -webkit-font-smoothing: antialiased; }
     a { color: var(--link); text-underline-offset: .2em; }
-    a:hover { text-decoration-thickness: .15em; }
-    a:focus-visible { outline: 3px solid #b45a1b; outline-offset: 4px; border-radius: .12rem; }
-    .wrapper { width: min(68rem, calc(100% - 2rem)); margin-inline: auto; }
-    .skip { position: absolute; z-index: 1; inset-inline-start: 1rem; top: .25rem; transform: translateY(-150%); padding: .35rem 1rem; background: white; }
+    a:hover { color: var(--terracotta); }
+    a:focus-visible { outline: 2.5px solid var(--terracotta); outline-offset: 2px; border-radius: 4px; }
+    .skip { position: absolute; z-index: 100; inset-inline-start: 1rem; top: .25rem; transform: translateY(-160%); padding: .45rem 1rem; background: #fff; border-radius: 8px; font-weight: 700; }
     .skip:focus { transform: none; }
-    header { background: var(--navy); color: white; border-bottom: .24rem solid var(--warm); }
-    .mast { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .25rem 1.25rem; padding-block: .75rem; }
-    .brand { font-size: 1.13rem; font-weight: 750; letter-spacing: .025em; }
-    .version { color: #d2dfeb; font-size: .91rem; }
-    main { padding-block: clamp(1.8rem, 5vw, 3.6rem) 2.2rem; }
-    h1, h2, h3 { color: var(--navy); line-height: 1.35; margin: 0; }
-    h1 { font-size: clamp(2.1rem, 5.9vw, 4rem); letter-spacing: -.034em; }
-    h2 { font-size: clamp(1.35rem, 3vw, 1.75rem); }
-    h3 { font-size: 1.15rem; }
-    p { margin: .65rem 0 0; }
-    .intro { margin-bottom: 2.5rem; }
-    .subtitle { color: var(--muted); font-weight: 600; margin-top: .1rem; font-size: clamp(1.05rem, 2.8vw, 1.45rem); }
-    .lead { max-width: 47rem; margin-top: .95rem; }
-    .primary { display: inline-block; color: white; background: var(--warm); text-decoration: none; font-weight: 700; border-radius: .4rem; padding: .65rem 1rem; margin-top: 1.1rem; }
-    .primary:hover { background: #782800; text-decoration: underline; }
-    .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1rem; margin-top: .8rem; }
-    article { border: 1px solid var(--line); border-radius: .7rem; padding: 1.1rem 1.25rem; background: white; display: flex; flex-direction: column; }
-    article p { margin-bottom: .8rem; }
-    .actions { margin-top: auto; display: flex; flex-wrap: wrap; gap: .35rem 1.1rem; }
-    .actions a { padding-block: .25rem; }
-    .analysis { margin-top: 1.65rem; padding-top: 1.35rem; border-top: 1px solid var(--line); }
-    .analysis ul { padding-inline-start: 1.3rem; margin: .65rem 0 0; }
-    .analysis li { padding-block: .24rem; }
-    footer { background: #eaf0f5; color: var(--muted); }
-    .foot { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; padding-block: .8rem; }
-    .foot a { padding-block: .25rem; }
-    @media print { header { background: white; color: var(--navy); } .version { color: var(--ink); } main { padding-block: 1rem; } .primary { background: white; color: var(--warm); } article { break-inside: avoid; } }
+
+    .masthead {
+      position: sticky; top: 0; z-index: 60;
+      background: linear-gradient(135deg, var(--navy) 0%, #21375c 100%);
+      color: #fff; border-bottom: 3px solid var(--terracotta);
+      box-shadow: 0 4px 16px rgba(15, 27, 48, 0.14);
+    }
+    .masthead-inner, main, .foot { width: min(1140px, calc(100% - 2rem)); margin-inline: auto; }
+    .masthead-inner {
+      padding: .7rem 0; display: flex; flex-wrap: wrap; gap: .5rem 1rem;
+      align-items: center; justify-content: space-between;
+    }
+    .masthead-brand { display: flex; flex-direction: column; gap: 1px; }
+    .masthead-brand strong { font-size: 1.02rem; color: #fff; }
+    .masthead-brand span { font-size: .73rem; color: #cdd9ea; letter-spacing: .03em; }
+    .masthead nav { display: flex; flex-wrap: wrap; gap: .36rem; }
+    .masthead a {
+      display: inline-flex; align-items: center; gap: .34rem;
+      color: #e8f0fa; text-decoration: none; font-size: .8rem; font-weight: 600;
+      padding: .32rem .68rem; border-radius: 99px;
+      background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.16);
+      transition: background .15s ease;
+    }
+    .masthead a:hover { background: rgba(255,255,255,.2); color: #fff; }
+    .masthead a[aria-current="page"] { background: #fff; color: var(--navy); border-color: #fff; }
+
+    main { padding: 1.45rem 0 3rem; }
+    h1, h2, h3 { color: var(--navy); line-height: 1.36; margin: 0; }
+    h1 { font-size: clamp(1.65rem, 3.6vw, 2.35rem); letter-spacing: -.015em; }
+    h2 { font-size: 1.2rem; padding-left: .72rem; border-left: 4px solid var(--terracotta); }
+    h3 { font-size: 1.04rem; }
+    p { margin: .4rem 0 0; }
+
+    .hero-card {
+      background: var(--paper); border: 1px solid var(--line); border-top: 4px solid var(--navy);
+      border-radius: var(--radius); padding: 1.35rem 1.5rem; box-shadow: var(--shadow); margin-bottom: 1.35rem;
+    }
+    .eyebrow {
+      display: inline-block; font-size: .73rem; font-weight: 800; letter-spacing: .06em;
+      text-transform: uppercase; color: var(--terracotta); background: var(--terracotta-soft);
+      padding: .16rem .62rem; border-radius: 99px; margin-bottom: .45rem;
+    }
+    .subtitle { color: var(--muted); font-weight: 600; font-size: 1.05rem; margin-top: .15rem; }
+    .lead { max-width: 52rem; margin-top: .7rem; color: var(--body); }
+
+    .flow-rail {
+      display: flex; flex-wrap: wrap; align-items: center; gap: .45rem;
+      margin: 1rem 0 .2rem; padding: .75rem .9rem;
+      background: #f8fafd; border: 1px solid var(--line); border-radius: var(--radius-sm);
+    }
+    .flow-step {
+      display: inline-flex; align-items: center; gap: .4rem;
+      padding: .3rem .68rem; background: #fff; border: 1px solid var(--line-strong);
+      border-radius: 7px; font-size: .82rem; font-weight: 700; color: var(--navy);
+    }
+    .flow-step svg { color: var(--terracotta); flex-shrink: 0; }
+    .flow-arrow { color: var(--terracotta); font-weight: 800; font-size: .9rem; }
+
+    .hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem .85rem; margin-top: 1.05rem; }
+    .primary {
+      display: inline-flex; align-items: center; gap: .45rem;
+      color: #fff; background: var(--terracotta); text-decoration: none; font-weight: 700;
+      border-radius: var(--radius-sm); padding: .6rem 1.05rem; font-size: .92rem;
+      box-shadow: 0 2px 8px rgba(153,51,0,.22); transition: background .15s ease;
+    }
+    .primary:hover { background: #7a2900; color: #fff; }
+    .secondary {
+      display: inline-flex; align-items: center; gap: .45rem;
+      color: var(--navy); background: var(--slate-blue-soft); border: 1px solid #c5d9ec;
+      text-decoration: none; font-weight: 700; border-radius: var(--radius-sm);
+      padding: .56rem 1rem; font-size: .9rem; transition: background .15s ease, border-color .15s ease;
+    }
+    .secondary:hover { background: #e1eef9; border-color: var(--slate-blue); color: var(--navy); }
+
+    .sec-block { margin-top: 1.5rem; }
+    .sec-desc { color: var(--muted); font-size: .92rem; max-width: 56rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: .95rem; margin-top: .85rem; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr)); gap: .85rem; margin-top: .85rem; }
+
+    .card {
+      border: 1px solid var(--line); border-top: 3.5px solid var(--slate-blue);
+      border-radius: var(--radius); padding: 1.05rem 1.15rem; background: var(--paper);
+      box-shadow: var(--shadow); display: flex; flex-direction: column;
+    }
+    .card-warm { border-top-color: var(--terracotta); }
+    .card-green { border-top-color: var(--emerald); }
+    .card-navy { border-top-color: var(--navy); }
+    .card-head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .45rem; }
+    .card-icon {
+      width: 30px; height: 30px; border-radius: 8px;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: var(--slate-blue-soft); color: var(--slate-blue); flex-shrink: 0;
+    }
+    .card-warm .card-icon { background: var(--terracotta-soft); color: var(--terracotta); }
+    .card-green .card-icon { background: var(--emerald-soft); color: var(--emerald); }
+    .card-badge {
+      font-size: .72rem; font-weight: 800; padding: .12rem .55rem; border-radius: 99px;
+      background: #eef3f8; color: var(--navy);
+    }
+    .card p { font-size: .9rem; color: var(--body); margin-bottom: .85rem; }
+    .actions {
+      margin-top: auto; padding-top: .7rem; border-top: 1px dashed var(--line);
+      display: flex; flex-wrap: wrap; gap: .45rem .85rem; align-items: center;
+    }
+    .actions a {
+      display: inline-flex; align-items: center; gap: .3rem;
+      font-size: .84rem; font-weight: 700; text-decoration: none;
+      padding: .28rem .65rem; border-radius: 6px;
+      background: #f2f6fb; border: 1px solid #d4e0ec; color: var(--navy);
+    }
+    .actions a:hover { background: var(--terracotta-soft); border-color: var(--terracotta); color: var(--terracotta); }
+    .actions a.pdf-link { background: #fffaf5; border-color: #ead8cb; color: var(--terracotta); }
+
+    footer { background: #eaf0f6; border-top: 1px solid var(--line); color: var(--muted); font-size: .86rem; }
+    .foot { display: flex; flex-wrap: wrap; gap: .45rem 1.25rem; padding-block: .95rem; }
+    .foot a { font-weight: 600; }
+
+    @media print {
+      .masthead, .flow-rail { display: none !important; }
+      main { padding-block: 1rem; }
+      .card { break-inside: avoid; box-shadow: none; }
+    }
   </style>
 </head>
 <body>
   <a class="skip" href="#main">ข้ามไปยังเนื้อหา</a>
-  <header>
-    <div class="wrapper mast"><span class="brand">HaNonn</span><span class="version">ร้านจำลอง · รุ่น 1.2.0</span></div>
-  </header>
+  <header class="masthead no-print"><div class="masthead-inner"><div class="masthead-brand"><strong>HaNonn Commerce Agent</strong><span>Decision Support &amp; Trace Suite · รุ่น 1.2.1</span></div><nav aria-label="เมนูหลักในชุดสาธิต"><a href="index.html" aria-current="page"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg><span>หน้าแรก</span></a><a href="decision-demo/index.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2-3 4"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><span>Decision Need</span></a><a href="pilot/demo/index.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="3"/><circle cx="18" cy="6" r="3"/><path d="M6 15V9a3 3 0 0 1 3-3h6"/></svg><span>Decision Tree</span></a><a href="dashboard/index.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg><span>Dashboard</span></a><a href="m1-trace.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>M1 Trace</span></a><a href="composer-m1.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span>Composer M1</span></a><a href="parcel-trace.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg><span>Parcel Trace</span></a></nav></div></header>
   <main class="wrapper" id="main">
-    <section class="intro" aria-labelledby="title">
+    <section class="hero-card" aria-labelledby="title">
+      <span class="eyebrow">Knowledge-led Commerce · ร้านจำลอง v1.2.1</span>
       <h1 id="title">HaNonn Commerce Agent</h1>
       <p class="subtitle">Dashboard และ Decision Trace สำหรับทีมบริการ</p>
       <p class="lead">ลูกค้ารู้ราคาที่ใบเสนอราคาแสดงแล้ว แต่ราคาที่ขอปรับมีผลหรือยัง? ดูว่าระบบแยกเรื่องที่ลูกค้าต้องตัดสินใจเป็นข้อ ๆ และเลือกเอกสารให้ตรงคำถามอย่างไร</p>
-      <a class="primary" href="decision-demo/index.html">เปิดตัวอย่าง Decision Need</a>
-      <p><a href="pilot/demo/index.html">เปิด Decision Tree ของเคสราคา 95 บาท</a></p>
+      <div class="flow-rail" role="region" aria-label="ขั้นตอนการทำงานของระบบ">
+        <span class="flow-step"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2-3 4"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><span>1. แยกประเด็น Decision Need</span></span>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <span class="flow-step"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>2. คัดหลักฐานตามเวลาและรุ่น</span></span>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <span class="flow-step"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="3"/><circle cx="18" cy="6" r="3"/><path d="M6 15V9a3 3 0 0 1 3-3h6"/></svg><span>3. ตัดสินส่ง / พัก / ติดตาม</span></span>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <span class="flow-step"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg><span>4. ตรวจย้อนคำกล่าวและประเด็นที่ QA กำกับถึงหลักฐานต้นทาง</span></span>
+      </div>
+      <div class="hero-cta">
+        <a class="primary" href="decision-demo/index.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2-3 4"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><span>เปิดตัวอย่าง Decision Need ↗</span></a>
+        <a class="secondary" href="pilot/demo/index.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="3"/><circle cx="18" cy="6" r="3"/><path d="M6 15V9a3 3 0 0 1 3-3h6"/></svg><span>เปิด Decision Tree ของเคสราคา 95 บาท ↗</span></a>
+      </div>
     </section>
-    <section aria-labelledby="customer-documents">
+
+    <section class="sec-block" aria-labelledby="customer-documents">
       <h2 id="customer-documents">เอกสารที่ลูกค้าได้รับ</h2>
-      <p>เลือก “อ่านสรุป” แล้วกดชื่อเอกสารตรง “ที่มาของข้อนี้” เมื่ออ่านข้อความต้นทางแล้ว กด “กลับข้อ …” ใต้ข้อความนั้นเพื่อกลับถึงคำตอบเดิม หากต้องการพิมพ์ ให้เลือก PDF</p>
-      <p>เว็บสาธิตนี้เปิดอ่านได้อย่างเดียว การส่งคำขอใหม่ถึงเจ้าหน้าที่ต้องใช้ช่องทางบริการของร้าน กล่องสรุปที่กล่าวถึงในตัวอย่างอยู่ในระบบร้านจำลอง</p>
-      <div class="pair">
-        <article>
+      <p class="sec-desc">เลือก “อ่านสรุป” แล้วกดชื่อเอกสารตรง “ที่มาของข้อนี้” เมื่ออ่านข้อความต้นทางแล้ว กด “กลับข้อ …” ใต้ข้อความนั้นเพื่อกลับถึงคำตอบเดิม หากต้องการพิมพ์ ให้เลือก PDF</p>
+      <p class="sec-desc">เว็บสาธิตนี้เปิดอ่านได้อย่างเดียว การส่งคำขอใหม่ถึงเจ้าหน้าที่ต้องใช้ช่องทางบริการของร้าน กล่องสรุปที่กล่าวถึงในตัวอย่างอยู่ในระบบร้านจำลอง</p>
+      <div class="grid-2">
+        <article class="card card-warm">
+          <div class="card-head">
+            <span class="card-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
+            <span class="card-badge">Q-7 · ฉบับ 2</span>
+          </div>
           <h3>ใบเสนอราคา Q-7 · คำขอ R-17</h3>
           <p>ร้านบันทึกคำขอ 95 บาทสำเร็จ ใบก่อนบันทึกแสดง 120 บาทต่อชิ้น ส่วนราคาหลังบันทึกยังต้องรอใบที่มีผลหลังคำขอ</p>
-          <div class="actions"><a href="examples/customer/Q7-v2.html">อ่านสรุปราคา Q-7</a><a href="examples/customer/Q7-v2.pdf">เปิด PDF ราคา Q-7</a></div>
+          <div class="actions">
+            <a href="examples/customer/Q7-v2.html">อ่านสรุปราคา Q-7 <span aria-hidden="true">↗</span></a>
+            <a class="pdf-link" href="examples/customer/Q7-v2.pdf">เปิด PDF ราคา Q-7 <span aria-hidden="true">↗</span></a>
+          </div>
         </article>
-        <article>
+        <article class="card card-green">
+          <div class="card-head">
+            <span class="card-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></span>
+            <span class="card-badge">M1 · ฉบับ 2</span>
+          </div>
           <h3>ประกัน M1 รุ่นมาตรฐาน</h3>
           <p>ใบเสนอราคาระบุ M1 รุ่นมาตรฐาน เอกสาร ข ของผู้ผลิตยืนยันว่ารุ่นนี้รับประกันสองปีนับจากวันที่ซื้อ</p>
-          <div class="actions"><a href="examples/customer/M1-v2.html">อ่านสรุปประกัน M1</a><a href="examples/customer/M1-v2.pdf">เปิด PDF ประกัน M1</a></div>
+          <div class="actions">
+            <a href="examples/customer/M1-v2.html">อ่านสรุปประกัน M1 <span aria-hidden="true">↗</span></a>
+            <a class="pdf-link" href="examples/customer/M1-v2.pdf">เปิด PDF ประกัน M1 <span aria-hidden="true">↗</span></a>
+          </div>
         </article>
       </div>
     </section>
-    <section class="analysis" aria-labelledby="qa">
+
+    <section class="sec-block" aria-labelledby="qa">
       <h2 id="qa">สำหรับทีมตรวจคำตอบ</h2>
-      <p>รายงานใช้เคสจำลอง ผลต่อผู้ใช้จริงยังรอทดสอบ</p>
-      <ul>
-        <li><a href="dashboard/index.html">เปิด Dashboard</a> เพื่อเทียบคำตอบสองรุ่นและดูคำแนะนำของกฎสำหรับกรณีที่ QA กำกับไว้</li>
-        <li><a href="m1-trace.html#w2">ตามคำตอบ M1 ถึงเอกสาร ข</a> ในการทดลอง W2 เพื่อตรวจว่าคำตอบของ Agent อ้างถึงสิ่งที่ผู้ผลิตระบุครบเพียงใด</li>
-      </ul>
+      <p class="sec-desc">รายงานใช้เคสจำลอง ผลต่อผู้ใช้จริงยังรอทดสอบ</p>
+      <div class="grid-4">
+        <article class="card card-navy">
+          <div class="card-head"><span class="card-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></span><span class="card-badge">13 เคส · 26 รัน</span></div>
+          <h3>Dashboard ตรวจก่อนเปิดใช้</h3>
+          <p>เทียบคำตอบสองรุ่นและดูคำแนะนำของกฎสำหรับกรณีที่ QA กำกับไว้</p>
+          <div class="actions"><a href="dashboard/index.html">เปิด Dashboard <span aria-hidden="true">↗</span></a></div>
+        </article>
+        <article class="card card-green">
+          <div class="card-head"><span class="card-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><span class="card-badge">W2 · เอกสาร ข</span></div>
+          <h3>ผลทดลอง M1 Trace</h3>
+          <p>ตามคำตอบ M1 ถึงเอกสาร ข ในการทดลอง W2 เพื่อตรวจว่าคำตอบของ Agent อ้างถึงสิ่งที่ผู้ผลิตระบุครบเพียงใด</p>
+          <div class="actions"><a href="m1-trace.html#w2">ตามคำตอบ M1 ถึงเอกสาร ข <span aria-hidden="true">↗</span></a></div>
+        </article>
+        <article class="card card-warm">
+          <div class="card-head"><span class="card-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span><span class="card-badge">Blueprint</span></div>
+          <h3>เกณฑ์ Composer M1</h3>
+          <p>ตรวจผลเกณฑ์ที่มา วันที่มีผล และรุ่นสินค้าของ Composer ต้นแบบ</p>
+          <div class="actions"><a href="composer-m1.html#w2">เปิดเกณฑ์ Composer <span aria-hidden="true">↗</span></a></div>
+        </article>
+        <article class="card">
+          <div class="card-head"><span class="card-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></span><span class="card-badge">4 กรณีพัสดุ</span></div>
+          <h3>ส่ง–รับงานสองพัสดุ</h3>
+          <p>แยกอำนาจคลังและขนส่งตามพัสดุ พร้อมลำดับเวลาเหตุการณ์จำลอง</p>
+          <div class="actions"><a href="parcel-trace.html">เปิด Parcel Trace <span aria-hidden="true">↗</span></a></div>
+        </article>
+      </div>
     </section>
   </main>
   <footer>
-    <nav class="wrapper foot" aria-label="ข้อมูลโครงการ">
+    <nav class="foot" aria-label="ข้อมูลโครงการ">
       <a href="EDIT_HTML_TH.md">เริ่มแก้ HTML สำหรับ Owner</a>
       <a href="README.md">คู่มือโครงการและผลทดลอง</a>
       <a href="REUSE_TH.md">สิทธิ์การใช้ซ้ำรายไฟล์</a>
-      <a href="https://github.com/kittisak-hanonn/hanonn-commerce-agent/releases/tag/v1.2.0">ดาวน์โหลดโครงการและชุดแก้ HTML รุ่น 1.2.0</a>
+      <a href="https://github.com/kittisak-hanonn/hanonn-commerce-agent/releases/tag/v1.2.1">ดาวน์โหลดโครงการและชุดแก้ HTML รุ่น 1.2.1</a>
     </nav>
   </footer>
 </body>

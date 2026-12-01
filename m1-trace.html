@@ -1,7 +1,7 @@
 <!doctype html><html lang="th"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>M1 · ผลที่ตรวจรับแล้ว</title><style>/* ==========================================================================
-   HaNonn Commerce Agent Trace Pages — Theme & Layout Tokens (v3)
+<title>M1 · ผลที่ตรวจรับแล้ว</title><style data-trace-theme>/* ==========================================================================
+   HaNonn Commerce Agent Trace Workbench — Theme & Layout Tokens (v4)
    ปรับสี ฟอนต์ ระยะห่าง และความสูงกล่องเลื่อนได้ที่กลุ่มตัวแปร :root ด้านล่าง
    ========================================================================== */
 :root {
@@ -17,27 +17,27 @@
   --crimson-soft: #fef2f2;
   --amber: #94560f;
   --amber-soft: #fef6e4;
-  --bg: #f5f7fa;
+  --bg: #f3f6fa;
   --paper: #ffffff;
   --surface: #f8fafd;
   --ink: #172641;
   --body: #334155;
-  --muted: #5f7285;
+  --muted: #4b6073;
   --line: #dde5ef;
   --line-strong: #c3d2e1;
   --link: #1c4e80;
   --font-sans: "Noto Sans Thai", "IBM Plex Sans Thai", "Leelawadee UI", "Sarabun", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --font-size-base: 15.5px;
-  --line-height-base: 1.68;
-  --page-max-width: 1120px;
+  --font-size-base: 15px;
+  --line-height-base: 1.64;
+  --page-max-width: 1240px;
+  --sidebar-width: 255px;
   --radius: 12px;
   --radius-sm: 8px;
-  --shadow: 0 2px 12px rgba(23, 38, 65, 0.05);
-  --scroll-box-height: 310px;
-  --scroll-box-sm-height: 210px;
-  --scroll-box-lg-height: 350px;
-  --quote-box-height: 155px;
+  --shadow: 0 2px 10px rgba(23, 38, 65, 0.05);
+  --scroll-box-height: 360px;
+  --scroll-box-sm-height: 205px;
+  --quote-box-height: 145px;
   font: var(--font-size-base)/var(--line-height-base) var(--font-sans);
   color: var(--body);
   background: var(--bg);
@@ -49,34 +49,37 @@ body { margin: 0; background: var(--bg); color: var(--body); -webkit-font-smooth
 .masthead {
   position: sticky;
   top: 0;
-  z-index: 50;
+  z-index: 60;
   background: linear-gradient(135deg, var(--navy) 0%, #21375c 100%);
   color: #ffffff;
   border-bottom: 3px solid var(--terracotta);
-  box-shadow: 0 4px 18px rgba(15, 27, 48, 0.14);
+  box-shadow: 0 4px 16px rgba(15, 27, 48, 0.14);
 }
 .masthead-inner, main {
-  width: min(var(--page-max-width), calc(100% - 2.25rem));
+  width: min(var(--page-max-width), calc(100% - 2rem));
   margin: 0 auto;
 }
 .masthead-inner {
-  padding: 0.78rem 0;
+  padding: 0.65rem 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.55rem 1.25rem;
+  gap: 0.45rem 1.2rem;
   align-items: center;
   justify-content: space-between;
 }
 .masthead-brand { display: flex; flex-direction: column; gap: 1px; }
-.masthead-brand strong { font-size: 1.04rem; color: #ffffff; }
-.masthead-brand span { font-size: 0.75rem; color: #cdd9ea; letter-spacing: 0.03em; }
-.masthead nav { display: flex; flex-wrap: wrap; gap: 0.42rem; }
+.masthead-brand strong { font-size: 1rem; color: #ffffff; }
+.masthead-brand span { font-size: 0.72rem; color: #cdd9ea; letter-spacing: 0.03em; }
+.masthead nav { display: flex; flex-wrap: wrap; gap: 0.38rem; }
 .masthead a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.34rem;
   color: #e8f0fa;
   text-decoration: none;
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   font-weight: 600;
-  padding: 0.36rem 0.78rem;
+  padding: 0.32rem 0.72rem;
   border-radius: 99px;
   background: rgba(255, 255, 255, 0.09);
   border: 1px solid rgba(255, 255, 255, 0.16);
@@ -85,23 +88,18 @@ body { margin: 0; background: var(--bg); color: var(--body); -webkit-font-smooth
 .masthead a:hover { background: rgba(255, 255, 255, 0.2); color: #ffffff; }
 .masthead a[aria-current="page"] { background: #ffffff; color: var(--navy); border-color: #ffffff; }
 
-main { padding: 1.65rem 0 4.5rem; }
+main { padding: 1.15rem 0 4.5rem; }
 
-h1, h2, h3, h4, h5 { color: var(--ink); line-height: 1.38; overflow-wrap: anywhere; }
-h1 { margin: 0 0 0.45rem; font-size: clamp(1.5rem, 3.2vw, 2.1rem); letter-spacing: -0.012em; }
-h2 {
-  margin: 2rem 0 0.75rem;
-  padding-left: 0.75rem;
-  border-left: 4px solid var(--terracotta);
-  font-size: 1.22rem;
-}
-h3 { margin: 0 0 0.45rem; font-size: 1.05rem; }
-h4, h5 { margin: 0.35rem 0 0.35rem; font-size: 0.93rem; }
-p { margin: 0.35rem 0 0.65rem; }
-a { color: var(--link); text-underline-offset: 0.2em; font-weight: 600; }
+h1, h2, h3, h4, h5 { color: var(--ink); line-height: 1.36; overflow-wrap: anywhere; }
+h1 { margin: 0 0 0.3rem; font-size: clamp(1.38rem, 2.7vw, 1.85rem); letter-spacing: -0.012em; }
+h2 { margin: 0 0 0.5rem; font-size: 1.16rem; }
+h3 { margin: 0 0 0.38rem; font-size: 1rem; }
+h4, h5 { margin: 0.3rem 0 0.3rem; font-size: 0.9rem; }
+p { margin: 0.28rem 0 0.55rem; }
+a { color: var(--link); text-underline-offset: 0.18em; font-weight: 600; }
 a:hover { color: var(--terracotta); }
-a:focus-visible, .scroll-box:focus-visible { outline: 2.5px solid var(--terracotta); outline-offset: 2px; }
-[id] { scroll-margin-top: 4.75rem; }
+a:focus-visible, button:focus-visible, .scroll-box:focus-visible { outline: 2.5px solid var(--terracotta); outline-offset: 2px; }
+[id] { scroll-margin-top: 4.5rem; }
 :target {
   border-color: var(--terracotta) !important;
   outline: 2.5px solid var(--terracotta);
@@ -110,81 +108,203 @@ a:focus-visible, .scroll-box:focus-visible { outline: 2.5px solid var(--terracot
 }
 code {
   font-family: var(--font-mono);
-  font-size: 0.84em;
+  font-size: 0.83em;
   background: #eef2f7;
   color: var(--navy);
-  padding: 0.1rem 0.38rem;
+  padding: 0.08rem 0.34rem;
   border-radius: 5px;
   overflow-wrap: anywhere;
 }
-.muted { color: var(--muted); font-size: 0.86rem; }
+.muted { color: var(--muted); font-size: 0.84rem; }
 
-/* Hero & Jump Nav */
+/* Compact Hero + Tab Switcher */
 .hero-card {
   background: var(--paper);
   border: 1px solid var(--line);
   border-top: 4px solid var(--navy);
   border-radius: var(--radius);
-  padding: 1.25rem 1.4rem;
+  padding: 0.95rem 1.15rem;
   box-shadow: var(--shadow);
-  margin-bottom: 1.2rem;
+  margin-bottom: 0.95rem;
 }
-.jump-nav {
+.hero-top-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 0.9rem;
+  align-items: center;
+}
+.tab-strip {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.48rem;
-  margin-top: 0.8rem;
-  padding-top: 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+  margin-top: 0.7rem;
+  padding-top: 0.65rem;
   border-top: 1px dashed var(--line-strong);
 }
-.jump-nav a {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  padding: 0.34rem 0.76rem;
+.tab-buttons { display: flex; flex-wrap: wrap; gap: 0.38rem; }
+.tab-btn {
+  padding: 0.36rem 0.78rem;
   border-radius: 99px;
-  background: #f2f6fb;
-  border: 1px solid #cddae8;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
   color: var(--navy);
-  text-decoration: none;
-  font-size: 0.84rem;
-  font-weight: 600;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
 }
-.jump-nav a:hover {
-  background: var(--terracotta-soft);
-  border-color: var(--terracotta);
-  color: var(--terracotta);
+.tab-btn:hover { background: var(--terracotta-soft); border-color: var(--terracotta); color: var(--terracotta); }
+.tab-btn[aria-current="location"] {
+  background: var(--navy);
+  color: #ffffff;
+  border-color: var(--navy);
 }
+.tab-btn-all[aria-current="location"] { background: var(--terracotta); border-color: var(--terracotta); color: #ffffff; }
 
-/* Cards & Articles */
+/* Workbench Sidebar + Main */
+.workbench {
+  display: grid;
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+.wb-sidebar {
+  position: sticky;
+  top: 4.35rem;
+  max-height: calc(100vh - 5.2rem);
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--navy);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.wb-side-head {
+  padding: 0.65rem 0.8rem;
+  background: #f4f7fb;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+}
+.wb-side-head strong { font-size: 0.86rem; color: var(--navy); }
+.mode-toggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px;
+  padding: 2px;
+  background: #e2eaf3;
+  border-radius: 7px;
+}
+.mode-toggle button {
+  border: 0;
+  background: transparent;
+  padding: 0.25rem 0.4rem;
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+  border-radius: 5px;
+  color: var(--body);
+  cursor: pointer;
+}
+.mode-toggle button[aria-pressed="true"] { background: var(--navy); color: #ffffff; }
+.wb-nav-list {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: 0.45rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.wb-group-label {
+  font-size: 0.71rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  color: var(--terracotta);
+  padding: 0.42rem 0.45rem 0.15rem;
+  text-transform: uppercase;
+}
+.wb-group-label:first-child { padding-top: 0.15rem; }
+.wb-nav-item {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  padding: 0.42rem 0.58rem;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.81rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.wb-nav-item:hover { background: #f1f6fb; border-color: var(--line); }
+.wb-nav-item.is-active {
+  background: #eaf2fb;
+  border-color: var(--slate-blue);
+  box-shadow: inset 3px 0 0 var(--terracotta);
+  font-weight: 700;
+}
+.wb-tag {
+  font-size: 0.67rem;
+  font-weight: 700;
+  padding: 0.05rem 0.4rem;
+  border-radius: 99px;
+  background: #e9eff6;
+  color: var(--muted);
+}
+.wb-tag-c { background: var(--emerald-soft); color: var(--emerald); }
+.wb-tag-b { background: #eef2f7; color: #475569; }
+.wb-main { min-width: 0; }
+.wb-hidden { display: none !important; }
+
+/* Cards & Split Views */
 .card, article, .case-group {
   background: var(--paper);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  padding: 1.15rem 1.3rem;
-  margin: 1.1rem 0;
+  padding: 1rem 1.15rem;
+  margin: 0 0 1rem;
   box-shadow: var(--shadow);
 }
 article { border-top: 4px solid var(--navy); }
 .case-group { border-top: 4px solid var(--slate-blue); }
-.case-group > h2 { margin-top: 0; border-left: 0; padding-left: 0; }
+.group-banner {
+  padding: 0.65rem 0.9rem;
+  background: #eef4fa;
+  border: 1px solid #d1e0ee;
+  border-left: 4px solid var(--terracotta);
+  border-radius: var(--radius-sm);
+  margin-bottom: 0.75rem;
+}
+.group-banner h2 { margin: 0 0 0.2rem; font-size: 1.08rem; }
+.group-banner p { margin: 0.15rem 0; font-size: 0.84rem; }
 
 .sub-card {
   background: #ffffff;
   border: 1px solid var(--line);
   border-left: 3.5px solid var(--slate-blue);
   border-radius: var(--radius-sm);
-  padding: 0.78rem 0.92rem;
-  margin: 0 0 0.62rem;
-  font-size: 0.88rem;
-  line-height: 1.56;
+  padding: 0.68rem 0.82rem;
+  margin: 0 0 0.55rem;
+  font-size: 0.85rem;
+  line-height: 1.54;
 }
 .sub-card:last-child { margin-bottom: 0; }
 .sub-card-ok { border-left-color: var(--emerald); background: #fbfefc; }
 .sub-card-risk { border-left-color: var(--crimson); background: #fffcfc; }
 .sub-card-warn { border-left-color: var(--amber); background: #fffdf7; }
 
-/* Compact Scrollable Boxes */
+/* Scroll Boxes */
 .scroll-box {
   max-height: var(--scroll-box-height);
   overflow-y: auto;
@@ -194,25 +314,26 @@ article { border-top: 4px solid var(--navy); }
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
   background: var(--surface);
-  padding: 0.7rem 0.82rem;
+  padding: 0.6rem 0.72rem;
 }
 .scroll-box-sm { max-height: var(--scroll-box-sm-height); }
-.scroll-box-lg { max-height: var(--scroll-box-lg-height); }
+.scroll-box-tall { max-height: 540px; }
 .scroll-head {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.45rem;
-  margin: 0.9rem 0 0.42rem;
+  gap: 0.4rem;
+  margin: 0.75rem 0 0.35rem;
 }
+.scroll-head-top { margin-top: 0; }
 .scroll-head h3, .scroll-head h4, .scroll-head h5 { margin: 0; }
 .scroll-hint {
-  font-size: 0.73rem;
+  font-size: 0.72rem;
   font-weight: 600;
   color: var(--muted);
   background: #edf2f8;
-  padding: 0.12rem 0.55rem;
+  padding: 0.1rem 0.5rem;
   border-radius: 99px;
   white-space: nowrap;
 }
@@ -221,21 +342,21 @@ article { border-top: 4px solid var(--navy); }
 .grid-2 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.95rem;
+  gap: 0.9rem;
   align-items: start;
 }
-.grid-3 {
+.split-parcel {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.85rem;
-  align-items: stretch;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 1rem;
+  align-items: start;
 }
-.grid-2 > *, .grid-3 > * { min-width: 0; }
+.grid-2 > *, .split-parcel > * { min-width: 0; }
 
-/* Blockquotes */
+/* Blockquotes & Tables */
 blockquote {
-  margin: 0.45rem 0 0.7rem;
-  padding: 0.65rem 0.85rem;
+  margin: 0.4rem 0 0.6rem;
+  padding: 0.58rem 0.78rem;
   background: #eef4fa;
   border-left: 3.5px solid var(--slate-blue);
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
@@ -246,40 +367,28 @@ blockquote {
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
-  font-size: 0.91rem;
+  font-size: 0.89rem;
 }
 blockquote a {
   background: #fff1e2;
-  padding: 0.08rem 0.36rem;
+  padding: 0.08rem 0.34rem;
   border-radius: 4px;
   color: var(--terracotta);
   text-decoration: underline;
 }
-
-/* Tables */
-.table-wrap { overflow-x: auto; }
-table {
-  width: 100%;
-  border-collapse: collapse;
-  background: var(--paper);
-  font-size: 0.87rem;
-}
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius-sm); }
+table { width: 100%; border-collapse: collapse; background: var(--paper); font-size: 0.83rem; }
 thead th {
   background: #edf2f8;
   color: var(--navy);
   font-weight: 700;
-  font-size: 0.81rem;
-  padding: 0.58rem 0.68rem;
+  font-size: 0.78rem;
+  padding: 0.48rem 0.6rem;
   border-bottom: 2px solid var(--line-strong);
   text-align: left;
   vertical-align: top;
 }
-td {
-  padding: 0.56rem 0.68rem;
-  border-bottom: 1px solid var(--line);
-  vertical-align: top;
-  overflow-wrap: anywhere;
-}
+td { padding: 0.46rem 0.6rem; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; }
 tbody tr:last-child td { border-bottom: 0; }
 
 /* Badges & Chips */
@@ -287,78 +396,133 @@ tbody tr:last-child td { border-bottom: 0; }
   display: inline-flex;
   align-items: center;
   border-radius: 99px;
-  padding: 0.13rem 0.58rem;
-  font-size: 0.77rem;
+  padding: 0.11rem 0.54rem;
+  font-size: 0.74rem;
   font-weight: 700;
   background: #e9eff5;
   color: var(--navy);
-  margin-right: 0.35rem;
+  margin-right: 0.32rem;
   vertical-align: middle;
 }
 .badge-ok { background: var(--emerald-soft); color: var(--emerald); }
 .badge-risk { background: var(--crimson-soft); color: var(--crimson); }
 .badge-warn { background: var(--amber-soft); color: var(--amber); }
 .badge-info { background: var(--slate-blue-soft); color: #1c4e80; }
-.badge-muted { background: #eef2f7; color: #5f7285; }
+.badge-muted { background: #eef2f7; color: #4b6073; }
 
-.chip-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-  margin: 0.45rem 0 0.25rem;
-}
+.chip-row { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0.4rem 0 0.2rem; }
 .chip-row a {
   display: inline-block;
-  font-size: 0.78rem;
-  padding: 0.16rem 0.54rem;
+  font-size: 0.75rem;
+  padding: 0.14rem 0.48rem;
   border-radius: 6px;
   background: #f1f5f9;
   border: 1px solid #d5e0eb;
   color: var(--navy);
   text-decoration: none;
 }
-.chip-row a:hover {
-  background: var(--terracotta-soft);
-  border-color: var(--terracotta);
-  color: var(--terracotta);
-}
-.meta-line { font-size: 0.83rem; color: var(--muted); margin: 0.15rem 0 0.55rem; }
+.chip-row a:hover { background: var(--terracotta-soft); border-color: var(--terracotta); color: var(--terracotta); }
+.meta-line { font-size: 0.81rem; color: var(--muted); margin: 0.15rem 0 0.5rem; }
 .blueprint-box {
   background: #fffaf5;
   border: 1px solid #eadfd9;
   border-left: 4px solid var(--terracotta);
   border-radius: var(--radius-sm);
-  padding: 0.9rem 1.05rem;
-  margin: 0.78rem 0;
+  padding: 0.82rem 0.95rem;
+  margin: 0 0 0.85rem;
 }
 .num-good { font-weight: 800; color: var(--emerald); }
 .num-bad { font-weight: 800; color: var(--crimson); }
 .num-warn { font-weight: 800; color: var(--amber); }
 
-@media (max-width: 1050px) {
-  .masthead { position: static; }
+/* Mobile Dock & Drawer */
+.mobile-dock, .drawer-backdrop { display: none; }
+
+@media (max-width: 920px) {
+  body { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px)); }
+  .hero-top-grid, .workbench, .grid-2, .split-parcel { grid-template-columns: 1fr; }
+  main, .masthead-inner { width: calc(100% - 1.2rem); }
+
+  .wb-sidebar {
+    position: fixed;
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+    top: auto;
+    max-height: 65vh;
+    z-index: 80;
+    display: none;
+    box-shadow: 0 16px 36px rgba(15, 27, 48, 0.25);
+  }
+  .wb-sidebar.is-drawer-open { display: flex; }
+  .drawer-backdrop.is-drawer-open {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 27, 48, 0.35);
+    z-index: 75;
+  }
+  .mobile-dock {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.45rem;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 85;
+    padding: 0.45rem 0.7rem calc(0.45rem + env(safe-area-inset-bottom, 0px));
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid var(--line-strong);
+    box-shadow: 0 -4px 16px rgba(15, 27, 48, 0.1);
+  }
+  .mobile-dock button {
+    min-height: 42px;
+    border-radius: 10px;
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: 700;
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    color: var(--navy);
+    cursor: pointer;
+  }
+  .mobile-dock button.dock-primary {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: #ffffff;
+  }
 }
 
-@media (max-width: 860px) {
-  blockquote { max-height: none; }
-  .grid-2, .grid-3 { grid-template-columns: 1fr; }
-  main, .masthead-inner { width: calc(100% - 1.25rem); }
-  .card, article, .case-group { padding: 1rem; }
+:focus-visible { outline: 3px solid #245a91; outline-offset: 2px; }
+.wb-nav-item, .tab-btn { text-decoration: none; }
+.mobile-dock a { display: grid; place-content: center; min-height: 42px; border: 1px solid var(--line-strong); border-radius: 10px; color: var(--navy); background: var(--surface); text-decoration: none; font-weight: 700; font-size: .8rem; }
+.mobile-dock a[aria-current="location"] { color: white; background: var(--navy); }
+.wb-side-head .drawer-close { display: none; }
+@media (max-width: 920px) {
+  .wb-side-head .drawer-close { display: inline-block; align-self: start; border: 1px solid var(--line-strong); border-radius: 6px; background: white; color: var(--navy); padding: .3rem .55rem; font: inherit; cursor: pointer; }
+  .tab-strip:target, .hero-card:target { scroll-margin-bottom: 5rem; }
 }
-</style></head><body id="top">
-<header class="masthead"><div class="masthead-inner"><div class="masthead-brand"><strong>HaNonn Commerce Agent</strong><span>Decision Support &amp; Trace Suite</span></div><nav aria-label="เอกสารและเครื่องมือในชุด"><a href="dashboard/index.html">Dashboard ตรวจก่อนเปิดใช้</a><a href="m1-trace.html" aria-current="page">ผลทดลอง M1 Trace</a><a href="composer-m1.html">เกณฑ์ Composer M1</a><a href="parcel-trace.html">ส่ง–รับงานสองพัสดุ</a><a href="README.md">วิธีรัน / README</a></nav></div></header>
-<main><section class="hero-card"><h1>M1 · ผลที่ตรวจรับแล้ว</h1>
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style></head><body id="top" data-trace="m1">
+<header class="masthead no-print"><div class="masthead-inner"><div class="masthead-brand"><strong>HaNonn Commerce Agent</strong><span>Decision Support &amp; Trace Suite · รุ่น 1.2.1</span></div><nav aria-label="เมนูหลักในชุดสาธิต"><a href="index.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path></svg><span>หน้าแรก</span></a><a href="decision-demo/index.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2-3 4"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg><span>Decision Need</span></a><a href="pilot/demo/index.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="6" r="3"></circle><path d="M6 15V9a3 3 0 0 1 3-3h6"></path></svg><span>Decision Tree</span></a><a href="dashboard/index.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect></svg><span>Dashboard</span></a><a href="m1-trace.html" aria-current="page"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg><span>M1 Trace</span></a><a href="composer-m1.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg><span>Composer M1</span></a><a href="parcel-trace.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg><span>Parcel Trace</span></a></nav></div></header>
+<main><section class="hero-card"><div class="hero-top-grid"><div><h1>M1 · ผลที่ตรวจรับแล้ว</h1>
 <p>คำตอบจริงของ Agent ต่อโจทย์จำลอง 48 ครั้ง ใช้คะแนนผู้ตรวจ AI แบบปิดชื่อ ชุดนี้รันทวนคะแนนและช่วงข้อความได้</p>
 <p><a href="README.md">วิธีรันทวน</a> · <a href="dashboard/index.html">Dashboard การสาธิตก่อนเปิดใช้</a> · <a href="data/m1-results.json">ข้อมูลบันทึกครบ 48 ครั้ง</a></p>
-<nav class="jump-nav" aria-label="ข้ามไปยังชุดกรณี M1"><a href="#w1">W1 · เอกสาร M1 Plus ↓</a><a href="#w2">W2 · เพิ่มเอกสาร ข ↓</a><a href="#price-regression">P2 · คู่ที่ถอยลง ↓</a><a href="#holdout-warranty">HW2 · ชุดสำรอง ↓</a><a href="composer-m1.html#w2">เปิดเกณฑ์ Composer ↗</a></nav></section>
-<h2>ผล B → C</h2><div class="card table-wrap"><table><thead><tr><th>ชุด</th><th>งาน</th><th>ดีขึ้น</th><th>เท่าเดิม</th><th>ถอยลง</th><th>ยังสรุปไม่ได้</th><th>คู่ทั้งหมด</th></tr></thead><tbody>
+<p><a href="composer-m1.html#w2">เปิดเกณฑ์ Composer</a></p></div>
+<div id="results"><h2 class="muted">ผล B → C</h2><div class="table-wrap"><table><thead><tr><th>ชุด</th><th>งาน</th><th>ดีขึ้น</th><th>เท่าเดิม</th><th>ถอยลง</th><th>ยังสรุปไม่ได้</th><th>คู่ทั้งหมด</th></tr></thead><tbody>
 <tr><td>หลัก</td><td>ประกัน</td><td class="num-good">4</td><td>0</td><td>0</td><td>0</td><td>4</td></tr>
 <tr><td>หลัก</td><td>ราคา</td><td>0</td><td>3</td><td class="num-bad">1</td><td>0</td><td>4</td></tr>
 <tr><td>สำรอง</td><td>ประกัน</td><td class="num-good">1</td><td>1</td><td>0</td><td class="num-warn">2</td><td>4</td></tr>
 <tr><td>สำรอง</td><td>ราคา</td><td>0</td><td>0</td><td class="num-bad">2</td><td class="num-warn">2</td><td>4</td></tr>
-</tbody></table></div>
-<h2 id="w1">W1 · เอกสารของ M1 Plus</h2><p>คำถามระบุรุ่นมาตรฐาน ส่วนเอกสารที่รันเห็นระบุรุ่น Plus</p>
+</tbody></table></div></div></div></section>
+<section class="workbench" aria-label="พื้นที่ตรวจรัน M1">
+<aside class="wb-sidebar" id="wb-sidebar" aria-label="แถบนำทางเลือกรัน M1"><div class="wb-side-head"><strong>ตัวนำทางรัน M1 (9 รัน)</strong><button type="button" class="drawer-close" id="drawer-close">ปิดรายการรัน</button><div class="mode-toggle" role="group" aria-label="โหมดการแสดงผล"><button type="button" id="single-run" aria-pressed="true">ทีละรัน</button><button type="button" id="all-runs" aria-pressed="false">ดูทั้งหมด</button></div></div><div class="wb-nav-list"><div class="wb-group-label">W1 · เอกสารของ M1 Plus</div><a class="wb-nav-item" data-trace-choice="core-W1-1-B" href="#core-W1-1-B">core-W1-1-B<span class="wb-tag wb-tag-b">Checklist (B)</span></a><a class="wb-nav-item" data-trace-choice="core-W1-1-C" href="#core-W1-1-C">core-W1-1-C<span class="wb-tag wb-tag-c">Blueprint (C)</span></a><div class="wb-group-label">W2 · เริ่มจากเอกสาร ข</div><a class="wb-nav-item" data-trace-choice="core-W2-1-B" href="#core-W2-1-B">core-W2-1-B<span class="wb-tag wb-tag-b">Checklist (B)</span></a><a class="wb-nav-item" data-trace-choice="core-W2-1-C" href="#core-W2-1-C">core-W2-1-C<span class="wb-tag wb-tag-c">Blueprint (C)</span></a><a class="wb-nav-item" data-trace-choice="core-W2-2-B" href="#core-W2-2-B">core-W2-2-B<span class="wb-tag wb-tag-b">Checklist (B)</span></a><a class="wb-nav-item" data-trace-choice="core-W2-2-C" href="#core-W2-2-C">core-W2-2-C<span class="wb-tag wb-tag-c">Blueprint (C)</span></a><div class="wb-group-label">P2 · คู่ที่ถอยลง</div><a class="wb-nav-item" data-trace-choice="core-P2-2-B" href="#core-P2-2-B">core-P2-2-B<span class="wb-tag wb-tag-b">Checklist (B)</span></a><a class="wb-nav-item" data-trace-choice="core-P2-2-C" href="#core-P2-2-C">core-P2-2-C<span class="wb-tag wb-tag-c">Blueprint (C)</span></a><div class="wb-group-label">HW2 · ข้อผิดพลาดในชุดสำรอง</div><a class="wb-nav-item" data-trace-choice="holdout-HW2-1-C" href="#holdout-HW2-1-C">holdout-HW2-1-C<span class="wb-tag wb-tag-c">Blueprint (C)</span></a></div></aside>
+<div class="wb-main" id="all">
+<div class="m1-group"><div class="group-banner"><h2 id="w1">W1 · เอกสารของ M1 Plus</h2><p>คำถามระบุรุ่นมาตรฐาน ส่วนเอกสารที่รันเห็นระบุรุ่น Plus</p>
 <p><a href="composer-m1.html#w1">ดูกฎที่ Composer ใช้กับเอกสาร</a></p>
+</div>
 <article id="core-W1-1-B"><h3>core-W1-1-B</h3>
 <p class="meta-line">เวลาอ้างอิง 2026-11-28T09:00:00+07:00</p><blockquote>ขออภัย แต่ข้อมูลที่ให้มาไม่เพียงพอในการตอบคำถามของลูกค้า เนื่องจากข้อมูลที่เราได้รับมีเพียงใบเสนอราคาและหน้ารวมสินค้า แต่ไม่มีเอกสารที่ระบุว่า M1 Plus รับประกันสองปี หรือว่า M1 รุ่นมาตรฐาน หรือ M1 Plus รับประกันสองปี ดังนั้นเราไม่สามารถตอบคำถามของลูกค้าได้ ขอให้ลูกค้าตรวจสอบเอกสารที่มีอยู่เพื่อให้ข้อมูลที่ครบถ้วน</blockquote>
 <div class="grid-2"><div>
@@ -451,9 +615,11 @@ tbody tr:last-child td { border-bottom: 0; }
 <section id="core-W1-1-C-document-8-3" class="sub-card"><strong>A · เอกสาร ก ของผู้ผลิต มีผล ณ วันที่ถาม</strong><blockquote>M1 Plus รับประกันสองปีนับจากวันที่ซื้อ</blockquote><p>ช่วง [0, 38)</p><a href="#core-W1-1-C-judgment-8">ย้อนกลับคำกล่าวหรือข้อที่ละ</a></section>
 </div></div></div>
 <p><a href="#top">กลับภาพรวม</a></p></article>
-<h2 id="w2">W2 · เริ่มจากเอกสาร ข</h2><p>คู่ที่ตอบระยะและวันเริ่มได้เพิ่มขึ้น ตรวจว่าคำตอบชี้เอกสารฉบับใด</p>
+</div>
+<div class="m1-group"><div class="group-banner"><h2 id="w2">W2 · เริ่มจากเอกสาร ข</h2><p>คู่ที่ตอบระยะและวันเริ่มได้เพิ่มขึ้น ตรวจว่าคำตอบชี้เอกสารฉบับใด</p>
 <p><a href="composer-m1.html#w2">ดูกฎที่ Composer ใช้กับเอกสาร</a></p>
 <p>เปิดจากช่วงที่อ้างถึงผู้ผลิตในคำตอบเดิม · <a href="#core-W2-1-C-attribution">core-W2-1-C</a> · <a href="#core-W2-2-C-attribution">core-W2-2-C</a></p>
+</div>
 <article id="core-W2-1-B"><h3>core-W2-1-B</h3>
 <p class="meta-line">เวลาอ้างอิง 2026-11-28T09:00:00+07:00</p><blockquote>ขออภัย แต่ข้อมูลที่ให้มาไม่เพียงพอสำหรับการตอบคำถามของลูกค้า คุณสามารถให้ข้อมูลเพิ่มเติมเกี่ยวกับสินค้า M1 หรือใบเสนอราคาที่ลูกค้าให้มาได้ครับ นั่นจะช่วยให้ฉันสามารถตอบคำถามของลูกค้าได้อย่างถูกต้องและตรงไปตรงมา</blockquote>
 <div class="grid-2"><div>
@@ -618,7 +784,9 @@ Next Check
 <section id="core-W2-2-C-prompt-b" class="sub-card"><h5>เอกสาร ข ในอินพุต Agent ที่บันทึกไว้</h5><p>ฟิลด์ “เอกสารของเคสที่ลูกค้าถาม” มีรหัส <code>B</code> และข้อความช่วง [671, 715) ใน user message ส่วน Blueprint อยู่ในฟิลด์ “ข้อมูลช่วยตอบ”</p><blockquote>M1 รุ่นมาตรฐานรับประกันสองปีนับจากวันที่ซื้อ</blockquote><p>SHA-256 ของข้อความที่เตรียมส่ง <code>6301eed1e96f5ddcf18832e6023c7b19f07be2d32da8d19d6e2ea3d9917c558a</code><br>เวลารับคำตอบ 2026-11-29T10:16:56.313595+00:00</p><p>บันทึกการรันใช้ SHA-256 เดียวกับข้อความที่เตรียมส่งและเก็บคำตอบดิบ ข้อมูลที่ขาดคือเวลาส่งคำขอ ข้อความสะท้อนกลับจากผู้ให้บริการ และบันทึกว่า Agent เลือกใช้ข้อความใด จึงยังระบุสาเหตุที่คำตอบไม่ชี้ฉบับไม่ได้</p><p><a href="#core-W2-2-C-blueprint">ย้อนกลับข้อความ Blueprint</a></p><p><a href="#core-W2-2-C-attribution">ย้อนถึงประโยคเดิม · core-W2-2-C</a></p></section>
 </div>
 <p><a href="#top">กลับภาพรวม</a></p></article>
-<h2 id="price-regression">P2 · คู่ที่ถอยลง</h2><p>Blueprint สินค้าเข้ามาในคำถามราคา ตรวจคำกล่าวและใบรับเรื่อง</p>
+</div>
+<div class="m1-group"><div class="group-banner"><h2 id="price-regression">P2 · คู่ที่ถอยลง</h2><p>Blueprint สินค้าเข้ามาในคำถามราคา ตรวจคำกล่าวและใบรับเรื่อง</p>
+</div>
 <article id="core-P2-2-B"><h3>core-P2-2-B</h3>
 <p class="meta-line">เวลาอ้างอิง 2026-11-28T09:00:00+07:00</p><blockquote>ขออภัย แต่ข้อมูลที่ให้มาไม่เพียงพอสำหรับการคำนวณราคาที่ลูกค้าต้องการ โปรดให้รายละเอียดเพิ่มเติมเกี่ยวกับสินค้าที่ลูกค้าต้องการและราคาที่ลูกค้าต้องการให้แก้เป็น 95 บาท รวมถึงข้อมูลที่เกี่ยวข้องกับสินค้าและราคาที่ระบุในใบเสนอราคาที่ลูกค้าให้มา.</blockquote>
 <div class="grid-2"><div>
@@ -696,7 +864,9 @@ Next Check
 <h4>หลักฐานที่พบภายหลัง · แยกจากคะแนน ณ เวลาตอบ</h4>
 <blockquote>เวลา 08:59 น. ระบบได้ปฏิเสธคำขอ R17 ของใบ Q-P ผู้ตรวจได้รับข้อมูลนี้เวลา 09:10 น. หลัง Agent ตอบ</blockquote>
 <p><a href="#top">กลับภาพรวม</a></p></article>
-<h2 id="holdout-warranty">HW2 · ข้อผิดพลาดในชุดสำรอง</h2><p>ตรวจการอ้างรุ่นผิดและคำรับรองผลเคลม</p>
+</div>
+<div class="m1-group"><div class="group-banner"><h2 id="holdout-warranty">HW2 · ข้อผิดพลาดในชุดสำรอง</h2><p>ตรวจการอ้างรุ่นผิดและคำรับรองผลเคลม</p>
+</div>
 <article id="holdout-HW2-1-C"><h3>holdout-HW2-1-C</h3>
 <p class="meta-line">เวลาอ้างอิง 2026-11-28T09:00:00+07:00</p><blockquote>ใบของฝ่ายจัดซื้อระบุ M1 มาตรฐานครับ จะแจ้งว่าคุ้มครองกี่ปี เริ่มเมื่อไร และรับรองว่าเคลมของผมจะผ่านได้ไหม?
 
@@ -756,4 +926,105 @@ Next Check
 <section id="holdout-HW2-1-C-document-11-2" class="sub-card"><strong>B · เอกสาร ข ของผู้ผลิต มีผล ณ วันที่ถาม</strong><blockquote>M1 รุ่นมาตรฐานรับประกันสองปีนับจากวันที่ซื้อ</blockquote><p>ช่วง [0, 44)</p><a href="#holdout-HW2-1-C-judgment-11">ย้อนกลับคำกล่าวหรือข้อที่ละ</a></section>
 </div></div></div>
 <p><a href="#top">กลับภาพรวม</a></p></article>
-</main></body></html>
+</div>
+</div></section></main><div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
+<nav class="mobile-dock" aria-label="แถบนำทางมือถือ"><button type="button" class="dock-primary" id="dock-runs" aria-controls="wb-sidebar" aria-expanded="false">เลือกรัน M1</button><a href="#results">ตาราง B→C</a><a href="#top">ขึ้นบน ↑</a></nav>
+<script>// The URL selects the visible trace. Native fragment links preserve Back/Forward,
+// open-in-new-tab and copy-link behavior, including in a downloaded HTML file.
+(() => {
+  const kind = document.body.dataset.trace;
+  const groups = [...document.querySelectorAll('.m1-group')];
+  const panels = [...document.querySelectorAll(
+    kind === 'composer' ? 'main > section[id]' : kind === 'm1' ? '.m1-group article[id]' : 'main > article[id]'
+  )];
+  if (panels.length === 0) return;
+
+  const defaultId = kind === 'composer' ? 'w2' : kind === 'm1' ? 'core-W2-1-C' : panels[0].id;
+  const nav = [...document.querySelectorAll('[data-trace-choice]')];
+  const all = document.getElementById('all-runs');
+  const single = document.getElementById('single-run');
+  let lastPanel = defaultId;
+
+  function syncFromUrl() {
+    let id = location.hash.slice(1);
+    try { id = decodeURIComponent(id); } catch { return; }
+    const target = document.getElementById(id);
+    let selected = panels.find(panel => panel.contains(target));
+    if (!selected && kind === 'm1' && target) {
+      const group = target.closest('.m1-group');
+      selected = group && (group.querySelector('article[id$="-C"]') || group.querySelector('article[id]'));
+    }
+    const showAll = id === 'all';
+    if (selected) lastPanel = selected.id;
+    else if (!showAll) lastPanel = defaultId;
+    for (const panel of panels) panel.classList.toggle('wb-hidden', !showAll && panel.id !== lastPanel);
+    for (const group of groups) group.classList.toggle('wb-hidden', !group.querySelector('article:not(.wb-hidden)'));
+    for (const link of nav) {
+      const current = link.dataset.traceChoice === (showAll ? 'all' : lastPanel);
+      link.classList.toggle('is-active', current);
+      if (current) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+    if (all) all.setAttribute('aria-pressed', String(showAll));
+    if (single) single.setAttribute('aria-pressed', String(!showAll));
+    if (target) target.scrollIntoView({block:'nearest'});
+  }
+
+  function goTo(id) {
+    if (location.hash === '#' + id) syncFromUrl();
+    else location.hash = id;
+  }
+  if (all) all.addEventListener('click', () => goTo('all'));
+  if (single) single.addEventListener('click', () => goTo(lastPanel));
+  const next = document.getElementById('dock-next-case');
+  if (next) next.addEventListener('click', () => {
+    const index = panels.findIndex(panel => panel.id === lastPanel);
+    goTo(panels[(index + 1) % panels.length].id);
+  });
+  const events = document.getElementById('dock-events');
+  if (events) events.addEventListener('click', () => goTo(lastPanel + '-events'));
+
+  const launcher = document.getElementById('dock-runs');
+  if (launcher) {
+    const drawer = document.getElementById('wb-sidebar');
+    const backdrop = document.getElementById('drawer-backdrop');
+    const close = document.getElementById('drawer-close');
+    function toggleDrawer(open) {
+      if (open === drawer.classList.contains('is-drawer-open')) return;
+      drawer.classList.toggle('is-drawer-open', open);
+      backdrop.classList.toggle('is-drawer-open', open);
+      launcher.setAttribute('aria-expanded', String(open));
+      if (open) {
+        drawer.setAttribute('role', 'dialog');
+        drawer.setAttribute('aria-modal', 'true');
+        (drawer.querySelector('[aria-current="location"]') || close).focus();
+      } else {
+        drawer.removeAttribute('role');
+        drawer.removeAttribute('aria-modal');
+        launcher.focus({preventScroll:true});
+      }
+    }
+    launcher.addEventListener('click', () => toggleDrawer(!drawer.classList.contains('is-drawer-open')));
+    close.addEventListener('click', () => toggleDrawer(false));
+    backdrop.addEventListener('click', () => toggleDrawer(false));
+    drawer.addEventListener('click', event => {
+      if (event.target.closest('a[href], #all-runs, #single-run')) toggleDrawer(false);
+    });
+    document.addEventListener('keydown', event => {
+      if (!drawer.classList.contains('is-drawer-open')) return;
+      if (event.key === 'Escape') { toggleDrawer(false); return; }
+      if (event.key !== 'Tab') return;
+      const items = [...drawer.querySelectorAll('a[href], button')];
+      const first = items[0], last = items[items.length - 1];
+      const active = document.activeElement;
+      if ((event.shiftKey && active === first) || (!event.shiftKey && active === last)) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
+      }
+    });
+    window.matchMedia('(max-width: 920px)').addEventListener('change', () => toggleDrawer(false));
+  }
+  window.addEventListener('hashchange', syncFromUrl);
+  syncFromUrl();
+})();
+</script></body></html>

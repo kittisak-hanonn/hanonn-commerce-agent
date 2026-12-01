@@ -44,6 +44,21 @@ class EditKitTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "new staging directory"):
                 kit.stage(changed, dest)
 
+    def test_trace_theme_is_portable_and_edits_remain_consistent(self):
+        files = self.original()
+        style = "trace_ui/trace.css"
+        first = self.base[style]
+        updated = first + b"\n.trace-stage { margin-bottom: 1em; }\n"
+        files[style] = updated
+        changed, warnings = kit.validate(self.base, files)
+        self.assertEqual(set(changed), {style, "m1-trace.html", "parcel-trace.html"})
+        self.assertEqual(warnings, [])
+        for name in ("m1-trace.html", "parcel-trace.html"):
+            self.assertIn(b"<style data-trace-theme>" + updated + b"</style>", changed[name])
+        files["m1-trace.html"] = files["m1-trace.html"].replace(first, first + b"\na { padding: 0; }")
+        with self.assertRaisesRegex(ValueError, "Conflicting edits"):
+            kit.validate(self.base, files)
+
     def test_stale_base_broken_navigation_and_modified_evidence_are_rejected(self):
         for name, updated, reason in (
             (kit.STAMP, b"old", "release checkout"),
