@@ -16,8 +16,8 @@
   },
   "README.md": {
     "category": "documentation",
-    "bytes": 16756,
-    "sha256": "7e9a964a4ea750ebb657819f792634c27f3d5df1419f5c22ee2cb70b69c6c9de"
+    "bytes": 20217,
+    "sha256": "a9713f99e836c7ec60a986d853ada8c0480f1aa64e59a77dc77ae26165510f8c"
   },
   "RESEARCH_TH.md": {
     "category": "documentation",
@@ -31,8 +31,8 @@
   },
   "REUSE_TH.md": {
     "category": "file-level rights and permissions",
-    "bytes": 7380,
-    "sha256": "bbd9bd389ac1afb1ccacce8a73b282712849c82c05ec84cbd951ad62301135a0"
+    "bytes": 9870,
+    "sha256": "cf6d2c2fa6bef2ccf631fecf14110aee63609fa33fc3efd668597caa4ea2c64b"
   },
   "composer-m1.html": {
     "category": "selected M1 source and rule observations",
@@ -94,10 +94,35 @@
     "bytes": 4176,
     "sha256": "31d04558bc99b822cacfe907ea36e1db415a700439431e11f6545c7028cdf407"
   },
+  "examples/customer/M1-v2.html": {
+    "category": "simulated customer document",
+    "bytes": 7096,
+    "sha256": "6921d99082d73a16150be687102c402e36aeadc77d29aa713c78c8f5b65f5959"
+  },
+  "examples/customer/M1-v2.pdf": {
+    "category": "simulated customer document",
+    "bytes": 65544,
+    "sha256": "18d2f4bf73141a6990e3b572408bd5f403b2292b4b942ee5b5c08eeb865ed911"
+  },
+  "examples/customer/Q7-v2.html": {
+    "category": "simulated customer document",
+    "bytes": 8233,
+    "sha256": "e326f28388bfb1f36110f5c221be28a5770a83292e738cdf97fd2d3c99e8abed"
+  },
+  "examples/customer/Q7-v2.pdf": {
+    "category": "simulated customer document",
+    "bytes": 71883,
+    "sha256": "dc808f975ec45d0fa99cee294fe2b82ef7165911bc888f5588e52f498715826d"
+  },
   "gate.py": {
     "category": "code",
     "bytes": 19170,
     "sha256": "916f57ec7eb7ea575d4c12340ba8e6314b7a34eab6eaea1a70ee0cb25981c65d"
+  },
+  "index.html": {
+    "category": "demo landing page",
+    "bytes": 8516,
+    "sha256": "b7237864d74f7b7920f343fbcffbdc94d7bb275777d0c421b0d8591a67766873"
   },
   "m1-trace.html": {
     "category": "generated review",
@@ -113,6 +138,46 @@
     "category": "code",
     "bytes": 25359,
     "sha256": "8d0913101352d4f66411326fb079f255fd706e0b35c24a3fe7bbcb7d96703692"
+  },
+  "pilot/demo/deposit.html": {
+    "category": "read-only Decision Tree demo",
+    "bytes": 7206,
+    "sha256": "ac08eaa723307493c23874b91d7820b62d4a5b4584e506b4d73a05fbffea1773"
+  },
+  "pilot/demo/index.html": {
+    "category": "read-only Decision Tree demo",
+    "bytes": 10952,
+    "sha256": "46cad88e5f0a4b532aa96be6f735daf468a4aa248377d9369dc915c542443fe5"
+  },
+  "pilot/demo/registration.html": {
+    "category": "read-only Decision Tree demo",
+    "bytes": 8744,
+    "sha256": "1490f479b1457cebebb6a899380837184cbca17ceb79b3aade9126118d5e4092"
+  },
+  "pilot/demo/review.html": {
+    "category": "read-only Decision Tree demo",
+    "bytes": 15085,
+    "sha256": "74040feb95cb292ac1fdb21dd0cf09e5a954b8996116e6531c5e5845868ae6b7"
+  },
+  "pilot/demo/warranty.html": {
+    "category": "read-only Decision Tree demo",
+    "bytes": 8435,
+    "sha256": "ad7af03f8471a93caae276f9a3778ee260a7b2dc37eee8d8136b9659e6ca1175"
+  },
+  "pilot/style.css": {
+    "category": "read-only Decision Tree demo",
+    "bytes": 2179,
+    "sha256": "0c636e48fb92a2f680afddfedcd0727e0bdd876da9e2430f00becf206757035e"
+  },
+  "pilot/tree-navigation.js": {
+    "category": "read-only Decision Tree demo",
+    "bytes": 1078,
+    "sha256": "0a2e9fa7e63772471ba03d15df1c0ff11c0e9132dd57323b38be8e46db60b47a"
+  },
+  "pilot/tree.css": {
+    "category": "read-only Decision Tree demo",
+    "bytes": 5634,
+    "sha256": "d2387eb4a3d9d54c66340d1ba6888c216f1820ecab52cada65217521bd8d681b"
   },
   "public_results.py": {
     "category": "code",

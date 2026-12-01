@@ -1,0 +1,28 @@
+:root { color-scheme: light; --ink: #193734; --green: #075f53; --line: #cadbd6; --muted: #48605b; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #f5f8f5; color: var(--ink); font: 16px/1.65 "Leelawadee UI", "Noto Sans Thai", system-ui, sans-serif; }
+header { border-bottom: 1px solid var(--line); background: #fff; }
+nav, main { max-width: 69rem; margin: auto; padding: 1rem clamp(1rem, 3.5vw, 2.4rem); }
+nav, .actions { display: flex; flex-wrap: wrap; gap: .55rem 1rem; align-items: center; }
+nav strong { margin-right: auto; }
+main { padding-block: 1.5rem 3rem; }
+h1, h2, h3 { margin: .4rem 0; line-height: 1.4; }
+h1 { font-size: clamp(1.7rem, 4vw, 2.35rem); }
+h2 { font-size: 1.24rem; } h3 { font-size: 1.03rem; }
+p, ul, ol { margin: .5rem 0; } ul, ol { padding-inline-start: 1.6rem; }
+a { color: var(--green); text-underline-offset: .2em; }
+.layout { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+section, details { border: 1px solid var(--line); padding: 1rem 1.15rem; border-radius: .65rem; background: white; margin: .85rem 0; min-width: 0; overflow-wrap: anywhere; }
+.layout section { margin-bottom: 0; }
+.reply { border-left: 3px solid #487e70; padding: .7rem 1rem; background: #edf6f1; white-space: pre-wrap; }
+.warning { color: #783c0b; border-left: 3px solid #b6621b; padding: .5rem .8rem; background: #fff4e5; }
+small, .meta { color: var(--muted); }
+button, select, input, textarea { font: inherit; max-width: 100%; }
+input, select, textarea { padding: .4rem .55rem; border: 1px solid #849c91; border-radius: .3rem; background: white; color: var(--ink); }
+button { border: 1px solid var(--green); border-radius: .3rem; background: var(--green); color: white; cursor: pointer; padding: .4rem .85rem; min-height: 2.65rem; }
+nav button { background: white; color: var(--green); }
+:focus-visible, :target { outline: 3px solid #b45c10; outline-offset: 3px; }
+.record { margin-block: .7rem; padding: .55rem 0; border-bottom: 1px solid var(--line); }
+label { display: inline-block; }
+form { margin: .45rem 0; } nav form { margin: 0; }
+@media(max-width: 740px) { .layout { grid-template-columns: 1fr; gap: 0; } nav strong { flex-basis: 100%; } }
