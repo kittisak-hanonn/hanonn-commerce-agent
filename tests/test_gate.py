@@ -26,6 +26,13 @@ def result(case, role, need, view="at_reply"):
 
 
 class ReleaseGateTest(unittest.TestCase):
+    def test_alternatives_are_values_in_an_array_not_characters_in_a_string(self):
+        data = fixture()
+        rule = next(r for r in data["rules"] if r["value_type"] == "string")
+        rule["alternatives"] = "AB"
+        with self.assertRaisesRegex(ValueError, "distinct example values"):
+            review(data)
+
     @classmethod
     def setUpClass(cls):
         cls.cases = cases(review(fixture()))

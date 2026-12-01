@@ -78,7 +78,14 @@ def audit_instant(value):
 def audit(events, job, cutoff):
     """Establish which linked proof each Agent received, at the reply cutoff."""
     cutoff_at = audit_instant(cutoff)
-    records = {event["id"]: event for event in events if event["job"] == job}
+    records = {}
+    for event in events:
+        if event["job"] != job:
+            continue
+        identifier = event["id"]
+        if identifier in records and records[identifier] != event:
+            raise ValueError(f"Conflicting parcel events with the same ID: {identifier}")
+        records[identifier] = event
     times = {identifier: audit_instant(event["time"]) for identifier, event in records.items()}
     findings = []
     for stage, (parcel, authority, _) in NEEDS.items():

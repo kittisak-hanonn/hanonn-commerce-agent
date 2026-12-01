@@ -1,4 +1,9 @@
 {
+  ".gitattributes": {
+    "category": "distribution settings",
+    "bytes": 58,
+    "sha256": "7c03187eed2b3b3373ac22aeac934cf45b09dc185d6ae692ba108adc8bc2a3b4"
+  },
   "ARCHITECTURE_TH.md": {
     "category": "documentation",
     "bytes": 5801,
@@ -9,15 +14,20 @@
     "bytes": 6050,
     "sha256": "9a13a131e7680f4f4086c11427f22416609b5ce5922cb05326eb59432c7a1779"
   },
+  "EDIT_HTML_TH.md": {
+    "category": "documentation",
+    "bytes": 9661,
+    "sha256": "58c010275fc275fe02eeb1740d3796c238b7ba8958cf5d4ff7f1f59b824df37d"
+  },
   "LICENSE-MIT.txt": {
     "category": "license for specified Commerce code",
-    "bytes": 1369,
-    "sha256": "a5798c733f1792f2454a6062723c25bab09f0ccb8e74c3f32501feea9ffe00ca"
+    "bytes": 1451,
+    "sha256": "01b69a3e4df7e6ac504d0fc8a810aa400643e420abcb0d3042b28130e77c1e1a"
   },
   "README.md": {
     "category": "documentation",
-    "bytes": 20217,
-    "sha256": "a9713f99e836c7ec60a986d853ada8c0480f1aa64e59a77dc77ae26165510f8c"
+    "bytes": 23572,
+    "sha256": "9e5cbf2d4d05fbe624a19ec9ba7ddf038d1dd46e4be5e298860223938f696683"
   },
   "RESEARCH_TH.md": {
     "category": "documentation",
@@ -31,8 +41,8 @@
   },
   "REUSE_TH.md": {
     "category": "file-level rights and permissions",
-    "bytes": 9870,
-    "sha256": "cf6d2c2fa6bef2ccf631fecf14110aee63609fa33fc3efd668597caa4ea2c64b"
+    "bytes": 14001,
+    "sha256": "ea3ee893b3b6c74a4c3088d8382418ab8a6c027139460112ac424a747d09df46"
   },
   "composer-m1.html": {
     "category": "selected M1 source and rule observations",
@@ -94,35 +104,110 @@
     "bytes": 4176,
     "sha256": "31d04558bc99b822cacfe907ea36e1db415a700439431e11f6545c7028cdf407"
   },
+  "decision-demo/guide.css": {
+    "category": "stylesheet",
+    "bytes": 1203,
+    "sha256": "36d2932ec6218c282ca47494c73c27124aee6bdd488a1a5037a4ccf020a54dc5"
+  },
+  "decision-demo/index.html": {
+    "category": "demonstration",
+    "bytes": 2859,
+    "sha256": "f096450ac8b0dc1a1eadf868bcfc3f77d7d72c10a082f786e244468391292d94"
+  },
+  "decision-demo/output/customer.html": {
+    "category": "demonstration",
+    "bytes": 2972,
+    "sha256": "46beeefa8b7d621137df596377d0b7bbb738d87a017a6107505cab59df6ae1bd"
+  },
+  "decision-demo/output/review.html": {
+    "category": "demonstration",
+    "bytes": 7903,
+    "sha256": "45611583d5318f13ddebc5b34b3eb8bf510e483689a08d5fb92e03b0d54acc80"
+  },
+  "decision-demo/output/trace.json": {
+    "category": "synthetic example",
+    "bytes": 6090,
+    "sha256": "94a28fdce9cd876570d7dd04ea7d497a01c832377fc79ce3cad2b920ddd8b0bd"
+  },
+  "decision_review/README.md": {
+    "category": "documentation",
+    "bytes": 16500,
+    "sha256": "aee57b71fae2fc05387a2211866743a9f88204b683d22ba2e99c2453bdc4f7df"
+  },
+  "decision_review/__init__.py": {
+    "category": "code",
+    "bytes": 208,
+    "sha256": "5651240113620098a34ea8dafde9f85c176fe94a874183640994ce307ee206e3"
+  },
+  "decision_review/__main__.py": {
+    "category": "code",
+    "bytes": 3038,
+    "sha256": "cb529bc4180e8b01a03f1193f21b01c3b5850703ed84ae8c3feb40da72aae9c3"
+  },
+  "decision_review/engine.py": {
+    "category": "code",
+    "bytes": 9767,
+    "sha256": "38e65611b8836ccdffeeecebc9a727fce98e465d6922b732853ad9c591a40217"
+  },
+  "decision_review/example.json": {
+    "category": "synthetic example",
+    "bytes": 4489,
+    "sha256": "07c855a825d4123007ecddea9f28cfaa15f02a7a0e4c45038c8d75b01d39cef3"
+  },
+  "decision_review/pages.py": {
+    "category": "code",
+    "bytes": 8525,
+    "sha256": "a99826074c1172cdf9096c6bd6902653a9fb8a52a13cda5020c416b5bd3fd3f1"
+  },
+  "decision_review/store.py": {
+    "category": "code",
+    "bytes": 6263,
+    "sha256": "151a4d379dfe5d69660cca65ddf6b2a593e0e993236ebdbefd30bc447a716696"
+  },
+  "docs/COMPARISON_AND_ROLES_TH.md": {
+    "category": "documentation",
+    "bytes": 17262,
+    "sha256": "4674539085dc291de05824a9e501a8b4bbbd91ca0cdd7c6016150752da82cf7f"
+  },
+  "docs/RELEASE_QA_TH.md": {
+    "category": "documentation",
+    "bytes": 8573,
+    "sha256": "1856057856d28fdd8a4cb2622127ea46fde58f4456e87ded8df8534ae0693cba"
+  },
   "examples/customer/M1-v2.html": {
     "category": "simulated customer document",
-    "bytes": 7096,
-    "sha256": "6921d99082d73a16150be687102c402e36aeadc77d29aa713c78c8f5b65f5959"
+    "bytes": 7203,
+    "sha256": "9fe38e7239e8b46964f75bdd68473ce227ef6dcb094c479034b4010de56bee18"
   },
   "examples/customer/M1-v2.pdf": {
     "category": "simulated customer document",
-    "bytes": 65544,
-    "sha256": "18d2f4bf73141a6990e3b572408bd5f403b2292b4b942ee5b5c08eeb865ed911"
+    "bytes": 65446,
+    "sha256": "0b7a2b2bda5b2c19ec0c8226b7d2ff1ac8409e5737654e192dc07adc998ac12f"
   },
   "examples/customer/Q7-v2.html": {
     "category": "simulated customer document",
-    "bytes": 8233,
-    "sha256": "e326f28388bfb1f36110f5c221be28a5770a83292e738cdf97fd2d3c99e8abed"
+    "bytes": 8340,
+    "sha256": "152bd5683bf2639bb1b44ae85ee8612f98850c4f547f09ac59df854ed6d80abb"
   },
   "examples/customer/Q7-v2.pdf": {
     "category": "simulated customer document",
-    "bytes": 71883,
-    "sha256": "dc808f975ec45d0fa99cee294fe2b82ef7165911bc888f5588e52f498715826d"
+    "bytes": 71145,
+    "sha256": "6474464057dba9500bde5dc641cf7a3868589c60c1f850a1ce561e7ecb96704b"
   },
   "gate.py": {
     "category": "code",
-    "bytes": 19170,
-    "sha256": "916f57ec7eb7ea575d4c12340ba8e6314b7a34eab6eaea1a70ee0cb25981c65d"
+    "bytes": 19200,
+    "sha256": "13480f9cb16a81c3a2a6009cdfd3643b318973b314ef0c864cbc869ed7c9d03e"
+  },
+  "html_edit.py": {
+    "category": "code",
+    "bytes": 15750,
+    "sha256": "59fa8ad2c5dfb9e9b698582013dda4c3e8e70abe128e2765989ef30cfc31aad4"
   },
   "index.html": {
     "category": "demo landing page",
-    "bytes": 8516,
-    "sha256": "b7237864d74f7b7920f343fbcffbdc94d7bb275777d0c421b0d8591a67766873"
+    "bytes": 8744,
+    "sha256": "32b1d6648d55a2ccf99bf8b011286a99af4b6a026fcca65b6e46573f9f8b202c"
   },
   "m1-trace.html": {
     "category": "generated review",
@@ -136,8 +221,8 @@
   },
   "parcel_trace.py": {
     "category": "code",
-    "bytes": 25359,
-    "sha256": "8d0913101352d4f66411326fb079f255fd706e0b35c24a3fe7bbcb7d96703692"
+    "bytes": 25602,
+    "sha256": "a71b5d63d9d814848bede0c058071f7db609d25e9b718fcdf952ce4465f1cbc1"
   },
   "pilot/demo/deposit.html": {
     "category": "read-only Decision Tree demo",
@@ -184,25 +269,50 @@
     "bytes": 10383,
     "sha256": "0a705ebab860695c38e652a3dafc03736424ae43f657804e259f18e750cfb94e"
   },
+  "pyproject.toml": {
+    "category": "distribution file",
+    "bytes": 757,
+    "sha256": "c1613616892cf1972c6bad7e7bf1e86337e05216d76f0b1f82137719d8385d17"
+  },
+  "release.py": {
+    "category": "code",
+    "bytes": 4744,
+    "sha256": "cd88ac1ca28ec2c972887b0c721e7d42cd7c0bdde590a1bee9bacfe2e38e236d"
+  },
   "replay_m1.py": {
     "category": "code",
     "bytes": 23609,
     "sha256": "b3a05d8536d9773dab9f1dde76ebb546d2c10c74f4428f53ca55525dcc962573"
+  },
+  "tests/browser_static.cjs": {
+    "category": "distribution file",
+    "bytes": 5580,
+    "sha256": "e1caf31327f47e2e84a620404b8c2c97bac5ecf17f5522159c723d5d41a3b5be"
   },
   "tests/test_dashboard.py": {
     "category": "test",
     "bytes": 26063,
     "sha256": "e1e0aec0a73b33279741dd1a0273b7fab434b88f453a160f7d4bb0606cf2c0a5"
   },
+  "tests/test_decision_review.py": {
+    "category": "code",
+    "bytes": 13893,
+    "sha256": "6c3850ac4e645b7216eb2be54702f08c07fe2971c1a2f173cf55e90f18456042"
+  },
   "tests/test_gate.py": {
     "category": "test",
-    "bytes": 17794,
-    "sha256": "213df8a3e4324f85bb60a6dad2ec8933e2bb7071a5d38c50adb14b6d189f98c4"
+    "bytes": 18117,
+    "sha256": "d92bce159f01b83d3c3ab8fe34a6166748809567b97129a9788a62b7743294be"
+  },
+  "tests/test_html_edit.py": {
+    "category": "code",
+    "bytes": 2801,
+    "sha256": "7384015213c1ad125f6e7527725e59e3caf27849d42eeb8f1cc2b3a381ecab93"
   },
   "tests/test_parcel_trace.py": {
     "category": "test",
-    "bytes": 5438,
-    "sha256": "c74b4f683ddc464e2dc174a4a10c5bad17597e71bd16f653a25c0909288f4640"
+    "bytes": 6053,
+    "sha256": "51f694bd9b875e978bf2744521c57e0ea4eb1e5cfeb1a09e63fb1e2dc80ecd41"
   },
   "tests/test_w2_trace.py": {
     "category": "test",

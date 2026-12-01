@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hanonn-commerce-decision-review"
+version = "1.2.0"
+description = "Check proposed customer decisions against dated, scoped evidence and export an offline trace."
+readme = "decision_review/README.md"
+requires-python = ">=3.11"
+license = "MIT AND CC-BY-4.0"
+license-files = ["LICENSE-MIT.txt", "REUSE_TH.md"]
+authors = [{name = "HaNonn"}]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/kittisak-hanonn/hanonn-commerce-agent"
+
+[project.scripts]
+hanonn-review = "decision_review.__main__:main"
+
+[tool.setuptools]
+packages = ["decision_review"]
+include-package-data = false
+
+[tool.setuptools.package-data]
+decision_review = ["example.json"]

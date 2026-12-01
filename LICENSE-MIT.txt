@@ -1,8 +1,9 @@
 Scope
 
 The MIT License below applies only to the HaNonn Commerce code in
-dashboard/filter.js, dashboard/render.py, dashboard/style.css, gate.py,
-parcel_trace.py, and public_results.py, as listed in REUSE_TH.md.
+the paths identified as MIT in REUSE_TH.md, including the decision_review
+Python package, public release tools and their specified tests. The example
+JSON distributed with the Python package has its own CC BY 4.0 entry.
 Example material, evidence, and other files are governed by their own
 entries in REUSE_TH.md.
 

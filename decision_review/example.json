@@ -1,0 +1,112 @@
+{
+  "case_id": "BAG-DEMO-17",
+  "data_origin": "synthetic",
+  "scope": "D17/ผ้าดิบ-สีคราม",
+  "question": "ตอนนี้กระเป๋าผ้าดิบในใบ D17 ใบละเท่าไร แล้วที่ขอ 145 บาทอนุมัติหรือยังคะ",
+  "as_of": "2026-10-08T09:30:00+07:00",
+  "review_at": "2026-10-08T10:30:00+07:00",
+  "policies": [
+    {
+      "id": "quote",
+      "label": "ราคาในใบที่ใช้ได้ตอนถาม",
+      "field": "unit_price",
+      "source_types": [
+        "issued_quote"
+      ],
+      "review_question": "ใบเสนอราคาใดตรงกับรายการผ้าดิบสีครามและมีผล ณ เวลาถาม?"
+    },
+    {
+      "id": "approval",
+      "label": "ผลคำขอ 145 บาท",
+      "field": "approval_result",
+      "source_types": [
+        "approval_register"
+      ],
+      "review_question": "ทะเบียนผลอนุมัติรายการนี้มีคำตัดสินใด ณ เวลาถาม?"
+    }
+  ],
+  "documents": [
+    {
+      "id": "QUOTE-A",
+      "source": "ใบเสนอราคา D17",
+      "kind": "issued_quote",
+      "scope": "D17/ผ้าดิบ-สีคราม",
+      "visibility": "customer",
+      "effective_from": "2026-10-08T08:00:00+07:00",
+      "received_at": "2026-10-08T08:15:00+07:00",
+      "text": "ใบ D17 กระเป๋าผ้าดิบสีคราม ราคา 180 บาทต่อใบ รวมงานปักตามแบบ",
+      "claims": [
+        {
+          "field": "unit_price",
+          "quote": "180 บาทต่อใบ"
+        }
+      ]
+    },
+    {
+      "id": "REQUEST",
+      "source": "ใบรับคำขอ",
+      "kind": "request_receipt",
+      "scope": "D17/ผ้าดิบ-สีคราม",
+      "visibility": "customer",
+      "effective_from": "2026-10-08T08:40:00+07:00",
+      "received_at": "2026-10-08T08:40:00+07:00",
+      "text": "ร้านรับคำขอราคา 145 บาทต่อใบสำหรับใบ D17 แล้ว ใบรับนี้ยังไม่ระบุผลอนุมัติ",
+      "claims": [
+        {
+          "field": "requested_price",
+          "quote": "145 บาทต่อใบ"
+        }
+      ]
+    },
+    {
+      "id": "DECISION",
+      "source": "ทะเบียนผลอนุมัติ",
+      "kind": "approval_register",
+      "scope": "D17/ผ้าดิบ-สีคราม",
+      "visibility": "customer",
+      "effective_from": "2026-10-08T09:15:00+07:00",
+      "received_at": "2026-10-08T10:10:00+07:00",
+      "text": "ทะเบียนผลคำขอ D17 รายการผ้าดิบสีคราม ระบุว่าอนุมัติราคา 145 บาทต่อใบ ใบเสนอราคาฉบับปรับจะออกแยก",
+      "claims": [
+        {
+          "field": "approval_result",
+          "quote": "อนุมัติราคา 145 บาทต่อใบ"
+        }
+      ]
+    },
+    {
+      "id": "NEXT",
+      "source": "ใบแจ้งราคาเดือนถัดไป",
+      "kind": "issued_quote",
+      "scope": "D17/ผ้าดิบ-สีคราม",
+      "visibility": "customer",
+      "effective_from": "2026-11-01T00:00:00+07:00",
+      "received_at": "2026-10-08T08:45:00+07:00",
+      "text": "ตั้งแต่เดือนพฤศจิกายน กระเป๋าผ้าดิบสีครามในใบ D17 ราคา 195 บาทต่อใบ",
+      "claims": [
+        {
+          "field": "unit_price",
+          "quote": "195 บาทต่อใบ"
+        }
+      ]
+    }
+  ],
+  "required_needs": [
+    {"id": "quote", "phrase": "ใบละเท่าไร"},
+    {"id": "approval", "phrase": "ที่ขอ 145 บาทอนุมัติหรือยัง"}
+  ],
+  "proposal": {
+    "by": "human",
+    "name": "ผู้จัดตัวอย่างร้านจำลอง",
+    "needs": [
+      {
+        "id": "quote",
+        "phrase": "ใบละเท่าไร"
+      },
+      {
+        "id": "approval",
+        "phrase": "ที่ขอ 145 บาทอนุมัติหรือยัง"
+      }
+    ]
+  }
+}

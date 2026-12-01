@@ -1,6 +1,19 @@
 # HaNonn Commerce Agent — Dashboard และ Decision Trace สำหรับทีมบริการ
 
-**รุ่นสาธิต v1.1.0** เปิด Decision Tree และเอกสารที่ลูกค้าได้รับจากร้านจำลอง แล้วกดจากคำกล่าวไปถึงต้นทางได้บนเบราว์เซอร์ [เปิดหน้าเริ่มต้น](https://kittisak-hanonn.github.io/hanonn-commerce-agent/) · [เปิดจากชุดไฟล์ในเครื่อง](index.html)
+**รุ่น v1.2.0** เมื่อลูกค้าถามทั้งราคาและผลอนุมัติ ทีมต้องหาหลักฐานคนละฉบับมารองรับคำตอบแต่ละข้อ รุ่นนี้เพิ่มตัวตรวจ Decision Need ที่รันบนเครื่องตนเองได้ พร้อมหน้าสำหรับลูกค้าและทีมตรวจ [ดูตัวอย่างถุงผ้าปักชื่อ](decision-demo/index.html) · [เปิดเว็บสาธิต](https://kittisak-hanonn.github.io/hanonn-commerce-agent/) · [ดาวน์โหลดโครงการและชุดแก้ HTML](https://github.com/kittisak-hanonn/hanonn-commerce-agent/releases/tag/v1.2.0)
+
+| ต้องการทำอะไร | เริ่มที่ไหน |
+|---|---|
+| ตรวจว่าลูกค้ารู้อะไรได้ ณ เวลาที่ถาม | เปิดหน้าลูกค้า แล้วคลิกประเด็นที่สนใจไปยังข้อความต้นทาง [ตัวอย่าง Decision Need](decision-demo/index.html) |
+| ตรวจเอกสารที่มีผลแล้วแต่เพิ่งได้รับ | เปิดฉบับทีม เปรียบเทียบหลักฐานที่มีตอนตอบกับผลตรวจย้อนหลัง [ตัวอย่างสำหรับ QA](decision-demo/output/review.html) |
+| นำ Agent ของทีมมาใช้ | ใช้ Python 3.11 ขึ้นไป เริ่มจากตัวอย่าง JSON แล้วส่งประเด็นที่ Agent เสนอให้ไลบรารีตรวจ [คู่มือและวิธีรัน](decision_review/README.md) |
+| ปรับหน้าตารายงาน | โหลด ZIP สำหรับแก้ HTML เปลี่ยนไฟล์บนสำเนาแล้วตรวจชุดก่อนส่งกลับ [คู่มือแก้ HTML](EDIT_HTML_TH.md) |
+
+หน้า GitHub Pages แสดงตัวอย่างที่บันทึกไว้ การประมวลผลเคสใหม่และคิวตรวจเกิดขึ้นบนเครื่องที่รัน Python ตัวอย่าง Decision Need ชุดนี้ใช้ข้อเสนอที่ทีมบันทึกไว้และกฎตรวจเอกสาร การสร้าง Blueprint ด้วย HaNonn Decision Composer™ เกิดขึ้นในการทดลอง M1 ที่อ้างอิงด้านล่าง [สี่บทบาท ข้อจำกัด และการเปรียบเทียบกับเครื่องมืออื่น](docs/COMPARISON_AND_ROLES_TH.md)
+
+**ตัวอย่างที่เผยแพร่ใน v1.1.0**
+
+[ดูข้อผิดพลาดที่แก้ ผลทวนบน Windows และคำสั่งทดสอบรุ่นนี้](docs/RELEASE_QA_TH.md)
 
 - **ราคา Q-7** ร้านบันทึกคำขอ R-17 สำเร็จแล้ว ใบก่อนบันทึกแสดง 120 บาทต่อชิ้น ส่วนราคาหลังบันทึกยังต้องรอใบที่มีผลหลังคำขอ [เปิดสรุปลูกค้า](examples/customer/Q7-v2.html) · [เปิด PDF](examples/customer/Q7-v2.pdf)
 - **ประกัน M1** เอกสาร ข ของผู้ผลิตยืนยันว่า M1 รุ่นมาตรฐานรับประกันสองปีนับจากวันที่ซื้อ [เปิดสรุปลูกค้า](examples/customer/M1-v2.html) · [เปิด PDF](examples/customer/M1-v2.pdf)
@@ -30,7 +43,7 @@ HaNonn ใช้ Intent-to-Income™ เพื่อระบุ Decision Need �
 
 ตรวจตัวเลขการทดลอง W2 รอบ 12 คำตอบและการซ้อม AI 32 การตรวจจาก [ตารางผลที่นับซ้ำได้](RESULTS_TH.md) เปิดหลักฐานประกันที่ [P02 ขัดกัน](dashboard/index.html#case-6-decisions), [P08 เอกสารผิดรุ่น](dashboard/index.html#case-5-decisions) และ [P06 หลักฐานตรงรุ่น](dashboard/index.html#case-4-decisions) ขอบเขตไฟล์และสิทธิ์อยู่ใน [เงื่อนไขใช้ซ้ำรายไฟล์](REUSE_TH.md)
 
-ดาวน์โหลด `hanonn-commerce-agent-v1.1.0.zip` จาก Release แตก ZIP แล้วเปิด `index.html` ที่รากของชุดด้วยเบราว์เซอร์ หน้าเริ่มต้นพาไปยัง Decision Tree เอกสารลูกค้า Dashboard และ W2 ผ่านลิงก์ในโฟลเดอร์เดียวกัน [ดาวน์โหลดชุด v1.1.0](https://github.com/kittisak-hanonn/hanonn-commerce-agent/releases/tag/v1.1.0)
+ดาวน์โหลด `hanonn-commerce-agent-v1.2.0.zip` จาก Release แตก ZIP แล้วเปิด `index.html` ที่รากของชุดด้วยเบราว์เซอร์ หน้าเริ่มต้นพาไปยัง Decision Tree เอกสารลูกค้า Dashboard และ W2 ผ่านลิงก์ในโฟลเดอร์เดียวกัน [ดาวน์โหลดชุด v1.2.0](https://github.com/kittisak-hanonn/hanonn-commerce-agent/releases/tag/v1.2.0)
 
 สำหรับการรันผลทดสอบซ้ำ ให้ใช้ Python 3.11 ขึ้นไปจากรากโฟลเดอร์ที่แตก ZIP ใช้ชื่อผลใหม่ถ้าเคยรันแล้ว ชุดนี้ใช้ standard library และไฟล์ในโฟลเดอร์เดียวกัน
 
@@ -51,13 +64,21 @@ python -m unittest discover -s tests -v
 python -m http.server 8768 --bind 127.0.0.1
 ```
 
-เปิด `http://127.0.0.1:8768/index.html` ตรวจชื่อ **HaNonn Commerce Agent** และข้อความ **ร้านจำลอง · รุ่น 1.1.0** ก่อนเลือก **เปิด Dashboard** ที่ `dashboard/index.html` ตรวจชื่อแท็บ **HaNonn · ตรวจ Agent ก่อนเปิดใช้** ตัวตรวจรุ่น `1.1` รุ่นข้อมูล `issue3-synthetic-pairs-1` และ 13 คู่สำหรับชุดนี้ เปิด “รหัสยืนยันชุดข้อมูล” แล้วเทียบกับ `input_sha256` ใน `gate-report.json` หากรันกับข้อมูลใหม่ให้เปิด `dashboard/replay.html` และตรวจรหัสของผลรอบนั้น หยุดเซิร์ฟเวอร์ด้วย Ctrl+C เมื่อจบการตรวจ
+เปิด `http://127.0.0.1:8768/index.html` ตรวจชื่อ **HaNonn Commerce Agent** และข้อความ **ร้านจำลอง · รุ่น 1.2.0** ก่อนเลือก **เปิด Dashboard** ที่ `dashboard/index.html` ตรวจชื่อแท็บ **HaNonn · ตรวจ Agent ก่อนเปิดใช้** ตัวตรวจรุ่น `1.1` รุ่นข้อมูล `issue3-synthetic-pairs-1` และ 13 คู่สำหรับชุดนี้ เปิด “รหัสยืนยันชุดข้อมูล” แล้วเทียบกับ `input_sha256` ใน `gate-report.json` หากรันกับข้อมูลใหม่ให้เปิด `dashboard/replay.html` และตรวจรหัสของผลรอบนั้น หยุดเซิร์ฟเวอร์ด้วย Ctrl+C เมื่อจบการตรวจ
 
 คำสั่งแรกคำนวณจำนวนและผลเทียบใหม่จากคะแนนที่เก็บไว้ และตรวจช่วงข้อความตรงกับคำตอบและเอกสารเดิม คำสั่งที่สองและสามรันกฎจากคู่คำตอบที่แต่งขึ้นสำหรับสาธิตทางเข้าและการใช้ข้ามงาน การสร้างคำตอบใหม่ของ M1 ต้องใช้ Agent รุ่นและการตั้งค่าตามงานทดลอง ส่วนการสร้าง Blueprint ใหม่ต้องใช้ Composer รุ่นต้นแบบที่ล็อกไว้ การตรวจไฟล์ที่เก็บไว้ทำได้จากชุดนี้
 
 ### ตรวจความตรงกันของ ZIP
 
-ดาวน์โหลด ZIP และค่า SHA-256 จาก [Release v1.1.0](https://github.com/kittisak-hanonn/hanonn-commerce-agent/releases/tag/v1.1.0) ก่อนแตกไฟล์ ให้ใช้ `Get-FileHash -Algorithm SHA256 -LiteralPath .\hanonn-commerce-agent-v1.1.0.zip` แล้วเทียบกับค่าของรุ่นนั้น เมื่อสร้าง ZIP ใหม่บนระบบอื่น ให้เทียบรายชื่อและ SHA-256 รายไฟล์กับ `FILE_MANIFEST.json` ของชุดอ้างอิง ไลบรารีบีบอัดและ metadata อาจทำให้ SHA-256 ของ ZIP ต่างกันแม้เนื้อหาหลังแตกไฟล์ตรงกัน ผู้ที่ต้องตรวจหลักฐานการส่งมอบครั้งแรกเปิด [Release v1.0.0](https://github.com/kittisak-hanonn/hanonn-commerce-agent/releases/tag/v1.0.0)
+จากรากของ checkout หรือ ZIP ที่แตกแล้ว รันคำสั่งต่อไปนี้เพื่อตรวจทุกไฟล์ตามบัญชีสิทธิ์ SHA-256 สำหรับเทียบไฟล์ที่ดาวน์โหลดอยู่ในหน้าของ Release
+
+```powershell
+python -B release.py verify
+python -B release.py build ../commerce-local.zip
+python -B release.py verify ../commerce-local.zip
+```
+
+ดาวน์โหลด ZIP และค่า SHA-256 จาก [Release v1.2.0](https://github.com/kittisak-hanonn/hanonn-commerce-agent/releases/tag/v1.2.0) ก่อนแตกไฟล์ ให้ใช้ `Get-FileHash -Algorithm SHA256 -LiteralPath .\hanonn-commerce-agent-v1.2.0.zip` แล้วเทียบกับค่าของรุ่นนั้น เมื่อสร้าง ZIP ใหม่บนระบบอื่น ให้เทียบรายชื่อและ SHA-256 รายไฟล์กับ `FILE_MANIFEST.json` ของชุดอ้างอิง ไลบรารีบีบอัดและ metadata อาจทำให้ SHA-256 ของ ZIP ต่างกันแม้เนื้อหาหลังแตกไฟล์ตรงกัน ผู้ที่ต้องตรวจหลักฐานการส่งมอบครั้งแรกเปิด [Release v1.0.0](https://github.com/kittisak-hanonn/hanonn-commerce-agent/releases/tag/v1.0.0)
 
 ## อ่านผล M1
 

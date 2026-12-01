@@ -5,6 +5,16 @@ from parcel_trace import FINAL, LABEL, RECEIPT, audit, render, run, simulate
 
 
 class ParcelTraceTests(unittest.TestCase):
+    def test_conflicting_duplicate_receipt_is_rejected_in_either_order(self):
+        row = simulate("confirmed")
+        events = row["events"]
+        receipt = next(event for event in events if event["id"] == row["findings"][-1]["events"][-1])
+        corrected = {**receipt, "text": "receipt with different content"}
+        for order in ([*events, corrected], [corrected, *events]):
+            with self.assertRaisesRegex(ValueError, "same ID"):
+                audit(order, row["job"], row["reply_at"])
+        self.assertEqual(audit([*events, dict(receipt)], row["job"], row["reply_at"]), row["findings"])
+
     def test_four_runtime_paths_preserve_scope_and_reply_time(self):
         scenarios = run()["scenarios"]
         expected = {"ack": "unconfirmed", "confirmed": "confirmed", "late": "late", "missing": "unknown"}

@@ -1,0 +1,20 @@
+* { box-sizing: border-box; }
+html { color-scheme: light; }
+body { margin: 0; background: #f5f7fa; color: #273a52; font: 1.06rem/1.7 "Noto Sans Thai","Leelawadee UI",system-ui,sans-serif; }
+header { background: #172641; border-bottom: 4px solid #993300; }
+nav, main { width: min(60rem, calc(100% - 2rem)); margin-inline: auto; }
+nav { padding-block: .85rem; }
+header a { color: white; }
+main { padding: clamp(1.6rem, 5vw, 3.5rem) 0 2rem; }
+h1, h2 { line-height: 1.4; color: #172641; }
+h1 { margin: 0 0 .8rem; font-size: clamp(1.8rem, 5vw, 3rem); }
+h2 { margin: 0; font-size: 1.22rem; }
+p { max-width: 51rem; margin: .65rem 0; }
+a { color: #184d7e; text-underline-offset: .2em; }
+a:focus-visible { outline: 3px solid #a25516; outline-offset: 4px; }
+header a:focus-visible { outline-color: white; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem),1fr)); gap: 1rem; margin-top: 1.5rem; }
+section { padding: 1.3rem; background: white; border: 1px solid #c6d4e0; border-radius: .65rem; display: flex; flex-direction: column; }
+section p { margin-bottom: 1rem; }
+section a { align-self: flex-start; margin-top: auto; font-weight: 650; }
+.replay { margin-top: 1.5rem; }

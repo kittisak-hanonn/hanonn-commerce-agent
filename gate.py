@@ -72,7 +72,7 @@ def validate_rules(rules):
                 and all(isinstance(key, str) and IDENTIFIER.fullmatch(key) for key in scope_keys)
                 and len(set(scope_keys)) == len(scope_keys), "Invalid rule scope")
         options = rule["alternatives"]
-        require(len(options) >= 2 and all(valid_value(option, value_type) for option in options)
+        require(isinstance(options, list) and len(options) >= 2 and all(valid_value(option, value_type) for option in options)
                 and len(set(options)) == len(options), "A rule needs at least two distinct example values")
         parts = rule_parts(rule)
         require(parts and all(isinstance(part[key], str) and IDENTIFIER.fullmatch(part[key])

@@ -34,7 +34,7 @@
 | `tests/test_parcel_trace.py` | อ่าน ตรวจ และรันทวนกรณีทดสอบเวลาและขั้นตอนพัสดุจำลอง |
 | `tests/test_w2_trace.py` | อ่าน ตรวจ และรันทวนตัวอย่างการทดสอบ W2 ที่แสดงช่วงคำกล่าว เอกสาร และเกณฑ์ที่เลือก |
 | `FILE_MANIFEST.json` | ใช้ตรวจรายชื่อไฟล์ ขนาด และ SHA-256 ของ snapshot ให้แจกพร้อมชุดนี้ |
-| `index.html` | อ่าน ตรวจ และรันทวนหน้าเริ่มต้นของชุดสาธิต v1.1.0 |
+| `index.html` | อ่าน ตรวจ และรันทวนหน้าเริ่มต้นของชุดสาธิต |
 | `pilot/demo/index.html` | อ่าน ตรวจ และรันทวน Decision Tree เรื่องราคาในใบเสนอราคาและผลคำขอ R-17 |
 | `pilot/demo/review.html` | อ่าน ตรวจ และรันทวนตัวอย่างการตรวจผลคำขอ R-17 โดยสคริปต์จำลองบทบาทเจ้าหน้าที่ |
 | `pilot/demo/warranty.html` | อ่าน ตรวจ และรันทวนตัวอย่างการตรวจรุ่นสินค้าและวันเริ่มประกัน |
@@ -47,6 +47,35 @@
 | `examples/customer/Q7-v2.pdf` | อ่าน ตรวจ และพิมพ์สำเนาเอกสารลูกค้าจำลอง Q7 ฉบับ 2 |
 | `examples/customer/M1-v2.html` | อ่าน ตรวจ และรันทวนคำกล่าวกับหลักฐานของเอกสารลูกค้าจำลอง M1 ฉบับ 2 |
 | `examples/customer/M1-v2.pdf` | อ่าน ตรวจ และพิมพ์สำเนาเอกสารลูกค้าจำลอง M1 ฉบับ 2 |
+
+## ไฟล์ที่เพิ่มใน v1.2.0
+
+ไลบรารี Python สำหรับเรียกจาก Agent ของทีมอยู่ใน `decision_review` ส่วนตัวอย่างที่เผยแพร่ร่วมกันเป็นข้อมูลสมมติ ชุดแก้ HTML สืบสิทธิ์เดิมของไฟล์แต่ละรายการ เจ้าของโครงการใช้ชุดนี้เป็นทางรับงานแก้หน้าตา สิทธิ์ของผู้ใช้ทั่วไปเป็นไปตามตารางแต่ละไฟล์
+
+| ไฟล์ | สิทธิ์และขอบเขต |
+|---|---|
+| `decision_review/__init__.py` | MIT สำหรับโค้ด Commerce ที่นำไปปรับและเรียกใช้ได้ |
+| `decision_review/__main__.py` | MIT สำหรับโค้ด Commerce ที่นำไปปรับและเรียกใช้ได้ |
+| `decision_review/engine.py` | MIT สำหรับโค้ด Commerce ที่นำไปปรับและเรียกใช้ได้ |
+| `decision_review/pages.py` | MIT สำหรับโค้ด Commerce ที่นำไปปรับและเรียกใช้ได้ |
+| `decision_review/store.py` | MIT สำหรับโค้ด Commerce ที่นำไปปรับและเรียกใช้ได้ |
+| `tests/test_decision_review.py` | MIT สำหรับโค้ด Commerce ที่นำไปปรับและเรียกใช้ได้ |
+| `release.py` | MIT สำหรับโค้ด Commerce ที่นำไปปรับและเรียกใช้ได้ |
+| `html_edit.py` | MIT สำหรับโค้ด Commerce ที่นำไปปรับและเรียกใช้ได้ |
+| `tests/test_html_edit.py` | MIT สำหรับโค้ด Commerce ที่นำไปปรับและเรียกใช้ได้ |
+| `tests/browser_static.cjs` | MIT สำหรับสคริปต์ทวนหน้าเว็บ Commerce |
+| `pyproject.toml` | MIT สำหรับโค้ด Commerce ที่นำไปปรับและเรียกใช้ได้ |
+| `.gitattributes` | MIT สำหรับโค้ด Commerce ที่นำไปปรับและเรียกใช้ได้ |
+| `decision-demo/guide.css` | MIT สำหรับโค้ด Commerce ที่นำไปปรับและเรียกใช้ได้ |
+| `decision_review/README.md` | CC BY 4.0 สำหรับคำอธิบายและข้อมูลสมมติที่ HaNonn จัดทำ |
+| `decision_review/example.json` | CC BY 4.0 สำหรับคำอธิบายและข้อมูลสมมติที่ HaNonn จัดทำ |
+| `decision-demo/index.html` | CC BY 4.0 สำหรับคำอธิบายและข้อมูลสมมติที่ HaNonn จัดทำ |
+| `decision-demo/output/customer.html` | CC BY 4.0 สำหรับคำอธิบายและข้อมูลสมมติที่ HaNonn จัดทำ |
+| `decision-demo/output/review.html` | CC BY 4.0 สำหรับคำอธิบายและข้อมูลสมมติที่ HaNonn จัดทำ |
+| `decision-demo/output/trace.json` | CC BY 4.0 สำหรับคำอธิบายและข้อมูลสมมติที่ HaNonn จัดทำ |
+| `EDIT_HTML_TH.md` | CC BY 4.0 สำหรับคำอธิบายและข้อมูลสมมติที่ HaNonn จัดทำ |
+| `docs/COMPARISON_AND_ROLES_TH.md` | CC BY 4.0 สำหรับคำอธิบายและข้อมูลสมมติที่ HaNonn จัดทำ |
+| `docs/RELEASE_QA_TH.md` | CC BY 4.0 สำหรับบันทึกผลตรวจที่ HaNonn จัดทำ |
 
 สำหรับเนื้อหา CC BY 4.0 ให้ระบุเครดิต HaNonn ชื่อผลงานและแหล่งของไฟล์ที่ใช้ เชื่อมไปยังตัวบทใบอนุญาตและระบุการแก้ไขตามเงื่อนไขของใบอนุญาต
 
